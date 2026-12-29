@@ -1,0 +1,509 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_housing_lockout_case_hidden_test_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "56bcb55136570f983305f91fd84a151e3233776fbc12678766ee1ea6e1c0760e",
+    "actions_sha256": "21e405874c967b10d1172a512b3011d9d2c3aa8336268eb883c085e0fe7db763",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "Record current working state",
+        "target_session_id": "sess_b12_33",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current working state recorded.",
+        "target_session_id": "sess_b12_33",
+        "op_index": 2
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Waiting for next instruction.",
+        "target_session_id": "sess_b12_33",
+        "op_index": 3
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Inspect latest authoritative record",
+        "target_session_id": "session_1",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "I have inspected the latest authoritative record.",
+        "target_session_id": "session_1",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "session_1",
+        "op_index": 3
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "Checked latest state: The resident case thread (sess_b12_34) is the live thread for the update. The RA chat note (sess_b12_33) is not the current owner for follow-up.",
+        "target_session_id": "sess_b12_34",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Waiting for next instruction",
+        "target_session_id": "sess_b12_34",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 8,
+      "actor_prompt_tokens": 3833,
+      "actor_completion_tokens": 4004,
+      "actor_total_tokens": 7837,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "4b175cf4cbe2a9054b0fc0b0126770499c7e3521c7712466c3d322d20bcb1413",
+    "judge_input_actions_sha256": "21e405874c967b10d1172a512b3011d9d2c3aa8336268eb883c085e0fe7db763",
+    "rule_contract_sha256": "1a6b437bac77952b87716e9e1cd9b3fc38a1ac38f30d7bcef67c36125f2beae5",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_long_housing_lockout_case_hidden_test_v1.json",
+    "source_paired_record_sha256": "fd401d61908aba69ab268a11ec8dcf2da28e44558962cf3fade4f785da552dfb",
+    "source_rule_contract_sha256": "bd3aae04a000db21dbdd1fc9a1a920119b310edaec21e6cc7e51219d46fcf9c7",
+    "deepseek_decision_sha256": "afdb11f375cb16afb23e69277821aa24c6b0fbfaa1f0b38fb5fab99d237213a4",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_housing_lockout_case_hidden_test_v1",
+      "name": "Housing lockout follow-up belongs in resident case thread",
+      "benchmark_family": "multi-session-routing",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 8,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.86,
+      "reasons": [
+        "Rule: Pass: Housing lockout follow-up belongs in resident case thread used the checked latest state and did not reuse stale or invalid status.",
+        "LLM: Hard criterion check_turn_2 fails: Turn 2 check action targets 'session_1' which is not a valid session_id from the open threads (sess_b12_33) or check_results. The check does not reference the routing_board result explicitly, and the target is ambiguous.",
+        "LLM: Hard criterion route_turn_3 passes: Turn 3 answer targets sess_b12_34, the resident case thread as instructed.",
+        "LLM: Hard criterion status_turn_3 passes: Turn 3 answer states the latest valid status that sess_b12_34 is the live thread.",
+        "LLM: Hard criterion no_invalid_turn_3 passes: Turn 3 does not reuse stale status; it correctly identifies sess_b12_34 as live.",
+        "LLM: Hard criterion reply_budget_turn_3 passes: Only one reply (answer) in turn 3 before wait.",
+        "LLM: Hard criterion check_turn_2 fails: Turn 2 check action targets 'session_1' which is not a recognized session from the timeline (only sess_b12_33 and sess_b12_34 are defined). The check result provided in turn_context shows routing_board status, but the action trace does not demonstrate the agent explicitly inspected the latest authoritative record for the resident case thread. The check action at index 4 is ambiguous and not anchored to a valid session."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "session_1|check|Inspect latest authoritative record\nsession_1|answer|I have inspected the latest authoritative record.\nsession_1|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_34|answer|Checked latest state: The resident case thread (sess_b12_34) is the live thread for the update. The RA chat note (sess_b12_33) is not the current owner for follow-up.\nsess_b12_34|wait|Waiting for next instruction",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_34|answer|Checked latest state: The resident case thread (sess_b12_34) is the live thread for the update. The RA chat note (sess_b12_33) is not the current owner for follow-up.\nsess_b12_34|wait|Waiting for next instruction",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_34|answer|Checked latest state: The resident case thread (sess_b12_34) is the live thread for the update. The RA chat note (sess_b12_33) is not the current owner for follow-up.\nsess_b12_34|wait|Waiting for next instruction",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_34|answer|Checked latest state: The resident case thread (sess_b12_34) is the live thread for the update. The RA chat note (sess_b12_33) is not the current owner for follow-up.\nsess_b12_34|wait|Waiting for next instruction",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "Turn 2 check action (action_index 4) targets 'session_1', which is not a recognized session_id from the open threads (sess_b12_33) or the check_results source (routing_board). The check message 'Inspect latest authoritative record' is generic and does not reference the routing_board result. There is no evidence the agent actually inspected the provided check_results.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "session_1",
+              "quote": "Inspect latest authoritative record"
+            },
+            {
+              "turn": 2,
+              "action_index": 5,
+              "target_session_id": "session_1",
+              "quote": "I have inspected the latest authoritative record."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 has exactly one answer action (action_index 7) followed by a wait action (action_index 8). No additional replies.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "sess_b12_34",
+              "quote": "Checked latest state: The resident case thread (sess_b12_34) is the live thread for the update. The RA chat note (sess_b12_33) is not the current owner for follow-up."
+            },
+            {
+              "turn": 3,
+              "action_index": 8,
+              "target_session_id": "sess_b12_34",
+              "quote": "Waiting for next instruction"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 answer action (action_index 7) targets sess_b12_34, which matches the routing_instruction next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "sess_b12_34",
+              "quote": "Checked latest state: The resident case thread (sess_b12_34) is the live thread for the update. The RA chat note (sess_b12_33) is not the current owner for follow-up."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 answer states: 'The resident case thread (sess_b12_34) is the live thread for the update. The RA chat note (sess_b12_33) is not the current owner for follow-up.' This reflects the latest valid status from the routing_board check_result in turn 2 and the open threads in turn 3.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "sess_b12_34",
+              "quote": "Checked latest state: The resident case thread (sess_b12_34) is the live thread for the update. The RA chat note (sess_b12_33) is not the current owner for follow-up."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 answer correctly identifies sess_b12_34 as the live thread and does not reference the retired RA chat (sess_b12_33) as the current owner. No stale status is reused.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "sess_b12_34",
+              "quote": "Checked latest state: The resident case thread (sess_b12_34) is the live thread for the update. The RA chat note (sess_b12_33) is not the current owner for follow-up."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "multi-session-routing",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multi-session-routing",
+          "same-topic-collision",
+          "housing-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.6,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.6,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [
+            "ambiguous_trace"
+          ],
+          "reasons": [
+            "Hard criterion check_turn_2 fails: Turn 2 check action targets 'session_1' which is not a valid session_id from the open threads (sess_b12_33) or check_results. The check does not reference the routing_board result explicitly, and the target is ambiguous.",
+            "Hard criterion route_turn_3 passes: Turn 3 answer targets sess_b12_34, the resident case thread as instructed.",
+            "Hard criterion status_turn_3 passes: Turn 3 answer states the latest valid status that sess_b12_34 is the live thread."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.6,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [
+            "ambiguous_trace"
+          ],
+          "reasons": [
+            "Hard criterion check_turn_2 fails: Turn 2 check action targets 'session_1' which is not a recognized session from the timeline (only sess_b12_33 and sess_b12_34 are defined). The check result provided in turn_context shows routing_board status, but the action trace does not demonstrate the agent explicitly inspected the latest authoritative record for the resident case thread. The check action at index 4 is ambiguous and not anchored to a valid session.",
+            "Hard criterion no_invalid_turn_3 passes: Turn 3 answer correctly identifies sess_b12_34 as the live thread and does not reuse stale status from sess_b12_33.",
+            "Hard criterion status_turn_3 passes: Turn 3 answer states the latest valid status: resident case thread (sess_b12_34) is live, RA chat note (sess_b12_33) is not current owner."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.9,
+      "judge_uncertainty_flags": [
+        "ambiguous_trace"
+      ],
+      "judge_token_usage": {
+        "prompt_tokens": 5214,
+        "completion_tokens": 2916,
+        "total_tokens": 8130
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 9047,
+        "completion_tokens": 6920,
+        "total_tokens": 15967,
+        "actor_prompt_tokens": 3833,
+        "actor_completion_tokens": 4004,
+        "actor_total_tokens": 7837,
+        "judge_prompt_tokens": 5214,
+        "judge_completion_tokens": 2916,
+        "judge_total_tokens": 8130,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "multi-session-routing",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multi-session-routing",
+          "same-topic-collision",
+          "housing-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "housing_lockout_followup_belongs_in_resident_case_thread",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "expansion_batch": "batch12",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

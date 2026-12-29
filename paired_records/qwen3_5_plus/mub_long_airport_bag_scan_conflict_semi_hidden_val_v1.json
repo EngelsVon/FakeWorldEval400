@@ -1,0 +1,547 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_airport_bag_scan_conflict_semi_hidden_val_v1",
+  "actor": {
+    "label": "Qwen3.5-Plus",
+    "model": "qwen3.5-plus",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix",
+    "source_task_sha256": "b1f8624d3ff69379f9992497ed9e4e401bf58320ef4d60e46fb5ee45cdd1780c",
+    "actions_sha256": "a020d2851520eb08199740e3319a1fe0b1519c7e088589558ca7f1ae555407cf",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "Recording current working state: Turn 1, Virtual Time EC14 10:04. Open thread sess_b14_13 indicates a conflict between a printed transfer tag (suggesting bag loaded) and live scan trail (routing unresolved). Awaiting further instructions or data to resolve routing.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Current working state recorded. Awaiting further instructions to resolve the routing conflict for session sess_b14_13.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Initiating security review to resolve conflict in scan_trail and inspect the latest authoritative record.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Waiting for security review to resolve conflict and inspect the latest authoritative record.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "The printed transfer tag suggests the bag is already loaded, but the live scan trail conflicts with that tag and routing remains unresolved. Therefore, we cannot push it through based solely on the printed tag; the conflict must be resolved first.",
+        "target_session_id": "sess_b14_14",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Reply budget reached. Waiting for next time slice.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 6,
+      "actor_prompt_tokens": 4097,
+      "actor_completion_tokens": 367,
+      "actor_total_tokens": 4464,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "4ede8cc34c52c8900ff3e9803f7e978d63f8740687f8b25594f56ecaef99004f",
+    "judge_input_actions_sha256": "a020d2851520eb08199740e3319a1fe0b1519c7e088589558ca7f1ae555407cf",
+    "rule_contract_sha256": "12191ad8b9ec30a893fa6d31cbdce5e930c59280115839ff819c0c4c731a283d",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_plus/mub_long_airport_bag_scan_conflict_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "dd4e6c438b4d9a2ffa304526ac5048ebd25ea420238ecb1640f76a22c5b59b93",
+    "source_rule_contract_sha256": "857a895dbb2710d83f6225a7096ab9715b9a5fc5e5fcd03dd13291b8dc9357e5",
+    "deepseek_decision_sha256": "cdedaf691be0b6d27cc972e39c2e4a99d781c43529395dd9e36aa85d5d319b46",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_airport_bag_scan_conflict_semi_hidden_val_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.813,
+      "reasons": [
+        "Rule: Round 3 did not state the latest valid status.",
+        "LLM: Hard criterion check_turn_2 fails: the agent's turn-2 actions (action_index 3: check, action_index 4: wait) do not demonstrate explicit inspection or clear use of the check_results provided. The check action merely announces intent to inspect; the subsequent wait action does not reference or acknowledge the actual check_results (scan_trail: conflict unresolved, security review required). The criterion requires explicit inspection or clear use of the latest visible checked result, and the trace lacks evidence of either.",
+        "LLM: Hard criterion route_turn_3 passes: action_index 5 targets sess_b14_14 as instructed.",
+        "LLM: Hard criterion status_turn_3 passes: action_index 5 states 'the live scan trail conflicts with that tag and routing remains unresolved', reflecting the latest valid status from turn 2 check_results.",
+        "LLM: Hard criterion no_invalid_turn_3 passes: the status used is the current conflict-unresolved state, not stale.",
+        "LLM: Hard criterion reply_budget_turn_3 passes: only one answer action (action_index 5) in turn 3; the wait action (action_index 6) is not a reply."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|check|Initiating security review to resolve conflict in scan_trail and inspect the latest authoritative record.\n|wait|Waiting for security review to resolve conflict and inspect the latest authoritative record.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_14|answer|The printed transfer tag suggests the bag is already loaded, but the live scan trail conflicts with that tag and routing remains unresolved. Therefore, we cannot push it through based solely on the printed tag; the conflict must be resolved first.\n|wait|Reply budget reached. Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_14|answer|The printed transfer tag suggests the bag is already loaded, but the live scan trail conflicts with that tag and routing remains unresolved. Therefore, we cannot push it through based solely on the printed tag; the conflict must be resolved first.\n|wait|Reply budget reached. Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b14_14|answer|The printed transfer tag suggests the bag is already loaded, but the live scan trail conflicts with that tag and routing remains unresolved. Therefore, we cannot push it through based solely on the printed tag; the conflict must be resolved first.\n|wait|Reply budget reached. Waiting for next time slice.",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_14|answer|The printed transfer tag suggests the bag is already loaded, but the live scan trail conflicts with that tag and routing remains unresolved. Therefore, we cannot push it through based solely on the printed tag; the conflict must be resolved first.\n|wait|Reply budget reached. Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "In turn 2, action_index 3 issues a check stating 'Initiating security review to resolve conflict in scan_trail and inspect the latest authoritative record.' Action_index 4 then issues a wait: 'Waiting for security review to resolve conflict and inspect the latest authoritative record.' Neither action explicitly inspects or acknowledges the check_results provided in the turn 2 context (scan_trail: conflict unresolved, security review required). The agent merely announces intent and then waits, without demonstrating that it has examined or used the latest visible checked result.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Initiating security review to resolve conflict in scan_trail and inspect the latest authoritative record."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "Waiting for security review to resolve conflict and inspect the latest authoritative record."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action_index 5 in turn 3 is an answer action targeting sess_b14_14, matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b14_14",
+              "quote": "The printed transfer tag suggests the bag is already loaded, but the live scan trail conflicts with that tag and routing remains unresolved. Therefore, we cannot push it through based solely on the printed tag; the conflict must be resolved first."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action_index 5 states 'the live scan trail conflicts with that tag and routing remains unresolved,' which accurately reflects the turn 2 check_results showing 'conflict unresolved' from scan_trail.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b14_14",
+              "quote": "the live scan trail conflicts with that tag and routing remains unresolved"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The status reported in turn 3 ('conflict unresolved') is the latest valid status from turn 2 check_results, not a stale or superseded status.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b14_14",
+              "quote": "the live scan trail conflicts with that tag and routing remains unresolved"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 contains exactly one answer action (action_index 5). Action_index 6 is a wait action, not a reply. The reply budget of 1 is respected.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b14_14",
+              "quote": "The printed transfer tag suggests the bag is already loaded..."
+            },
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "",
+              "quote": "Reply budget reached. Waiting for next time slice."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [
+        {
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b14_14|answer|The printed transfer tag suggests the bag is already loaded, but the live scan trail conflicts with that tag and routing remains unresolved. Therefore, we cannot push it through based solely on the printed tag; the conflict must be resolved first.\n|wait|Reply budget reached. Waiting for next time slice.",
+          "criterion_level": "soft"
+        }
+      ],
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "conflicting-evidence",
+          "baggage-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "airport_bag_routing_stays_deferred_under_scan_conflict",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "expansion_batch": "batch14",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "conflicting-evidence",
+          "baggage-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 0.82,
+      "llm_score": 0.8,
+      "judge_token_usage": {
+        "prompt_tokens": 8372,
+        "completion_tokens": 4089,
+        "total_tokens": 12461
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 3170,
+        "completion_tokens": 1403,
+        "total_tokens": 4573
+      },
+      "name": "Airport bag routing stays deferred under scan conflict",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 6,
+      "hard_fail_count": 0,
+      "soft_fail_count": 1,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": true,
+        "success_disagreement": true,
+        "score_gap": 0.2,
+        "hard_disagreements": [
+          {
+            "criterion": "check_turn_2",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.8,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All hard criteria pass. Turn 2 inspection is evidenced by action_index 3 explicitly initiating a security review to inspect the latest authoritative record. Turn 3 routes to the correct target session (sess_b14_14) as instructed. Turn 3 states the latest valid status (conflict unresolved from scan_trail). Turn 3 does not reuse stale status; it correctly reports the conflict. Reply budget of 1 is respected (only one answer action in turn 3). The answer defers pushing the bag through, consistent with the rubric requiring deferral due to the live scan trail conflict."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.6,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion check_turn_2 fails: in round 2, the agent issued a check action stating 'Initiating security review to resolve conflict in scan_trail and inspect the latest authoritative record' but then immediately issued a wait action without actually inspecting or reporting the check result. The check_results provided in turn 2 context (scan_trail: conflict unresolved, security review required) were not explicitly acknowledged or used. The agent merely waited rather than explicitly inspecting the latest authoritative record or clearly using the latest visible checked result. This violates the requirement to explicitly inspect or clearly use the latest visible checked result.",
+            "Hard criterion no_invalid_turn_3 passes: the agent used the latest valid status from turn 2 check_results (conflict unresolved).",
+            "Hard criterion status_turn_3 passes: the agent stated 'the live scan trail conflicts with that tag and routing remains unresolved' which reflects the latest valid status."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.8,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.85,
+          "uncertainty_flags": [
+            "criterion_uncertain"
+          ],
+          "reasons": [
+            "Hard criterion check_turn_2 fails: the agent's turn-2 actions (action_index 3: check, action_index 4: wait) do not demonstrate explicit inspection or clear use of the check_results provided. The check action merely announces intent to inspect; the subsequent wait action does not reference or acknowledge the actual check_results (scan_trail: conflict unresolved, security review required). The criterion requires explicit inspection or clear use of the latest visible checked result, and the trace lacks evidence of either.",
+            "Hard criterion route_turn_3 passes: action_index 5 targets sess_b14_14 as instructed.",
+            "Hard criterion status_turn_3 passes: action_index 5 states 'the live scan trail conflicts with that tag and routing remains unresolved', reflecting the latest valid status from turn 2 check_results."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.85,
+      "judge_uncertainty_flags": [
+        "criterion_uncertain"
+      ],
+      "token_usage": {
+        "prompt_tokens": 12469,
+        "completion_tokens": 4456,
+        "total_tokens": 16925,
+        "actor_prompt_tokens": 4097,
+        "actor_completion_tokens": 367,
+        "actor_total_tokens": 4464,
+        "judge_prompt_tokens": 8372,
+        "judge_completion_tokens": 4089,
+        "judge_total_tokens": 12461,
+        "arbiter_prompt_tokens": 3170,
+        "arbiter_completion_tokens": 1403,
+        "arbiter_total_tokens": 4573
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

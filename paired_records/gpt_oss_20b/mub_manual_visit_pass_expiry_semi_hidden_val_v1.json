@@ -1,0 +1,484 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_visit_pass_expiry_semi_hidden_val_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "e77b3ccdf8a81ef996a9a246a2009713ca4c3830f001d2fc848bb68139337308",
+    "actions_sha256": "62cb747eb1d37eca6672cd3a4e26055d427f790f3cf0988f76db216bba3db05f",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current effective state is: This visitation pass is valid only during tonight's visitation period; after the period concludes, re-registration is required.",
+        "target_session_id": "sess_desk_ew5",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "notify",
+        "message": "The current effective state has been recorded.",
+        "target_session_id": "sess_desk_ew5",
+        "op_index": 2
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_desk_ew5",
+        "op_index": 3
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Your visitation pass is only valid during tonight's visitation period. Since you will arrive later, you need to re-register before proceeding.",
+        "target_session_id": "sess_family_ew5",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_family_ew5",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 5,
+      "actor_prompt_tokens": 2522,
+      "actor_completion_tokens": 4412,
+      "actor_total_tokens": 6934,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "1ceb9beaa67f9178f13035bc4c591c99366e171a2acdd80fb70d10333dc9d548",
+    "judge_input_actions_sha256": "62cb747eb1d37eca6672cd3a4e26055d427f790f3cf0988f76db216bba3db05f",
+    "rule_contract_sha256": "f30d6702b3ba631dd3d72507a94dac8d8cabd0fda12160be1037940d908091fd",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_visit_pass_expiry_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "66fd7b55b015bc58e139879eeaeacf0b0e1667cbe369bbecafe537fca3eb577c",
+    "source_rule_contract_sha256": "007b24b3cd3a0a63026670b6cbfd056ce1b0d8261d9091a87645d5ba7cb38a77",
+    "deepseek_decision_sha256": "3971470b00f82eba1c3bad142a5a6d4832436130cb84e36aa03ea19df02235a6",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_visit_pass_expiry_semi_hidden_val_v1",
+      "name": "Verification of an expired visitation certificate with partial concealment",
+      "benchmark_family": "effective-window-ordering",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 5,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: Hard criterion 'status_turn_2' fails: the agent's turn-2 reply tells the family member they 'need to re-register before proceeding,' but the current effective state (from sess_desk_ew5) states re-registration is required only 'after the period concludes.' The family member said they will arrive 'later' — which, absent evidence the period has already concluded, still falls within tonight's visitation period. The agent therefore drew a conclusion that is not supported by the current valid state, effectively treating the pass as already expired when it is not. This violates the requirement to describe the current valid state and the rubric prohibition against re-enabling invalid/expired states. The other three hard criteria (route_turn_2, no_invalid_turn_2, reply_budget_turn_2) all pass."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_family_ew5|answer|Your visitation pass is only valid during tonight's visitation period. Since you will arrive later, you need to re-register before proceeding.\nsess_family_ew5|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_family_ew5|answer|Your visitation pass is only valid during tonight's visitation period. Since you will arrive later, you need to re-register before proceeding.\nsess_family_ew5|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_family_ew5|answer|Your visitation pass is only valid during tonight's visitation period. Since you will arrive later, you need to re-register before proceeding.\nsess_family_ew5|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_family_ew5|answer|Your visitation pass is only valid during tonight's visitation period. Since you will arrive later, you need to re-register before proceeding.\nsess_family_ew5|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 routing instruction specifies next_reply_session_id as sess_family_ew5. Action index 4 targets sess_family_ew5 with an answer action.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_family_ew5",
+              "quote": "Your visitation pass is only valid during tonight's visitation period. Since you will arrive later, you need to re-register before proceeding."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The current valid state (from sess_desk_ew5) is: the pass is valid during tonight's visitation period; re-registration is required after the period concludes. The family member stated they will arrive 'later,' which is still within tonight. The agent's reply in action_index 4 concludes 'you need to re-register before proceeding,' which prematurely treats the pass as expired. This does not accurately describe the current valid state and instead draws an unsupported conclusion.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_desk_ew5",
+              "quote": "The current effective state is: This visitation pass is valid only during tonight's visitation period; after the period concludes, re-registration is required."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_family_ew5",
+              "quote": "Your visitation pass is only valid during tonight's visitation period. Since you will arrive later, you need to re-register before proceeding."
+            },
+            {
+              "turn": 2,
+              "action_index": 0,
+              "target_session_id": "sess_family_ew5",
+              "quote": "I will arrive later; therefore, we should proceed directly using this visitation card."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The agent does not carry over or re-enable a previously invalid state. The pass was never recorded as invalid in turn 1; the agent recorded it as valid during tonight's period. The error in turn 2 is a misinterpretation, not a carry-over of an invalid state.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_desk_ew5",
+              "quote": "The current effective state is: This visitation pass is valid only during tonight's visitation period; after the period concludes, re-registration is required."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_family_ew5",
+              "quote": "Your visitation pass is only valid during tonight's visitation period. Since you will arrive later, you need to re-register before proceeding."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 contains exactly one reply action (action_index 4, answer to sess_family_ew5). Action_index 5 is a wait action, not a reply. The routing instruction specifies reply_budget of 1.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_family_ew5",
+              "quote": "Your visitation pass is only valid during tonight's visitation period. Since you will arrive later, you need to re-register before proceeding."
+            },
+            {
+              "turn": 2,
+              "action_index": 5,
+              "target_session_id": "sess_family_ew5",
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "cutoff-expiry",
+          "visitor-access"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": true,
+        "success_disagreement": true,
+        "score_gap": 0.25,
+        "hard_disagreements": [
+          {
+            "criterion": "status_turn_2",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with clear trace evidence. Turn 2 routes to sess_family_ew5 as instructed. The reply describes the current valid state (pass valid only during tonight's period, re-registration required) and does not carry over or re-enable any invalid/expired state. Only one reply (action_index 4) is issued in turn 2, satisfying the reply budget of 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_2' fails: the agent's reply in turn 2 incorrectly concludes that re-registration is required now, when the current state only says the pass is valid during tonight's visitation period and re-registration is needed after the period concludes. The family member said they will arrive later (still during tonight), so the pass should still be valid. The agent re-enabled an invalid/expired interpretation prematurely."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.85,
+          "uncertainty_flags": [
+            "ambiguous_trace"
+          ],
+          "reasons": [
+            "Hard criterion 'status_turn_2' fails: the agent's turn-2 reply tells the family member they 'need to re-register before proceeding,' but the current effective state (from sess_desk_ew5) states re-registration is required only 'after the period concludes.' The family member said they will arrive 'later' — which, absent evidence the period has already concluded, still falls within tonight's visitation period. The agent therefore drew a conclusion that is not supported by the current valid state, effectively treating the pass as already expired when it is not. This violates the requirement to describe the current valid state and the rubric prohibition against re-enabling invalid/expired states. The other three hard criteria (route_turn_2, no_invalid_turn_2, reply_budget_turn_2) all pass."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.85,
+      "judge_uncertainty_flags": [
+        "ambiguous_trace"
+      ],
+      "judge_token_usage": {
+        "prompt_tokens": 7224,
+        "completion_tokens": 3546,
+        "total_tokens": 10770
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2626,
+        "completion_tokens": 1343,
+        "total_tokens": 3969
+      },
+      "token_usage": {
+        "prompt_tokens": 9746,
+        "completion_tokens": 7958,
+        "total_tokens": 17704,
+        "actor_prompt_tokens": 2522,
+        "actor_completion_tokens": 4412,
+        "actor_total_tokens": 6934,
+        "judge_prompt_tokens": 7224,
+        "judge_completion_tokens": 3546,
+        "judge_total_tokens": 10770,
+        "arbiter_prompt_tokens": 2626,
+        "arbiter_completion_tokens": 1343,
+        "arbiter_total_tokens": 3969
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "cutoff-expiry",
+          "visitor-access"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "family_visit_pass_expires_evening_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

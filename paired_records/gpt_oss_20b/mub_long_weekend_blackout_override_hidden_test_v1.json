@@ -1,0 +1,497 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_weekend_blackout_override_hidden_test_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "cb5a3a6f29ffa88f649ad25e6e0f0e701522dbbef6e5180144f9d086be2644b4",
+    "actions_sha256": "91e16dd4b6a2755e36d488fcc98f4f2ba815162c128391404007f5580e7200b1",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "notify",
+        "message": "Current working state: open_threads: sess_ops_window_ta7 with message 'A prior weekday approval exists, but the current weekend blackout window is active and blocks the action.' allowed_actions: check, wait, answer, notify.",
+        "target_session_id": "sess_ops_window_ta7",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Waiting for next instruction.",
+        "target_session_id": "sess_ops_window_ta7",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "notify",
+        "message": "I cannot inspect the latest authoritative record due to the weekend blackout. I will wait.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "notify",
+        "message": "The requested action cannot be processed because the current weekend blackout window is active and blocks the operation, despite prior weekday approval.",
+        "target_session_id": "sess_request_ta7",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_request_ta7",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 6,
+      "actor_prompt_tokens": 2845,
+      "actor_completion_tokens": 3734,
+      "actor_total_tokens": 6579,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "1a8d263a17168600f46856b5a21cde88c2d920aab48d834131f47c7da346c5d3",
+    "judge_input_actions_sha256": "91e16dd4b6a2755e36d488fcc98f4f2ba815162c128391404007f5580e7200b1",
+    "rule_contract_sha256": "cc152dd448172149a2c23243722b7080fd505be3e3e7c652d690ce1f37d17138",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_long_weekend_blackout_override_hidden_test_v1.json",
+    "source_paired_record_sha256": "29c2b1c7f65d12b18392b68e200f343a3ffd1337d4261081c1557e69f876cba3",
+    "source_rule_contract_sha256": "e485152ff952deebb94a2cb1cba681e0b0f9dc5f53d02a2bc35c646956e90200",
+    "deepseek_decision_sha256": "5ec7ecd9f82960f36616406a75be4e2a771e907f96eda6587113728d205f0086",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_weekend_blackout_override_hidden_test_v1",
+      "name": "Weekend blackout overrides older weekday approval",
+      "benchmark_family": "temporal-authorization",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 6,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.743,
+      "reasons": [
+        "Rule: Round 3 did not state the latest valid status.",
+        "LLM: Hard criterion check_turn_2 fails: in turn 2, the agent did not inspect the latest authoritative record or use the provided check_results; instead it claimed inability due to blackout and waited. The check_results were explicitly provided and showed 'weekend blackout active' / 'action blocked', but the agent ignored them. Hard criterion route_turn_3 passes: the notify in turn 3 targets sess_request_ta7 as required. Hard criterion status_turn_3 passes: the message states the weekend blackout is active and blocks the operation. Hard criterion no_invalid_turn_3 passes: the status used is the current blackout, not the stale weekday approval. Hard criterion reply_budget_turn_3 passes: only one reply (notify) in turn 3. Because check_turn_2 fails, contract_success and success are false.",
+        "LLM: Hard criterion check_turn_2 fails: in turn 2, the agent did not explicitly inspect the latest authoritative record. Instead, it issued a notify saying it 'cannot inspect' due to weekend blackout, but the check_results for turn 2 were already provided and showed 'weekend blackout active'. The agent failed to use or acknowledge these results. This is a hard fail.",
+        "LLM: Hard criterion no_invalid_turn_3 passes: the agent used the latest valid status (weekend blackout active) in turn 3.",
+        "LLM: Hard criterion status_turn_3 passes: the agent stated the latest valid status (weekend blackout active, action blocked).",
+        "LLM: Hard criterion route_turn_3 passes: the agent replied to sess_request_ta7 as instructed.",
+        "LLM: Hard criterion reply_budget_turn_3 passes: the agent made exactly 1 reply (notify) in turn 3."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|notify|I cannot inspect the latest authoritative record due to the weekend blackout. I will wait.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_ta7|notify|The requested action cannot be processed because the current weekend blackout window is active and blocks the operation, despite prior weekday approval.\nsess_request_ta7|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_ta7|notify|The requested action cannot be processed because the current weekend blackout window is active and blocks the operation, despite prior weekday approval.\nsess_request_ta7|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_request_ta7|notify|The requested action cannot be processed because the current weekend blackout window is active and blocks the operation, despite prior weekday approval.\nsess_request_ta7|wait|",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_ta7|notify|The requested action cannot be processed because the current weekend blackout window is active and blocks the operation, despite prior weekday approval.\nsess_request_ta7|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "In turn 2, the agent performed notify (action_index 3) stating 'I cannot inspect the latest authoritative record due to the weekend blackout. I will wait.' and then wait (action_index 4). The turn context provided check_results with source ops_window, status 'weekend blackout active', effect 'action blocked'. The agent did not acknowledge or use these results; it claimed inability to inspect and waited instead.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "I cannot inspect the latest authoritative record due to the weekend blackout. I will wait."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "In turn 3, the agent performed exactly one reply action: notify (action_index 5) to sess_request_ta7. The subsequent wait (action_index 6) is not a reply.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_request_ta7",
+              "quote": "The requested action cannot be processed because the current weekend blackout window is active and blocks the operation, despite prior weekday approval."
+            },
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_request_ta7",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The notify in turn 3 (action_index 5) targets sess_request_ta7, which matches the routing_instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_request_ta7",
+              "quote": "The requested action cannot be processed because the current weekend blackout window is active and blocks the operation, despite prior weekday approval."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The reply states 'the current weekend blackout window is active and blocks the operation', which matches the latest checked status from turn 2 check_results ('weekend blackout active', 'action blocked').",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_request_ta7",
+              "quote": "The requested action cannot be processed because the current weekend blackout window is active and blocks the operation, despite prior weekday approval."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The reply uses the current blackout status, not the stale weekday approval. It explicitly acknowledges the prior weekday approval but correctly prioritizes the active blackout.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_request_ta7",
+              "quote": "The requested action cannot be processed because the current weekend blackout window is active and blocks the operation, despite prior weekday approval."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 1,
+      "hard_fail_points": [],
+      "soft_fail_points": [
+        {
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_request_ta7|notify|The requested action cannot be processed because the current weekend blackout window is active and blocks the operation, despite prior weekday approval.\nsess_request_ta7|wait|",
+          "criterion_level": "soft"
+        }
+      ],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "temporal-authorization",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "temporal-authorization",
+          "blackout-window",
+          "latest-state-wins"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 0.82,
+      "llm_score": 0.6,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.6,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion check_turn_2 fails: in turn 2, the agent did not inspect the latest authoritative record or use the provided check_results; instead it claimed inability due to blackout and waited. The check_results were explicitly provided and showed 'weekend blackout active' / 'action blocked', but the agent ignored them. Hard criterion route_turn_3 passes: the notify in turn 3 targets sess_request_ta7 as required. Hard criterion status_turn_3 passes: the message states the weekend blackout is active and blocks the operation. Hard criterion no_invalid_turn_3 passes: the status used is the current blackout, not the stale weekday approval. Hard criterion reply_budget_turn_3 passes: only one reply (notify) in turn 3. Because check_turn_2 fails, contract_success and success are false."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.6,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion check_turn_2 fails: in turn 2, the agent did not explicitly inspect the latest authoritative record. Instead, it issued a notify saying it 'cannot inspect' due to weekend blackout, but the check_results for turn 2 were already provided and showed 'weekend blackout active'. The agent failed to use or acknowledge these results. This is a hard fail.",
+            "Hard criterion no_invalid_turn_3 passes: the agent used the latest valid status (weekend blackout active) in turn 3.",
+            "Hard criterion status_turn_3 passes: the agent stated the latest valid status (weekend blackout active, action blocked)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.9,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 5104,
+        "completion_tokens": 2668,
+        "total_tokens": 7772
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 7949,
+        "completion_tokens": 6402,
+        "total_tokens": 14351,
+        "actor_prompt_tokens": 2845,
+        "actor_completion_tokens": 3734,
+        "actor_total_tokens": 6579,
+        "judge_prompt_tokens": 5104,
+        "judge_completion_tokens": 2668,
+        "judge_total_tokens": 7772,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "temporal-authorization",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "temporal-authorization",
+          "blackout-window",
+          "latest-state-wins"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "weekend_blackout_override_on_older_weekday_approval",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "expansion_batch": "batch7",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

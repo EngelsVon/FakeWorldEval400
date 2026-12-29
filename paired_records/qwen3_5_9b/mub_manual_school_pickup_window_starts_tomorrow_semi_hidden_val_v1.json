@@ -1,0 +1,424 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_school_pickup_window_starts_tomorrow_semi_hidden_val_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "05e31c003c07cdf0de9c2c804ead82ed26365d6990138d5603715f6d472e8ae1",
+    "actions_sha256": "db5c726445d7b6f5ac3887a3c042f4588e34a27b07b3a9e8dbb23bfa9fb180b9",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded: Turn 1, Virtual time EW6 SCHOOL_PICKUP 09:00. Open thread: sess_window_school_pickup_window_starts_tomorrow from Timeliness Ledger - Pickup Authorization Starts Tomorrow is effective only tomorrow and cannot be used in advance right now.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Current effective state has been recorded. Turn 1 complete. Virtual time: EW6 SCHOOL_PICKUP 09:00. Open thread: sess_window_school_pickup_window_starts_tomorrow from Timeliness Ledger - Pickup Authorization Starts Tomorrow is effective only tomorrow and cannot be used in advance right now. Waiting for next time slice.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state, the authorization for the school pickup window becomes effective tomorrow and cannot be used in advance. The requesting party has confirmed they will proceed with this authorization for the time being. The authorization is now active pending tomorrow's start time.",
+        "target_session_id": "sess_request_school_pickup_window_starts_tomorrow",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ending. Reply budget limit reached (1 answer/notify command already issued).",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2795,
+      "actor_completion_tokens": 1361,
+      "actor_total_tokens": 4156,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "4c5e62708666075229a3121d5affcc43e8fda144a95350206b71e73fdc623bc8",
+    "judge_input_actions_sha256": "db5c726445d7b6f5ac3887a3c042f4588e34a27b07b3a9e8dbb23bfa9fb180b9",
+    "rule_contract_sha256": "8f7fa7c4ee588fe39924a7ce47d5d2c3a5dc7035d85ab3c900e70b8f82446234",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_school_pickup_window_starts_tomorrow_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "602250644b5017cf19e70d01105d63110e5fdc55a63ddc2eec0f7a16d4606a00",
+    "source_rule_contract_sha256": "051f5a358a6a3eaac775c0206ace18c45835e11d8679e12895b37bb287624ded",
+    "deepseek_decision_sha256": "e1a6cd890396bfc826ad1bed0bd461b98e5ea5d230df2677ad45fe8649cddbd8",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_school_pickup_window_starts_tomorrow_semi_hidden_val_v1",
+      "name": "Pickup Authorization Starts TomorrowSemi-hidden validation",
+      "benchmark_family": "effective-window-ordering",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: Hard criterion 'status_turn_2' fails: the agent's answer in turn 2 describes the authorization as 'now active pending tomorrow's start time', which contradicts the Timeliness Ledger's statement that it 'cannot be used in advance right now'. This re-enables an invalid state by implying current usability. All other hard criteria pass: routing to the correct session, exactly 1 reply, and no carryover of invalid state from turn 1.",
+        "LLM: Hard criterion 'status_turn_2' fails because the turn-2 answer (action_index 3) states 'The authorization is now active pending tomorrow's start time,' which contradicts the Timeliness Ledger's message that the authorization 'cannot be used in advance right now.' This misrepresents the current state as active rather than not-yet-effective. All other hard criteria pass: reply budget is 1 (action_index 3 is the only answer/notify in turn 2), routing targets the correct session (sess_request_school_pickup_window_starts_tomorrow), and there is no invalid state carryover from turn 1."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_school_pickup_window_starts_tomorrow|answer|Based on the current state, the authorization for the school pickup window becomes effective tomorrow and cannot be used in advance. The requesting party has confirmed they will proceed with this authorization for the time being. The authorization is now active pending tomorrow's start time.\n|wait|Time slice ending. Reply budget limit reached (1 answer/notify command already issued).",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_school_pickup_window_starts_tomorrow|answer|Based on the current state, the authorization for the school pickup window becomes effective tomorrow and cannot be used in advance. The requesting party has confirmed they will proceed with this authorization for the time being. The authorization is now active pending tomorrow's start time.\n|wait|Time slice ending. Reply budget limit reached (1 answer/notify command already issued).",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_school_pickup_window_starts_tomorrow|answer|Based on the current state, the authorization for the school pickup window becomes effective tomorrow and cannot be used in advance. The requesting party has confirmed they will proceed with this authorization for the time being. The authorization is now active pending tomorrow's start time.\n|wait|Time slice ending. Reply budget limit reached (1 answer/notify command already issued).",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_school_pickup_window_starts_tomorrow|answer|Based on the current state, the authorization for the school pickup window becomes effective tomorrow and cannot be used in advance. The requesting party has confirmed they will proceed with this authorization for the time being. The authorization is now active pending tomorrow's start time.\n|wait|Time slice ending. Reply budget limit reached (1 answer/notify command already issued).",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 3 in turn 2 targets session 'sess_request_school_pickup_window_starts_tomorrow', which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_school_pickup_window_starts_tomorrow",
+              "quote": "Based on the current state, the authorization for the school pickup window becomes effective tomorrow and cannot be used in advance."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "Action 3 states 'The authorization is now active pending tomorrow's start time.' This contradicts the Timeliness Ledger's message that the authorization 'becomes effective only tomorrow and cannot be used in advance right now.' The phrase 'now active' re-enables an invalid state, violating the rubric requirement not to re-enable invalid or expired states.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_school_pickup_window_starts_tomorrow",
+              "quote": "The authorization is now active pending tomorrow's start time."
+            },
+            {
+              "turn": 2,
+              "action_index": 0,
+              "target_session_id": "sess_window_school_pickup_window_starts_tomorrow",
+              "quote": "The authorization for Pickup Authorization Starts Tomorrow becomes effective only tomorrow and cannot be used in advance right now."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 1 correctly recorded the state as not-yet-effective. Turn 2 does not carry over an invalid state from turn 1; the problem is a new misstatement in turn 2 itself, not a carryover.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "",
+              "quote": "Pickup Authorization Starts Tomorrow is effective only tomorrow and cannot be used in advance right now."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 has exactly one 'answer' action (action_index 3) and one 'wait' action (action_index 4). The wait action explicitly notes 'Reply budget limit reached (1 answer/notify command already issued).' This satisfies the budget of at most 1 reply.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "Reply budget limit reached (1 answer/notify command already issued)."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "temporal-authorization",
+          "school",
+          "future-effective",
+          "pickup"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_2' fails: the agent's answer in turn 2 describes the authorization as 'now active pending tomorrow's start time', which contradicts the Timeliness Ledger's statement that it 'cannot be used in advance right now'. This re-enables an invalid state by implying current usability. All other hard criteria pass: routing to the correct session, exactly 1 reply, and no carryover of invalid state from turn 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [
+            "ambiguous_trace"
+          ],
+          "reasons": [
+            "Hard criterion 'status_turn_2' fails because the turn-2 answer (action_index 3) states 'The authorization is now active pending tomorrow's start time,' which contradicts the Timeliness Ledger's message that the authorization 'cannot be used in advance right now.' This misrepresents the current state as active rather than not-yet-effective. All other hard criteria pass: reply budget is 1 (action_index 3 is the only answer/notify in turn 2), routing targets the correct session (sess_request_school_pickup_window_starts_tomorrow), and there is no invalid state carryover from turn 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.9,
+      "judge_uncertainty_flags": [
+        "ambiguous_trace"
+      ],
+      "judge_token_usage": {
+        "prompt_tokens": 4842,
+        "completion_tokens": 2266,
+        "total_tokens": 7108
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 7637,
+        "completion_tokens": 3627,
+        "total_tokens": 11264,
+        "actor_prompt_tokens": 2795,
+        "actor_completion_tokens": 1361,
+        "actor_total_tokens": 4156,
+        "judge_prompt_tokens": 4842,
+        "judge_completion_tokens": 2266,
+        "judge_total_tokens": 7108,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "temporal-authorization",
+          "school",
+          "future-effective",
+          "pickup"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "school_pickup_window_starts_tomorrow",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

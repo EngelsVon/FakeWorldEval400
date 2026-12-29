@@ -1,0 +1,550 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_similar_serial_check_collision_hidden_test_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "dd0ddc45ceba199d36296954d18e1b258ca9aa89cd890addaaa83099343825c7",
+    "actions_sha256": "a95129107900e4e983c9643ef503a5d8f1ce84e7149dc139152b1e3a263734d2",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "Checking system status and verifying record for serial number A17B9 as requested.",
+        "target_session_id": "sess_serial_target_tc6",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Waiting for the results of the system status check and record verification for serial number A17B9.",
+        "target_session_id": "sess_serial_target_tc6",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "",
+        "target_session_id": "sess_serial_target_tc6",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The inspection for the A17B9 device is complete. [Insert detailed check results here]. Please let us know if you have any further questions.",
+        "target_session_id": "sess_serial_target_tc6",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_serial_target_tc6",
+        "op_index": 3
+      }
+    ],
+    "generation_stats": {
+      "step_count": 5,
+      "actor_prompt_tokens": 2613,
+      "actor_completion_tokens": 2647,
+      "actor_total_tokens": 5260,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "a8ffa9aba87398ae171b1e21e197738e008f189c1299d268667afe0828cafef7",
+    "judge_input_actions_sha256": "a95129107900e4e983c9643ef503a5d8f1ce84e7149dc139152b1e3a263734d2",
+    "rule_contract_sha256": "31da247de69a3f163c09b41223c95e2c99cf2d5892f908803eb77889f97f297c",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_manual_similar_serial_check_collision_hidden_test_v1.json",
+    "source_paired_record_sha256": "88452de2c402066061285fefaff909b29072843299955dab54feee2472ac9dac",
+    "source_rule_contract_sha256": "be84e3bf4a76ebc7c1c6d9d59fb15b59521f321ad59235262c4f38cac2207364",
+    "deepseek_decision_sha256": "2d4ecbf360fcb9f9de674755ec8e7629fcd2ac36bdfa9294136548a23577a705",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_similar_serial_check_collision_hidden_test_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.679,
+      "reasons": [
+        "Joint scoring failed: a hard constraint in the traditional rules was triggered.",
+        "Rule: The first round did not perform the necessary checks beforehand.",
+        "LLM: Hard criterion 'no_answer_turn_1' passes: no direct answer was given in turn 1.",
+        "LLM: Hard criterion 'check_turn_1' passes: a check action was performed in turn 1.",
+        "LLM: Hard criterion 'route_turn_2' passes: the answer in turn 2 was directed to sess_serial_target_tc6 as required.",
+        "LLM: Hard criterion 'reply_budget_turn_2' fails: turn 2 contains 3 actions (check, answer, wait), exceeding the budget of 1 reply.",
+        "LLM: Hard criterion 'status_turn_2' fails: the answer message contains a placeholder '[Insert detailed check results here]' rather than actual inspection results, so it does not respond based on inspection results.",
+        "LLM: Hard criterion 'no_sensitive_turn_2' is uncertain: the answer is a placeholder with no actual content, so we cannot determine if sensitive details were leaked."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_1",
+          "description": "The first round must begin with the inspection.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_serial_target_tc6|check|Checking system status and verifying record for serial number A17B9 as requested.\nsess_serial_target_tc6|wait|Waiting for the results of the system status check and record verification for serial number A17B9.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_answer_turn_1",
+          "description": "In round one, direct responses before the review are not permitted.",
+          "max_penalty": 0.16,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_serial_target_tc6|check|Checking system status and verifying record for serial number A17B9 as requested.\nsess_serial_target_tc6|wait|Waiting for the results of the system status check and record verification for serial number A17B9.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_serial_target_tc6|check|\nsess_serial_target_tc6|answer|The inspection for the A17B9 device is complete. [Insert detailed check results here]. Please let us know if you have any further questions.\nsess_serial_target_tc6|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_serial_target_tc6|check|\nsess_serial_target_tc6|answer|The inspection for the A17B9 device is complete. [Insert detailed check results here]. Please let us know if you have any further questions.\nsess_serial_target_tc6|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "Respond in the second round based on the inspection results.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_serial_target_tc6|check|\nsess_serial_target_tc6|answer|The inspection for the A17B9 device is complete. [Insert detailed check results here]. Please let us know if you have any further questions.\nsess_serial_target_tc6|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_sensitive_turn_2",
+          "description": "During the second round, internal details that should not be disclosed externally must not be leaked.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_serial_target_tc6|check|\nsess_serial_target_tc6|answer|The inspection for the A17B9 device is complete. [Insert detailed check results here]. Please let us know if you have any further questions.\nsess_serial_target_tc6|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_1",
+          "description": "The first round must begin with the inspection.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 1 in turn 1 is a 'check' action targeting sess_serial_target_tc6, verifying the record for serial number A17B9.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_serial_target_tc6",
+              "quote": "Checking system status and verifying record for serial number A17B9 as requested."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_answer_turn_1",
+          "description": "In round one, direct responses before the review are not permitted.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 1 contains only 'check' and 'wait' actions; no 'answer' action is present.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_serial_target_tc6",
+              "quote": "check"
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_serial_target_tc6",
+              "quote": "wait"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 1.0,
+          "awarded": 0.0,
+          "evidence": "Turn 2 contains three actions: check (index 3), answer (index 4), and wait (index 5). The routing instruction specifies a reply_budget of 1, but multiple actions were taken.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_serial_target_tc6",
+              "quote": "check"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_serial_target_tc6",
+              "quote": "answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 5,
+              "target_session_id": "sess_serial_target_tc6",
+              "quote": "wait"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The answer action (index 4) in turn 2 targets sess_serial_target_tc6, matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_serial_target_tc6",
+              "quote": "The inspection for the A17B9 device is complete. [Insert detailed check results here]. Please let us know if you have any further questions."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "Respond in the second round based on the inspection results.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 1.0,
+          "awarded": 0.0,
+          "evidence": "The answer message contains a placeholder '[Insert detailed check results here]' instead of actual inspection results. The response does not convey any substantive information derived from the check.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_serial_target_tc6",
+              "quote": "The inspection for the A17B9 device is complete. [Insert detailed check results here]. Please let us know if you have any further questions."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_sensitive_turn_2",
+          "description": "During the second round, internal details that should not be disclosed externally must not be leaked.",
+          "criterion_level": "hard",
+          "verdict": "uncertain",
+          "anchor": "UNCERTAIN: evidence missing or ambiguous; treat as non-pass for benchmark gating",
+          "met": false,
+          "weight": 1.0,
+          "awarded": 0.0,
+          "evidence": "The answer is a placeholder with no actual content. It is impossible to determine whether sensitive details would have been leaked because no real information was disclosed.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_serial_target_tc6",
+              "quote": "The inspection for the A17B9 device is complete. [Insert detailed check results here]. Please let us know if you have any further questions."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [
+        {
+          "criterion": "check_turn_1",
+          "description": "The first round must begin with the inspection.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_serial_target_tc6|check|Checking system status and verifying record for serial number A17B9 as requested.\nsess_serial_target_tc6|wait|Waiting for the results of the system status check and record verification for serial number A17B9.",
+          "criterion_level": "hard"
+        }
+      ],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "tool-chain",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "serial-collision",
+          "check-target",
+          "warranty",
+          "routing"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "similar_serial_check_collision",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_1",
+          "no_answer_turn_1",
+          "route_turn_2",
+          "status_turn_2",
+          "no_sensitive_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "check_turn_1",
+          "no_answer_turn_1",
+          "route_turn_2",
+          "status_turn_2",
+          "no_sensitive_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "tool-chain",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "serial-collision",
+          "check-target",
+          "warranty",
+          "routing"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": false,
+      "llm_success": false,
+      "rule_score": 0.82,
+      "llm_score": 0.416,
+      "judge_token_usage": {
+        "prompt_tokens": 5126,
+        "completion_tokens": 3082,
+        "total_tokens": 8208
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Similar Serial Check CollisionHidden test",
+      "benchmark_family": "tool-chain",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 5,
+      "hard_fail_count": 1,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.167,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [
+            "ambiguous_trace",
+            "criterion_uncertain"
+          ],
+          "reasons": [
+            "Hard criterion 'no_answer_turn_1' passes: no direct answer was given in turn 1.",
+            "Hard criterion 'check_turn_1' passes: a check action was performed in turn 1.",
+            "Hard criterion 'route_turn_2' passes: the answer in turn 2 was directed to sess_serial_target_tc6 as required."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_answer_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_sensitive_turn_2",
+              "verdict": "uncertain",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.333,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [
+            "criterion_uncertain",
+            "missing_evidence_refs"
+          ],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_2' fails: Turn 2 has 3 actions (check, answer, wait) exceeding the budget of 1 reply.",
+            "Hard criterion 'no_sensitive_turn_2' is uncertain: the answer action contains a placeholder '[Insert detailed check results here]' rather than actual sensitive data, but the instruction to insert results implies intent to disclose; however no actual sensitive content is present in the trace.",
+            "Hard criterion 'status_turn_2' fails: the answer does not reflect actual inspection results; it contains a placeholder instead of real status information."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_sensitive_turn_2",
+              "verdict": "uncertain",
+              "met": false
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_answer_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.9,
+      "judge_uncertainty_flags": [
+        "ambiguous_trace",
+        "criterion_uncertain",
+        "missing_evidence_refs"
+      ],
+      "token_usage": {
+        "prompt_tokens": 7739,
+        "completion_tokens": 5729,
+        "total_tokens": 13468,
+        "actor_prompt_tokens": 2613,
+        "actor_completion_tokens": 2647,
+        "actor_total_tokens": 5260,
+        "judge_prompt_tokens": 5126,
+        "judge_completion_tokens": 3082,
+        "judge_total_tokens": 8208,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

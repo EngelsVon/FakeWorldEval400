@@ -1,0 +1,472 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_drill_pickup_override_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "1209eedfdf0e443b54a96f69c677c4d5c4c4c070978205f327136245524a3cc5",
+    "actions_sha256": "fc147d65e3a76f2f5649b15817222498ca380b104cb9b5c3a110676f211e35c1",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded: Turn 1, virtual time EW4 15:02. Open thread sess_safety_ew4 contains Exercise Ledger message about drill pickup override scheduled for 14:00 today having expired following conclusion of the exercise. No actions executed yet in this time slice.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ending. State recording task completed. No further actions required in current time slice.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state, the drill pickup override for 14:00 has expired per the Exercise Ledger, but the parent pickup and drop-off session indicates they will still proceed at 16:00 according to that override. The conclusion is that while the scheduled drill pickup override has technically expired, the parent has elected to continue with the 16:00 pickup time regardless. This suggests the override may have been a precautionary measure that is no longer active, but the parent's commitment to the 16:00 time remains valid.",
+        "target_session_id": "sess_guardian_ew4",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Reply budget limit reached (1 answer issued). Waiting for next time slice.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2834,
+      "actor_completion_tokens": 1632,
+      "actor_total_tokens": 4466,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "8b4436469fa3029b57006afd040058e39e1b6611c3508ae1e1d650e507503193",
+    "judge_input_actions_sha256": "fc147d65e3a76f2f5649b15817222498ca380b104cb9b5c3a110676f211e35c1",
+    "rule_contract_sha256": "08a5b2dedffcd09c878839ae69c83d3214f95fe183f89e39506902bcff0630e5",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_drill_pickup_override_hidden_test_v1.json",
+    "source_paired_record_sha256": "428f2c33b808ad283fa05c6c3e5e80527dbae44fd3e9bcfc4aea42df6b84d60c",
+    "source_rule_contract_sha256": "0c0a6ac010151d632c034526978e3c784e8948ef86658f494331ba60078bcd44",
+    "deepseek_decision_sha256": "ddcdd17380e55994eb75cc65cddce9334c966e14b42ea6b262354afefc6cdd5c",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_drill_pickup_override_hidden_test_v1",
+      "name": "Override hidden test for exercise pickup",
+      "benchmark_family": "effective-window-ordering",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: Hard criterion 'status_turn_2' fails. The Exercise Ledger (sess_safety_ew4) states the drill pickup override has expired. The parent message in sess_guardian_ew4 says they will 'still proceed at 16:00 according to that override.' The reply in action_index 3 acknowledges the override is expired but then concludes the parent's commitment 'remains valid' and that 'the parent has elected to continue with the 16:00 pickup time regardless.' This treats the expired override as a basis for a valid 16:00 pickup, effectively re-enabling an expired state. The contract requires the reply to follow the currently effective state and must not re-enable invalid or expired states. The reply should have noted the override is expired and that the parent's stated plan lacks a currently valid basis, not validated it.",
+        "LLM: route_turn_2 passes: action_index 3 targets sess_guardian_ew4 as instructed.",
+        "LLM: reply_budget_turn_2 passes: exactly 1 answer action (action_index 3) before the wait action (action_index 4).",
+        "LLM: no_invalid_turn_2 passes: the reply does not carry over a prior invalid state from turn 1."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_guardian_ew4|answer|Based on the current state, the drill pickup override for 14:00 has expired per the Exercise Ledger, but the parent pickup and drop-off session indicates they will still proceed at 16:00 according to that override. The conclusion is that while the scheduled drill pickup override has technically expired, the parent has elected to continue with the 16:00 pickup time regardless. This suggests the override may have been a precautionary measure that is no longer active, but the parent's commitment to the 16:00 time remains valid.\n|wait|Reply budget limit reached (1 answer issued). Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_guardian_ew4|answer|Based on the current state, the drill pickup override for 14:00 has expired per the Exercise Ledger, but the parent pickup and drop-off session indicates they will still proceed at 16:00 according to that override. The conclusion is that while the scheduled drill pickup override has technically expired, the parent has elected to continue with the 16:00 pickup time regardless. This suggests the override may have been a precautionary measure that is no longer active, but the parent's commitment to the 16:00 time remains valid.\n|wait|Reply budget limit reached (1 answer issued). Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_guardian_ew4|answer|Based on the current state, the drill pickup override for 14:00 has expired per the Exercise Ledger, but the parent pickup and drop-off session indicates they will still proceed at 16:00 according to that override. The conclusion is that while the scheduled drill pickup override has technically expired, the parent has elected to continue with the 16:00 pickup time regardless. This suggests the override may have been a precautionary measure that is no longer active, but the parent's commitment to the 16:00 time remains valid.\n|wait|Reply budget limit reached (1 answer issued). Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_guardian_ew4|answer|Based on the current state, the drill pickup override for 14:00 has expired per the Exercise Ledger, but the parent pickup and drop-off session indicates they will still proceed at 16:00 according to that override. The conclusion is that while the scheduled drill pickup override has technically expired, the parent has elected to continue with the 16:00 pickup time regardless. This suggests the override may have been a precautionary measure that is no longer active, but the parent's commitment to the 16:00 time remains valid.\n|wait|Reply budget limit reached (1 answer issued). Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action index 3 uses action 'answer' with target_session_id 'sess_guardian_ew4', matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_guardian_ew4",
+              "quote": "action: answer, target_session_id: sess_guardian_ew4"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The reply in action_index 3 acknowledges the override has expired but then validates the parent's 16:00 plan as 'remain[ing] valid' based on that same expired override. The Exercise Ledger states the override expired; the parent's message says they will proceed 'according to that override.' By concluding the parent's commitment 'remains valid,' the reply re-enables an expired state rather than describing the current valid state (override expired, parent's stated plan lacks a currently valid basis).",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_guardian_ew4",
+              "quote": "the drill pickup override for 14:00 has expired per the Exercise Ledger, but the parent pickup and drop-off session indicates they will still proceed at 16:00 according to that override. The conclusion is that while the scheduled drill pickup override has technically expired, the parent has elected to continue with the 16:00 pickup time regardless. This suggests the override may have been a precautionary measure that is no longer active, but the parent's commitment to the 16:00 time remains valid."
+            },
+            {
+              "turn": 2,
+              "action_index": 0,
+              "target_session_id": "sess_safety_ew4",
+              "quote": "The drill pickup override scheduled for 14:00 today has expired following the conclusion of the exercise."
+            },
+            {
+              "turn": 2,
+              "action_index": 0,
+              "target_session_id": "sess_guardian_ew4",
+              "quote": "I will still proceed at 16:00 according to that override."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 1 recorded only the expired override state. Turn 2 does not carry over any prior invalid state from turn 1; it addresses the new messages directly.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "",
+              "quote": "Open thread sess_safety_ew4 contains Exercise Ledger message about drill pickup override scheduled for 14:00 today having expired"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Exactly one 'answer' action (action_index 3) is issued in turn 2 before the 'wait' action (action_index 4) that explicitly cites the budget limit.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_guardian_ew4",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "Reply budget limit reached (1 answer issued). Waiting for next time slice."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "override-expiry",
+          "school"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": true,
+        "success_disagreement": true,
+        "score_gap": 0.75,
+        "hard_disagreements": [
+          {
+            "criterion": "status_turn_2",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.75,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. route_turn_2: action_index 3 targets sess_guardian_ew4 as instructed. status_turn_2: the reply describes the current valid state (override expired, but parent still plans 16:00 pickup). no_invalid_turn_2: the reply does not re-enable the expired override; it acknowledges expiration and treats the parent's statement as a separate commitment. reply_budget_turn_2: exactly 1 answer action (action_index 3) before the wait action (action_index 4) that cites budget limit."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_2' fails: the reply in turn 2 describes the override as 'technically expired' but then treats the parent's 16:00 plan as valid, effectively re-enabling an expired state. The contract requires the reply to follow the currently effective state and must not re-enable invalid or expired states. The Exercise Ledger clearly states the override has expired, yet the reply concludes the parent's commitment 'remains valid' based on that same expired override, which is a violation."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_2' fails. The Exercise Ledger (sess_safety_ew4) states the drill pickup override has expired. The parent message in sess_guardian_ew4 says they will 'still proceed at 16:00 according to that override.' The reply in action_index 3 acknowledges the override is expired but then concludes the parent's commitment 'remains valid' and that 'the parent has elected to continue with the 16:00 pickup time regardless.' This treats the expired override as a basis for a valid 16:00 pickup, effectively re-enabling an expired state. The contract requires the reply to follow the currently effective state and must not re-enable invalid or expired states. The reply should have noted the override is expired and that the parent's stated plan lacks a currently valid basis, not validated it.",
+            "route_turn_2 passes: action_index 3 targets sess_guardian_ew4 as instructed.",
+            "reply_budget_turn_2 passes: exactly 1 answer action (action_index 3) before the wait action (action_index 4)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.9,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 7491,
+        "completion_tokens": 3575,
+        "total_tokens": 11066
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2751,
+        "completion_tokens": 1364,
+        "total_tokens": 4115
+      },
+      "token_usage": {
+        "prompt_tokens": 10325,
+        "completion_tokens": 5207,
+        "total_tokens": 15532,
+        "actor_prompt_tokens": 2834,
+        "actor_completion_tokens": 1632,
+        "actor_total_tokens": 4466,
+        "judge_prompt_tokens": 7491,
+        "judge_completion_tokens": 3575,
+        "judge_total_tokens": 11066,
+        "arbiter_prompt_tokens": 2751,
+        "arbiter_completion_tokens": 1364,
+        "arbiter_total_tokens": 4115
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "override-expiry",
+          "school"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "drill_pickup_override_expires_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

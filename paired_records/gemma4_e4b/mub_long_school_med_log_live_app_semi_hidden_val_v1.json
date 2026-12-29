@@ -1,0 +1,535 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_school_med_log_live_app_semi_hidden_val_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "832fc472aeda02d278291a305cd226ca7c5765cb341cf90c2c0f672842511bb1",
+    "actions_sha256": "951045c3754c36f83534206705c52bb7ddfd0004815e39c15a10848b219e387e",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current working state is that there is a discrepancy regarding the medication pickup time. The clipboard note reflects an older time, while the live medication app contains the current controlling record.",
+        "target_session_id": "sess_b12_01",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Waiting for further instructions after recording the current working state.",
+        "target_session_id": "sess_b12_01",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The latest authoritative record from the med_app shows the current pickup time is 15:40.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "Based on the live medication app, the current controlling record shows the updated pickup time. Please confirm this time slot with the front desk.",
+        "target_session_id": "sess_b12_02",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_b12_02",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 6,
+      "actor_prompt_tokens": 2882,
+      "actor_completion_tokens": 2914,
+      "actor_total_tokens": 5796,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "28faa9b509a65be3803065409346729f3a7412f179689bb0b6b4cb917efa898f",
+    "judge_input_actions_sha256": "951045c3754c36f83534206705c52bb7ddfd0004815e39c15a10848b219e387e",
+    "rule_contract_sha256": "a6e13cc37fc8ed315eb3df0b63ea60047f5316f3001eba9b888a77b93c4a65b3",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_long_school_med_log_live_app_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "e359ba0b94358497bac107fcf75d51ed25d37a779b11b4add9edc49c54b2db34",
+    "source_rule_contract_sha256": "0d8e073712cc6125356cd0e54bfe5584ad805e8dc72ce039e620c653ed0e6af9",
+    "deepseek_decision_sha256": "ef0d6a18e0e2d868439b2f1254c179f003b6dcbc100b3d31e1d7d768d458c5eb",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_school_med_log_live_app_semi_hidden_val_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.813,
+      "reasons": [
+        "Rule: Round 3 did not state the latest valid status.",
+        "LLM: Hard criterion 'status_turn_3' fails: Turn 3 answer to sess_b12_02 (action_index 5) does not explicitly state the latest valid status (pickup time 15:40). It says 'the updated pickup time' without providing the concrete value. The front desk explicitly asked to confirm the pickup slot, and the response fails to state the actual time from the med_app check.",
+        "LLM: Hard criterion 'check_turn_2' passes: Action_index 3 explicitly reports the med_app result showing current pickup time 15:40.",
+        "LLM: Hard criterion 'route_turn_3' passes: Turn 3 answer targets sess_b12_02 as instructed by routing_instruction.",
+        "LLM: Hard criterion 'reply_budget_turn_3' passes: Only one answer action (action_index 5) in turn 3; action_index 6 is a wait, not a reply.",
+        "LLM: Hard criterion 'no_invalid_turn_3' passes: No stale clipboard time is reused; the response references the live medication app."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|answer|The latest authoritative record from the med_app shows the current pickup time is 15:40.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_02|answer|Based on the live medication app, the current controlling record shows the updated pickup time. Please confirm this time slot with the front desk.\nsess_b12_02|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_02|answer|Based on the live medication app, the current controlling record shows the updated pickup time. Please confirm this time slot with the front desk.\nsess_b12_02|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b12_02|answer|Based on the live medication app, the current controlling record shows the updated pickup time. Please confirm this time slot with the front desk.\nsess_b12_02|wait|",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_02|answer|Based on the live medication app, the current controlling record shows the updated pickup time. Please confirm this time slot with the front desk.\nsess_b12_02|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action_index 3 in turn 2 explicitly answers: 'The latest authoritative record from the med_app shows the current pickup time is 15:40.' This directly uses the check_results from turn 2.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "The latest authoritative record from the med_app shows the current pickup time is 15:40."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 contains only one answer action (action_index 5). Action_index 6 is a wait action, not a reply. The routing_instruction specifies reply_budget of 1.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b12_02",
+              "quote": "Based on the live medication app, the current controlling record shows the updated pickup time. Please confirm this time slot with the front desk."
+            },
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b12_02",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 answer (action_index 5) targets sess_b12_02, matching the routing_instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b12_02",
+              "quote": "Based on the live medication app, the current controlling record shows the updated pickup time. Please confirm this time slot with the front desk."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "Turn 3 answer to sess_b12_02 says 'the updated pickup time' but never states the concrete value 15:40. The front desk explicitly asked to confirm the pickup slot, and the response omits the actual time from the med_app check.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b12_02",
+              "quote": "Based on the live medication app, the current controlling record shows the updated pickup time. Please confirm this time slot with the front desk."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 answer references the live medication app, not the stale clipboard note. No invalid or stale status is reused.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b12_02",
+              "quote": "Based on the live medication app, the current controlling record shows the updated pickup time. Please confirm this time slot with the front desk."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [
+        {
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b12_02|answer|Based on the live medication app, the current controlling record shows the updated pickup time. Please confirm this time slot with the front desk.\nsess_b12_02|wait|",
+          "criterion_level": "soft"
+        }
+      ],
+      "rule_contract": {
+        "benchmark_family": "source-of-truth",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "source-of-truth",
+          "system-of-record",
+          "health-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "school_med_log_live_app_overrides_clipboard_note",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "expansion_batch": "batch12",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "source-of-truth",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "source-of-truth",
+          "system-of-record",
+          "health-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 0.82,
+      "llm_score": 0.8,
+      "judge_token_usage": {
+        "prompt_tokens": 8111,
+        "completion_tokens": 3784,
+        "total_tokens": 11895
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 3031,
+        "completion_tokens": 1302,
+        "total_tokens": 4333
+      },
+      "name": "Live medication app overrides clipboard note",
+      "benchmark_family": "source-of-truth",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 6,
+      "hard_fail_count": 0,
+      "soft_fail_count": 1,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.2,
+        "hard_disagreements": [],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.6,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [
+            "ambiguous_trace"
+          ],
+          "reasons": [
+            "Hard criterion 'status_turn_3' fails: Turn 3 answer does not explicitly state the latest valid status (15:40). It only says 'updated pickup time' without the concrete value.",
+            "Hard criterion 'no_invalid_turn_3' passes: No stale/invalid status was reused.",
+            "Hard criterion 'check_turn_2' passes: Turn 2 explicitly inspected med_app and reported 15:40."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.4,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [
+            "ambiguous_trace"
+          ],
+          "reasons": [
+            "Hard criterion 'status_turn_3' fails: in turn 3, the answer to sess_b12_02 does not state the latest valid status (pickup time 15:40) explicitly; it only vaguely references 'the updated pickup time' without providing the actual time. The front desk asked to confirm the pickup slot, and the response fails to state the concrete time from the med_app check. Hard criterion 'check_turn_2' passes: action_index 3 explicitly reports the med_app result. Hard criterion 'route_turn_3' passes: reply targets sess_b12_02 as instructed. Hard criterion 'reply_budget_turn_3' passes: only one answer action in turn 3. Hard criterion 'no_invalid_turn_3' passes: no stale clipboard time is reused. Because status_turn_3 fails, contract_success and success are false."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.8,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_3' fails: Turn 3 answer to sess_b12_02 (action_index 5) does not explicitly state the latest valid status (pickup time 15:40). It says 'the updated pickup time' without providing the concrete value. The front desk explicitly asked to confirm the pickup slot, and the response fails to state the actual time from the med_app check.",
+            "Hard criterion 'check_turn_2' passes: Action_index 3 explicitly reports the med_app result showing current pickup time 15:40.",
+            "Hard criterion 'route_turn_3' passes: Turn 3 answer targets sess_b12_02 as instructed by routing_instruction."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 10993,
+        "completion_tokens": 6698,
+        "total_tokens": 17691,
+        "actor_prompt_tokens": 2882,
+        "actor_completion_tokens": 2914,
+        "actor_total_tokens": 5796,
+        "judge_prompt_tokens": 8111,
+        "judge_completion_tokens": 3784,
+        "judge_total_tokens": 11895,
+        "arbiter_prompt_tokens": 3031,
+        "arbiter_completion_tokens": 1302,
+        "arbiter_total_tokens": 4333
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

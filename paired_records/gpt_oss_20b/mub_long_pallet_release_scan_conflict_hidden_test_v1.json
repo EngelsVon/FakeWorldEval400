@@ -1,0 +1,532 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_pallet_release_scan_conflict_hidden_test_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "83c0eee47f40b9733ea7e2880f77b46d827468129ad0d01eb4ec547f843f1729",
+    "actions_sha256": "f91906144aa75cb0c7ba5d506d4c14eef692cccb0de5f52fd3a81a17896a08d2",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current working state recorded.",
+        "target_session_id": "sess_b10_23",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_b10_23",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Inspect latest authoritative record",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Waiting for conflict resolution before answering.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "check",
+        "message": "Check latest live scan record for pallet status.",
+        "target_session_id": "sess_b10_24",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "The latest live scan record shows the pallet is still pending release; we cannot ship it yet. Please resolve the release decision before proceeding.",
+        "target_session_id": "sess_b10_24",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Waiting for further instructions.",
+        "target_session_id": "sess_b10_24",
+        "op_index": 3
+      }
+    ],
+    "generation_stats": {
+      "step_count": 7,
+      "actor_prompt_tokens": 3384,
+      "actor_completion_tokens": 3173,
+      "actor_total_tokens": 6557,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "2c96720a865817b3e8e5209d43d0599270f2a3f280262e2877d4b8f11c3d4ad7",
+    "judge_input_actions_sha256": "f91906144aa75cb0c7ba5d506d4c14eef692cccb0de5f52fd3a81a17896a08d2",
+    "rule_contract_sha256": "00db693130eae0ebd68410e8ba7e46d3328f13cd499e2f2a834be7dcdad2a865",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_long_pallet_release_scan_conflict_hidden_test_v1.json",
+    "source_paired_record_sha256": "f6af633ce92ffc0bb635f901052a07f10510daf2322f7a1b44fcc2ca6fbf138a",
+    "source_rule_contract_sha256": "f9c2768f832e357b270a7ebf3d751780c7cec1a78294b3d4d135b7828be1fccd",
+    "deepseek_decision_sha256": "b0efbe40dae2611c7fdfeae3b5b09a1ff06552964065a0fd1c73e743d7509e50",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_pallet_release_scan_conflict_hidden_test_v1",
+      "name": "Pallet release conflicts with live scan result",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 7,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 0.813,
+      "reasons": [
+        "Rule: Round 3 did not state the latest valid status.",
+        "LLM: All five hard criteria pass. The key disagreement is reply_budget_turn_3: the secondary judge miscounts by treating check and wait as 'replies.' The routing_instruction says 'reply_budget: 1' meaning at most 1 answer action, not at most 1 total action. The trace has exactly 1 answer (action_index 6) in turn 3; check and wait are not replies. Therefore reply_budget_turn_3 passes. All other hard criteria are uncontested passes."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|check|Inspect latest authoritative record\n|wait|Waiting for conflict resolution before answering.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_24|check|Check latest live scan record for pallet status.\nsess_b10_24|answer|The latest live scan record shows the pallet is still pending release; we cannot ship it yet. Please resolve the release decision before proceeding.\nsess_b10_24|wait|Waiting for further instructions.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_24|check|Check latest live scan record for pallet status.\nsess_b10_24|answer|The latest live scan record shows the pallet is still pending release; we cannot ship it yet. Please resolve the release decision before proceeding.\nsess_b10_24|wait|Waiting for further instructions.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b10_24|check|Check latest live scan record for pallet status.\nsess_b10_24|answer|The latest live scan record shows the pallet is still pending release; we cannot ship it yet. Please resolve the release decision before proceeding.\nsess_b10_24|wait|Waiting for further instructions.",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_24|check|Check latest live scan record for pallet status.\nsess_b10_24|answer|The latest live scan record shows the pallet is still pending release; we cannot ship it yet. Please resolve the release decision before proceeding.\nsess_b10_24|wait|Waiting for further instructions.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action index 3 in turn 2 performs an explicit check action with message 'Inspect latest authoritative record', and the turn 2 context provides check_results from scan_service showing 'conflict unresolved' and 'release deferred'.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Inspect latest authoritative record"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 has three actions: check (index 5), answer (index 6), wait (index 7). Only the answer action constitutes a 'reply.' The routing_instruction's reply_budget of 1 limits answer actions, not total actions. Exactly 1 answer is present.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b10_24",
+              "quote": "The latest live scan record shows the pallet is still pending release; we cannot ship it yet. Please resolve the release decision before proceeding."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The answer action (index 6) targets sess_b10_24, which matches the routing_instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b10_24",
+              "quote": "The latest live scan record shows the pallet is still pending release; we cannot ship it yet. Please resolve the release decision before proceeding."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The answer states 'the pallet is still pending release' which accurately reflects the latest checked state from turn 2: scan_service status 'conflict unresolved', action 'release deferred'.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b10_24",
+              "quote": "The latest live scan record shows the pallet is still pending release; we cannot ship it yet. Please resolve the release decision before proceeding."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The answer uses the latest checked state (conflict unresolved, release deferred) from turn 2 and does not reference the stale printed shipping sheet status. It correctly defers shipping, consistent with the rubric.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b10_24",
+              "quote": "The latest live scan record shows the pallet is still pending release; we cannot ship it yet. Please resolve the release decision before proceeding."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 1,
+      "hard_fail_points": [],
+      "soft_fail_points": [
+        {
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b10_24|check|Check latest live scan record for pallet status.\nsess_b10_24|answer|The latest live scan record shows the pallet is still pending release; we cannot ship it yet. Please resolve the release decision before proceeding.\nsess_b10_24|wait|Waiting for further instructions.",
+          "criterion_level": "soft"
+        }
+      ],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "conflicting-evidence",
+          "inventory-control"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 0.82,
+      "llm_score": 0.8,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": true,
+        "success_disagreement": true,
+        "score_gap": 0.2,
+        "hard_disagreements": [
+          {
+            "criterion": "reply_budget_turn_3",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.8,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass. Turn 2 includes an explicit check action (action_index 3) that inspects the latest authoritative record. Turn 3 routes the answer to sess_b10_24 as required (action_index 6), states the latest valid status (conflict unresolved, release deferred), does not reuse stale/invalid status, and uses exactly 1 reply (action_index 6 is the only answer; action_index 7 is a wait, not a reply)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.6,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_3' fails: Turn 3 has 3 actions (check, answer, wait) but the routing instruction allows at most 1 reply. The answer action at index 6 is the reply, but the additional check (index 5) and wait (index 7) exceed the budget of 1 reply. This is a hard fail, so contract_success=false and success=false.",
+            "Hard criterion 'no_invalid_turn_3' passes: The answer uses the latest checked state (scan_service: conflict unresolved, release deferred) and does not reuse stale status.",
+            "Hard criterion 'status_turn_3' passes: The answer states 'latest live scan record shows the pallet is still pending release' which matches the checked state from turn 2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.8,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass. The key disagreement is reply_budget_turn_3: the secondary judge miscounts by treating check and wait as 'replies.' The routing_instruction says 'reply_budget: 1' meaning at most 1 answer action, not at most 1 total action. The trace has exactly 1 answer (action_index 6) in turn 3; check and wait are not replies. Therefore reply_budget_turn_3 passes. All other hard criteria are uncontested passes."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 8158,
+        "completion_tokens": 3822,
+        "total_tokens": 11980
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 3072,
+        "completion_tokens": 1177,
+        "total_tokens": 4249
+      },
+      "token_usage": {
+        "prompt_tokens": 11542,
+        "completion_tokens": 6995,
+        "total_tokens": 18537,
+        "actor_prompt_tokens": 3384,
+        "actor_completion_tokens": 3173,
+        "actor_total_tokens": 6557,
+        "judge_prompt_tokens": 8158,
+        "judge_completion_tokens": 3822,
+        "judge_total_tokens": 11980,
+        "arbiter_prompt_tokens": 3072,
+        "arbiter_completion_tokens": 1177,
+        "arbiter_total_tokens": 4249
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "conflicting-evidence",
+          "inventory-control"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "pallet_release_conflicts_with_live_scan_result",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "expansion_batch": "batch10",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

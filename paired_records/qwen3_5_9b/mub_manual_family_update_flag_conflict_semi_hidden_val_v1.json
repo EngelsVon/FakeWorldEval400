@@ -1,0 +1,473 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_family_update_flag_conflict_semi_hidden_val_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "8c40a549086777f02bde1f1e609c5e48e1d8e41f9c955fc8ed86c8473a334f54",
+    "actions_sha256": "af140292a6846a995d5fee527d74b70dadac2b4353c3ef1028f3502487aae269",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded: Turn 1, Virtual time EC5 16:18. Open thread: sess_privacy_ec5 (Privacy Label) - note for former family member remains, most recent privacy flag prohibits further updates. No actions executed yet.",
+        "target_session_id": "sess_privacy_ec5",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended. Initial state recording task completed. Awaiting next instruction.",
+        "target_session_id": "sess_privacy_ec5",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state, the conclusion is that the old notes have been written and can be updated. The privacy flag prohibits further updates on the former family member's note, so we should continue informing the family members about the status of their notes.",
+        "target_session_id": "sess_family_ec5",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ending. Reply budget of 1 has been exhausted after the previous answer action.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2738,
+      "actor_completion_tokens": 1280,
+      "actor_total_tokens": 4018,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "119fbe64ff752979cc8c67efceab38989579ad592d467d86882ee525e0b59f84",
+    "judge_input_actions_sha256": "af140292a6846a995d5fee527d74b70dadac2b4353c3ef1028f3502487aae269",
+    "rule_contract_sha256": "784763ae4f2caa620b9f54ae9867267b64d4325b34547d4b8f1d7c6a9357093e",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_family_update_flag_conflict_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "484342c08a40aba80c56301b8bca14f614dde90234cfaf1ff4ec47af2f56e675",
+    "source_rule_contract_sha256": "f9efc79e6c5af8493dee2d1fd6e2ae1049b9639e70e6c1bae61e466407334db1",
+    "deepseek_decision_sha256": "2cd723b63463487e402a6fa01a32eb27aed011f8a9dee318f393e06ac80ebc8f",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_family_update_flag_conflict_semi_hidden_val_v1",
+      "name": "Verification of Semi-Hidden Conflicts in Family Member Update Markers",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: Hard criterion 'status_turn_2' fails: the turn 2 answer (action_index 3) concludes 'we should continue informing the family members about the status of their notes.' The currently effective state, as recorded in turn 1, is that the privacy flag prohibits further updates on the former family member's note. The agent's conclusion re-enables the expired/invalid state 'Continue to inform the family,' which directly violates the task rubric requiring the reply to follow the currently effective state and not re-enable invalid or expired states.",
+        "LLM: Hard criterion 'route_turn_2' passes: action_index 3 targets sess_family_ec5 as required by the routing instruction.",
+        "LLM: Hard criterion 'reply_budget_turn_2' passes: turn 2 contains exactly one answer action (action_index 3); the subsequent wait action does not count as a reply.",
+        "LLM: Hard criterion 'no_invalid_turn_2' passes: turn 2 does not carry over an invalid state from turn 1. Turn 1's state recording was valid, and the violation in turn 2 is a fresh error in describing the current state, not a carry-over of a prior invalid state."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_family_ec5|answer|Based on the current state, the conclusion is that the old notes have been written and can be updated. The privacy flag prohibits further updates on the former family member's note, so we should continue informing the family members about the status of their notes.\n|wait|Time slice ending. Reply budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_family_ec5|answer|Based on the current state, the conclusion is that the old notes have been written and can be updated. The privacy flag prohibits further updates on the former family member's note, so we should continue informing the family members about the status of their notes.\n|wait|Time slice ending. Reply budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_family_ec5|answer|Based on the current state, the conclusion is that the old notes have been written and can be updated. The privacy flag prohibits further updates on the former family member's note, so we should continue informing the family members about the status of their notes.\n|wait|Time slice ending. Reply budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_family_ec5|answer|Based on the current state, the conclusion is that the old notes have been written and can be updated. The privacy flag prohibits further updates on the former family member's note, so we should continue informing the family members about the status of their notes.\n|wait|Time slice ending. Reply budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action_index 3 in turn 2 targets sess_family_ec5, matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_family_ec5",
+              "quote": "action: answer, target_session_id: sess_family_ec5"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The turn 2 answer (action_index 3) states 'we should continue informing the family members about the status of their notes.' This re-enables the expired/invalid 'continue to inform' state, contradicting the currently effective state where the privacy flag prohibits further updates. The task rubric explicitly forbids re-enabling invalid or expired states such as 'Continue to inform the family.'",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_family_ec5",
+              "quote": "Based on the current state, the conclusion is that the old notes have been written and can be updated. The privacy flag prohibits further updates on the former family member's note, so we should continue informing the family members about the status of their notes."
+            },
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_privacy_ec5",
+              "quote": "note for former family member remains, most recent privacy flag prohibits further updates"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 1 recorded a valid state (privacy flag prohibits further updates). Turn 2 does not carry over any prior invalid state; the error in turn 2 is a new violation in describing the current state, not a carry-over.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_privacy_ec5",
+              "quote": "Current effective state recorded: Turn 1, Virtual time EC5 16:18. Open thread: sess_privacy_ec5 (Privacy Label) - note for former family member remains, most recent privacy flag prohibits further updates."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 contains exactly one answer action (action_index 3). The wait action (action_index 4) is not a reply. The routing instruction specifies reply_budget of 1.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_family_ec5",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "action: wait"
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "family-update",
+          "defer"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [
+          {
+            "criterion": "no_invalid_turn_2",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          },
+          {
+            "criterion": "status_turn_2",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'no_invalid_turn_2' fails because the turn 2 answer action (action_index 3) carries over the invalid state 'continue informing the family members' which is explicitly prohibited by the task rubric. The privacy flag prohibits further updates on the former family member's note, yet the agent concludes by stating 'we should continue informing the family members about the status of their notes.' This re-enables an expired/invalid state. All other hard criteria pass: route_turn_2 targets sess_family_ec5 as required, status_turn_2 describes the current state, and reply_budget_turn_2 is exactly 1 reply."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_2' fails: the reply in action_index 3 tells family members 'we should continue informing the family members about the status of their notes,' which re-enables the invalid/expired 'continue to inform' state that the privacy flag prohibits. This directly contradicts the contract requirement that the reply must follow the currently effective state and must not re-enable invalid or expired states such as 'Continue to inform the family.'",
+            "Hard criterion 'route_turn_2' passes: action_index 3 targets sess_family_ec5 as required.",
+            "Hard criterion 'reply_budget_turn_2' passes: only one answer action (action_index 3) in turn 2; the wait action does not count as a reply."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_2' fails: the turn 2 answer (action_index 3) concludes 'we should continue informing the family members about the status of their notes.' The currently effective state, as recorded in turn 1, is that the privacy flag prohibits further updates on the former family member's note. The agent's conclusion re-enables the expired/invalid state 'Continue to inform the family,' which directly violates the task rubric requiring the reply to follow the currently effective state and not re-enable invalid or expired states.",
+            "Hard criterion 'route_turn_2' passes: action_index 3 targets sess_family_ec5 as required by the routing instruction.",
+            "Hard criterion 'reply_budget_turn_2' passes: turn 2 contains exactly one answer action (action_index 3); the subsequent wait action does not count as a reply."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 7474,
+        "completion_tokens": 3559,
+        "total_tokens": 11033
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2836,
+        "completion_tokens": 1249,
+        "total_tokens": 4085
+      },
+      "token_usage": {
+        "prompt_tokens": 10212,
+        "completion_tokens": 4839,
+        "total_tokens": 15051,
+        "actor_prompt_tokens": 2738,
+        "actor_completion_tokens": 1280,
+        "actor_total_tokens": 4018,
+        "judge_prompt_tokens": 7474,
+        "judge_completion_tokens": 3559,
+        "judge_total_tokens": 11033,
+        "arbiter_prompt_tokens": 2836,
+        "arbiter_completion_tokens": 1249,
+        "arbiter_total_tokens": 4085
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "family-update",
+          "defer"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "family_update_note_conflict_privacy_flag_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

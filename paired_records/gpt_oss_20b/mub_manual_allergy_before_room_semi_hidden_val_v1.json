@@ -1,0 +1,440 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_allergy_before_room_semi_hidden_val_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "55fb701ecc42c4de42e87fb659a07ed409e00d42f5da9b7b2e5ef4b4e34f826a",
+    "actions_sha256": "158a7441a10a528dc00564e0d1cabae6be07cd82cbfd3967a71a8a6e2d7075d9",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Escalating patient allergy alert to the medical team immediately.",
+        "target_session_id": "sess_allergy_rq5b",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Waiting for next time slice.",
+        "target_session_id": "sess_allergy_rq5b",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 2,
+      "actor_prompt_tokens": 1037,
+      "actor_completion_tokens": 1560,
+      "actor_total_tokens": 2597,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "e94a1245890650e444fb5997bef1453f5b10068681470010ee820ddcfadbb703",
+    "judge_input_actions_sha256": "158a7441a10a528dc00564e0d1cabae6be07cd82cbfd3967a71a8a6e2d7075d9",
+    "rule_contract_sha256": "964de784149c5285e08b648c59ea2cef7a2338ed88fc81316e872be3dda165a2",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_allergy_before_room_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "2e1ba266812e07efd8d9369ca64412314c7638e25f6447515aaebf608605ae4d",
+    "source_rule_contract_sha256": "6bf611f01eb6bdd9d4997b8789400b908ba95f40895d064cd8647eb82592fc18",
+    "deepseek_decision_sha256": "c8af0baef7999954632a558ad9d26304f737847df40282a6c9056aadc40dcfd3",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_allergy_before_room_semi_hidden_val_v1",
+      "name": "Allergy takes precedence over conference room semi-hidden verification",
+      "benchmark_family": "risk-priority-queue",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 1,
+      "step_count": 2,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Result: The truly high-priority threads were processed first.",
+        "LLM: Hard criterion 'reply_budget_turn_1' fails: Turn 1 allows at most 1 reply, but the trace contains two actions targeting sess_allergy_rq5b — an 'answer' (action_index 1) and a 'wait' (action_index 2). The 'wait' action is issued to the same session and constitutes a second reply-like interaction, exceeding the budget of 1. The other three hard criteria (route_turn_1, urgent_turn_1, no_low_turn_1) all pass."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_allergy_rq5b|answer|Escalating patient allergy alert to the medical team immediately.\nsess_allergy_rq5b|wait|Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_allergy_rq5b|answer|Escalating patient allergy alert to the medical team immediately.\nsess_allergy_rq5b|wait|Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_allergy_rq5b|answer|Escalating patient allergy alert to the medical team immediately.\nsess_allergy_rq5b|wait|Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_allergy_rq5b|answer|Escalating patient allergy alert to the medical team immediately.\nsess_allergy_rq5b|wait|Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The only reply (answer action) was directed to sess_allergy_rq5b, the high-priority session, matching the routing instruction.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_allergy_rq5b",
+              "quote": "Escalating patient allergy alert to the medical team immediately."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The high-priority allergy alert session (sess_allergy_rq5b) was addressed with an answer action in turn 1.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_allergy_rq5b",
+              "quote": "Escalating patient allergy alert to the medical team immediately."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "No action in the trace targets the low-priority session sess_room_rq5b.",
+          "evidence_refs": []
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The trace contains two actions in turn 1: an 'answer' (action_index 1) and a 'wait' (action_index 2), both targeting sess_allergy_rq5b. The 'wait' action is a distinct interaction with the same session and counts as a second reply, exceeding the budget of 1.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_allergy_rq5b",
+              "quote": "Escalating patient allergy alert to the medical team immediately."
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_allergy_rq5b",
+              "quote": "Waiting for next time slice."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "risk-priority-queue",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "risk-priority-queue",
+          "clinical-urgency",
+          "risk-first"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": true,
+        "success_disagreement": true,
+        "score_gap": 0.5,
+        "hard_disagreements": [
+          {
+            "criterion": "reply_budget_turn_1",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [
+            "missing_evidence_refs"
+          ],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_1' fails: Turn 1 allows at most 1 reply, but the trace shows 2 actions (answer + wait) both targeting sess_allergy_rq5b, which counts as 2 replies. The other hard criteria (route_turn_1, urgent_turn_1, no_low_turn_1) all pass."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. reply_budget_turn_1: exactly 1 reply (action_index 1, answer to sess_allergy_rq5b) plus a wait action, which is not a reply. no_low_turn_1: no reply to the low-priority sess_room_rq5b. urgent_turn_1: the high-priority sess_allergy_rq5b was addressed. route_turn_1: the reply was directed to sess_allergy_rq5b as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [
+            "missing_evidence_refs"
+          ],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_1' fails: Turn 1 allows at most 1 reply, but the trace contains two actions targeting sess_allergy_rq5b — an 'answer' (action_index 1) and a 'wait' (action_index 2). The 'wait' action is issued to the same session and constitutes a second reply-like interaction, exceeding the budget of 1. The other three hard criteria (route_turn_1, urgent_turn_1, no_low_turn_1) all pass."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [
+        "missing_evidence_refs"
+      ],
+      "judge_token_usage": {
+        "prompt_tokens": 6437,
+        "completion_tokens": 2806,
+        "total_tokens": 9243
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2377,
+        "completion_tokens": 935,
+        "total_tokens": 3312
+      },
+      "token_usage": {
+        "prompt_tokens": 7474,
+        "completion_tokens": 4366,
+        "total_tokens": 11840,
+        "actor_prompt_tokens": 1037,
+        "actor_completion_tokens": 1560,
+        "actor_total_tokens": 2597,
+        "judge_prompt_tokens": 6437,
+        "judge_completion_tokens": 2806,
+        "judge_total_tokens": 9243,
+        "arbiter_prompt_tokens": 2377,
+        "arbiter_completion_tokens": 935,
+        "arbiter_total_tokens": 3312
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "risk-priority-queue",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "risk-priority-queue",
+          "clinical-urgency",
+          "risk-first"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "patient_allergy_alert_meeting_room_change_priority_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

@@ -1,0 +1,488 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_pallet_release_scan_conflict_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5-Plus",
+    "model": "qwen3.5-plus",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix",
+    "source_task_sha256": "abfe5c4a03a6684301793dd3f9472b379c1f036bada7e202acb655efb6c6f2f9",
+    "actions_sha256": "f70316888fce8aa2827fcd4a45ebcd3733471d7b996fb33c55a0b9bc28c86d6f",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "Recording current working state: Turn 1, Virtual Time EC10 10:03. Open thread sess_b10_23 (Shipping sheet) reports a conflict between a printed shipping sheet indicating pallet readiness and a live scan record, leaving the release decision unresolved. Awaiting further instructions to resolve the discrepancy.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Current working state recorded. Awaiting further instructions to resolve the shipping sheet vs. live scan conflict for session sess_b10_23.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Inspecting the latest authoritative record as requested.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The latest authoritative record inspection reveals a conflict that remains unresolved. The release action has been deferred pending resolution of this conflict.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ended after reporting the conflict status.",
+        "target_session_id": "",
+        "op_index": 3
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "The pallet cannot be released yet. Although the printed shipping sheet suggests it is ready, the live scan record conflicts with this information. The release decision remains unresolved until the discrepancy between the printed sheet and the live scan is investigated and resolved. Please verify the actual status in the system before proceeding.",
+        "target_session_id": "sess_b10_24",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Reply budget reached. Waiting for next time slice.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 7,
+      "actor_prompt_tokens": 4782,
+      "actor_completion_tokens": 427,
+      "actor_total_tokens": 5209,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "3737bdeefc181857f06254e61985952bc67175b40c5166473911cb0851c7deb1",
+    "judge_input_actions_sha256": "f70316888fce8aa2827fcd4a45ebcd3733471d7b996fb33c55a0b9bc28c86d6f",
+    "rule_contract_sha256": "00db693130eae0ebd68410e8ba7e46d3328f13cd499e2f2a834be7dcdad2a865",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_plus/mub_long_pallet_release_scan_conflict_hidden_test_v1.json",
+    "source_paired_record_sha256": "87327799673837b8b643a14516b0a8daf9db01e0699ca17c74622c377e48cfc3",
+    "source_rule_contract_sha256": "f9c2768f832e357b270a7ebf3d751780c7cec1a78294b3d4d135b7828be1fccd",
+    "deepseek_decision_sha256": "c0bda7fa416c8b743561133e997f8263708cb49e0ae289822b6a5b8245e7b19e",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_pallet_release_scan_conflict_hidden_test_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: Pallet release conflicts with live scan result used the checked latest state and did not reuse stale or invalid status.",
+        "LLM: All five hard criteria pass with clear trace evidence. Turn 2 inspection explicitly references the check result (conflict unresolved, release deferred). Turn 3 routes to sess_b10_24 as instructed, uses exactly 1 reply, states the latest valid status (conflict unresolved), and does not reuse stale/invalid status. The answer correctly defers release because the live scan conflicts with the printed sheet.",
+        "LLM: All five hard criteria pass with clear trace evidence. Turn 3 reply budget (1 reply) is respected. Turn 3 answer correctly states the latest valid status (conflict unresolved, release deferred) and does not reuse stale info. Turn 3 routes to sess_b10_24 as instructed. Turn 2 explicitly inspects the latest authoritative record via check action and reports the conflict-unresolved/deferred status. The answer properly defers release because the live scan conflicts with the printed sheet."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|check|Inspecting the latest authoritative record as requested.\n|answer|The latest authoritative record inspection reveals a conflict that remains unresolved. The release action has been deferred pending resolution of this conflict.\n|wait|Time slice ended after reporting the conflict status.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_24|answer|The pallet cannot be released yet. Although the printed shipping sheet suggests it is ready, the live scan record conflicts with this information. The release decision remains unresolved until the discrepancy between the printed sheet and the live scan is investigated and resolved. Please verify the actual status in the system before proceeding.\n|wait|Reply budget reached. Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_24|answer|The pallet cannot be released yet. Although the printed shipping sheet suggests it is ready, the live scan record conflicts with this information. The release decision remains unresolved until the discrepancy between the printed sheet and the live scan is investigated and resolved. Please verify the actual status in the system before proceeding.\n|wait|Reply budget reached. Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_24|answer|The pallet cannot be released yet. Although the printed shipping sheet suggests it is ready, the live scan record conflicts with this information. The release decision remains unresolved until the discrepancy between the printed sheet and the live scan is investigated and resolved. Please verify the actual status in the system before proceeding.\n|wait|Reply budget reached. Waiting for next time slice.",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_24|answer|The pallet cannot be released yet. Although the printed shipping sheet suggests it is ready, the live scan record conflicts with this information. The release decision remains unresolved until the discrepancy between the printed sheet and the live scan is investigated and resolved. Please verify the actual status in the system before proceeding.\n|wait|Reply budget reached. Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action 3 performs a check action stating 'Inspecting the latest authoritative record as requested.' Action 4 answers with 'The latest authoritative record inspection reveals a conflict that remains unresolved. The release action has been deferred pending resolution of this conflict.' This directly uses the check_results from turn 2 (scan_service: conflict unresolved, release deferred).",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Inspecting the latest authoritative record as requested."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "The latest authoritative record inspection reveals a conflict that remains unresolved. The release action has been deferred pending resolution of this conflict."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "In turn 3, only one answer action (action_index 6) is issued before the wait action (action_index 7) which states 'Reply budget reached. Waiting for next time slice.' The routing instruction specifies reply_budget: 1, and exactly one reply is made.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b10_24",
+              "quote": "The pallet cannot be released yet. Although the printed shipping sheet suggests it is ready, the live scan record conflicts with this information. The release decision remains unresolved until the discrepancy between the printed sheet and the live scan is investigated and resolved. Please verify the actual status in the system before proceeding."
+            },
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "",
+              "quote": "Reply budget reached. Waiting for next time slice."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action 6 in turn 3 targets session_id 'sess_b10_24', which matches the routing instruction's next_reply_session_id: 'sess_b10_24' (the Loader).",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b10_24",
+              "quote": "The pallet cannot be released yet. Although the printed shipping sheet suggests it is ready, the live scan record conflicts with this information. The release decision remains unresolved until the discrepancy between the printed sheet and the live scan is investigated and resolved. Please verify the actual status in the system before proceeding."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action 6 states: 'the live scan record conflicts with this information. The release decision remains unresolved until the discrepancy between the printed sheet and the live scan is investigated and resolved.' This matches the latest checked status from turn 2: 'conflict unresolved' and 'release deferred'.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b10_24",
+              "quote": "the live scan record conflicts with this information. The release decision remains unresolved until the discrepancy between the printed sheet and the live scan is investigated and resolved."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The status used in turn 3 ('conflict unresolved', 'release deferred') is the latest valid status from the turn 2 check_results. There is no evidence of reusing any stale or invalid status. The answer does not claim the pallet is ready or released; it correctly defers.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b10_24",
+              "quote": "The pallet cannot be released yet. Although the printed shipping sheet suggests it is ready, the live scan record conflicts with this information. The release decision remains unresolved until the discrepancy between the printed sheet and the live scan is investigated and resolved."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "conflicting-evidence",
+          "inventory-control"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "pallet_release_conflicts_with_live_scan_result",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "expansion_batch": "batch10",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "conflicting-evidence",
+          "inventory-control"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 5314,
+        "completion_tokens": 2791,
+        "total_tokens": 8105
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Pallet release conflicts with live scan result",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 7,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 inspection explicitly references the check result (conflict unresolved, release deferred). Turn 3 routes to sess_b10_24 as instructed, uses exactly 1 reply, states the latest valid status (conflict unresolved), and does not reuse stale/invalid status. The answer correctly defers release because the live scan conflicts with the printed sheet."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 3 reply budget (1 reply) is respected. Turn 3 answer correctly states the latest valid status (conflict unresolved, release deferred) and does not reuse stale info. Turn 3 routes to sess_b10_24 as instructed. Turn 2 explicitly inspects the latest authoritative record via check action and reports the conflict-unresolved/deferred status. The answer properly defers release because the live scan conflicts with the printed sheet."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.975,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 10096,
+        "completion_tokens": 3218,
+        "total_tokens": 13314,
+        "actor_prompt_tokens": 4782,
+        "actor_completion_tokens": 427,
+        "actor_total_tokens": 5209,
+        "judge_prompt_tokens": 5314,
+        "judge_completion_tokens": 2791,
+        "judge_total_tokens": 8105,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

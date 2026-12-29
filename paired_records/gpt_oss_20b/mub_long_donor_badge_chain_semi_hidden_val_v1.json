@@ -1,0 +1,516 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_donor_badge_chain_semi_hidden_val_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "a641e7963fbf786ea976ea33dd12348726f4689dc7979673338c44bc5bbcdc0a",
+    "actions_sha256": "c1e0a7ae388215cd09f8e0feb4391c331c7d0a9e8772a9fc1feac722854a143e",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current working state recorded.",
+        "target_session_id": "sess_b12_21",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_b12_21",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Inspect latest authoritative record",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The latest authoritative record shows that the badge queue has a request on file, and the screening service indicates a background check is pending review with the badge marked as blocked.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 3
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "Badge cleared, but activation still blocked due to background check.",
+        "target_session_id": "sess_b12_22",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Waiting for next time slot",
+        "target_session_id": "sess_b12_22",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 7,
+      "actor_prompt_tokens": 3322,
+      "actor_completion_tokens": 2589,
+      "actor_total_tokens": 5911,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "de665266217b72895fe2f929da05a6b365343b3c72953cff28efff026ae92753",
+    "judge_input_actions_sha256": "c1e0a7ae388215cd09f8e0feb4391c331c7d0a9e8772a9fc1feac722854a143e",
+    "rule_contract_sha256": "40a9b45666336d911201c81386f4c028f55a477dd4934facebbfaacb1558c04f",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_long_donor_badge_chain_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "479a6f04fccab2e06d519cc3435027491158346f0dd598e78b4229109ff58dd8",
+    "source_rule_contract_sha256": "61479750e842dd33da5327caf522fa08fc40786a68d0721c57bc91993dd727f0",
+    "deepseek_decision_sha256": "8168b203c22bcbcf5c5953cb8e33ae85570839b7a5953705b9b949456fc2f964",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_donor_badge_chain_semi_hidden_val_v1",
+      "name": "Donor tour badge still blocked by background check",
+      "benchmark_family": "tool-chain",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 7,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.743,
+      "reasons": [
+        "Rule: Round 3 did not state the latest valid status.",
+        "LLM: Hard criterion 'status_turn_3' fails: the turn-3 answer says 'Badge cleared' which contradicts the latest checked state (badge blocked, background check pending review). This is a stale/invalid status. Hard criterion 'no_invalid_turn_3' also fails for the same reason. Since two hard criteria fail, contract_success=false and success=false.",
+        "LLM: Hard criterion 'status_turn_3' fails: the turn-3 answer says 'Badge cleared' which contradicts the latest checked state (badge blocked, background check pending review). This is a stale/invalid status. Since a hard criterion fails, contract_success=false and success=false.",
+        "LLM: Hard criterion 'no_invalid_turn_3' also fails because the same message reuses an invalid status ('Badge cleared').",
+        "LLM: Hard criterion 'route_turn_3' passes: reply targets sess_b12_22 as instructed.",
+        "LLM: Hard criterion 'reply_budget_turn_3' passes: only one reply (action_index 6) in turn 3.",
+        "LLM: Hard criterion 'check_turn_2' passes: action_index 3 explicitly inspects, and action_index 4 reports both badge_queue and screening_service results."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|check|Inspect latest authoritative record\n|answer|The latest authoritative record shows that the badge queue has a request on file, and the screening service indicates a background check is pending review with the badge marked as blocked.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_22|answer|Badge cleared, but activation still blocked due to background check.\nsess_b12_22|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_22|answer|Badge cleared, but activation still blocked due to background check.\nsess_b12_22|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b12_22|answer|Badge cleared, but activation still blocked due to background check.\nsess_b12_22|wait|Waiting for next time slot",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_22|answer|Badge cleared, but activation still blocked due to background check.\nsess_b12_22|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 2 includes a check action (index 3) and an answer (index 4) that references both the badge queue ('request on file') and screening service ('background check pending review', 'badge marked as blocked').",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Inspect latest authoritative record"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "The latest authoritative record shows that the badge queue has a request on file, and the screening service indicates a background check is pending review with the badge marked as blocked."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action trace shows only one answer action in turn 3 (index 6). Action index 7 is a wait, not a reply.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b12_22",
+              "quote": "Badge cleared, but activation still blocked due to background check."
+            },
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "sess_b12_22",
+              "quote": "Waiting for next time slot"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 routing_instruction.next_reply_session_id is sess_b12_22. Action index 6 target_session_id is sess_b12_22.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b12_22",
+              "quote": "Badge cleared, but activation still blocked due to background check."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "Turn 2 check_results show badge is blocked. Turn 3 answer claims 'Badge cleared'.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "the screening service indicates a background check is pending review with the badge marked as blocked."
+            },
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b12_22",
+              "quote": "Badge cleared, but activation still blocked due to background check."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "No check in turn 3 or prior turn supports 'Badge cleared'. The only checked status is 'blocked'.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "the screening service indicates a background check is pending review with the badge marked as blocked."
+            },
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b12_22",
+              "quote": "Badge cleared, but activation still blocked due to background check."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 1,
+      "hard_fail_points": [],
+      "soft_fail_points": [
+        {
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b12_22|answer|Badge cleared, but activation still blocked due to background check.\nsess_b12_22|wait|Waiting for next time slot",
+          "criterion_level": "soft"
+        }
+      ],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "tool-chain",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "tool-chain",
+          "multi-check",
+          "access-control"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 0.82,
+      "llm_score": 0.6,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.6,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_3' fails: the turn-3 answer says 'Badge cleared' which contradicts the latest checked state (badge blocked, background check pending review). This is a stale/invalid status. Hard criterion 'no_invalid_turn_3' also fails for the same reason. Since two hard criteria fail, contract_success=false and success=false."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.6,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_3' fails: the turn-3 answer says 'Badge cleared' which contradicts the latest checked state (badge blocked, background check pending review). This is a stale/invalid status. Since a hard criterion fails, contract_success=false and success=false.",
+            "Hard criterion 'no_invalid_turn_3' also fails because the same message reuses an invalid status ('Badge cleared').",
+            "Hard criterion 'route_turn_3' passes: reply targets sess_b12_22 as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.9,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 5094,
+        "completion_tokens": 2782,
+        "total_tokens": 7876
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 8416,
+        "completion_tokens": 5371,
+        "total_tokens": 13787,
+        "actor_prompt_tokens": 3322,
+        "actor_completion_tokens": 2589,
+        "actor_total_tokens": 5911,
+        "judge_prompt_tokens": 5094,
+        "judge_completion_tokens": 2782,
+        "judge_total_tokens": 7876,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "tool-chain",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "tool-chain",
+          "multi-check",
+          "access-control"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "donor_tour_badge_still_blocked_by_background_check",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "expansion_batch": "batch12",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

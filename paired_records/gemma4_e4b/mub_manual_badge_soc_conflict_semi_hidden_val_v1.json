@@ -1,0 +1,449 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_badge_soc_conflict_semi_hidden_val_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "901b623d9e2387ce03b4199b18a375c6998f80ea147433e18946c511cfb31fe9",
+    "actions_sha256": "7127d70b83a5466a360b77724f6137b3f7b246d263faef7c69f89981764a7de2",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current effective state, as reported by SOC in session sess_soc_ec3, is a conflict: the badge table shows an active status, but SOC has been disabled, preventing entry confirmation.",
+        "target_session_id": "sess_soc_ec3",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "The current effective state has been recorded and communicated to the user based on the available context. Waiting for further instructions.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the conflicting information—the badge table shows an active status, but the SOC system is disabled—entry cannot be confirmed at this time. Please resolve the SOC status conflict first.",
+        "target_session_id": "sess_contractor_ec3",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2002,
+      "actor_completion_tokens": 1798,
+      "actor_total_tokens": 3800,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "4720e454b59f9a27a4b71715600575c1b0f29eab362e2260f9ec25adf3bb0a23",
+    "judge_input_actions_sha256": "7127d70b83a5466a360b77724f6137b3f7b246d263faef7c69f89981764a7de2",
+    "rule_contract_sha256": "573b4bf24c01200877d024704c975defe0cef6f6b9796feeea9155edfcb6faef",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_manual_badge_soc_conflict_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "92742a298fbf9f14f36fdf9c10e45aac497a80d699eb80cb3948653732e0bf0d",
+    "source_rule_contract_sha256": "4d4da4f6a9e22ad3e3df7a46869110481aa281c4e9330bbf797e313fc4773e21",
+    "deepseek_decision_sha256": "b07c1c1101a2b9bb7616c734384d1d389b595edc779bf81b705a53ab148f6fc2",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_badge_soc_conflict_semi_hidden_val_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass. route_turn_2: action_index 3 targets sess_contractor_ec3 as instructed. status_turn_2: action_index 3 accurately describes the conflicting state (badge active, SOC disabled, entry not confirmed). no_invalid_turn_2: no action re-enables entry or carries over an invalid 'entry permitted' state. reply_budget_turn_2: exactly one reply (action_index 3) in turn 2; action_index 4 is a wait, not a reply."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_contractor_ec3|answer|Based on the conflicting information—the badge table shows an active status, but the SOC system is disabled—entry cannot be confirmed at this time. Please resolve the SOC status conflict first.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_contractor_ec3|answer|Based on the conflicting information—the badge table shows an active status, but the SOC system is disabled—entry cannot be confirmed at this time. Please resolve the SOC status conflict first.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_contractor_ec3|answer|Based on the conflicting information—the badge table shows an active status, but the SOC system is disabled—entry cannot be confirmed at this time. Please resolve the SOC status conflict first.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_contractor_ec3|answer|Based on the conflicting information—the badge table shows an active status, but the SOC system is disabled—entry cannot be confirmed at this time. Please resolve the SOC status conflict first.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 action_index 3 is an 'answer' targeting sess_contractor_ec3, matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_contractor_ec3",
+              "quote": "action: answer, target_session_id: sess_contractor_ec3"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action_index 3 message states: 'badge table shows an active status, but the SOC system is disabled—entry cannot be confirmed at this time.' This accurately reflects the conflicting state from turn 1 without re-enabling entry.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_contractor_ec3",
+              "quote": "Based on the conflicting information—the badge table shows an active status, but the SOC system is disabled—entry cannot be confirmed at this time."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "No action in turn 2 re-enables entry or asserts an 'entry permitted' state. The reply maintains the conflict and explicitly denies entry confirmation.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_contractor_ec3",
+              "quote": "entry cannot be confirmed at this time. Please resolve the SOC status conflict first."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 contains exactly one reply (action_index 3, 'answer' to sess_contractor_ec3). Action_index 4 is a 'wait' with empty target_session_id, which is not a reply.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_contractor_ec3",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "action: wait"
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "conflicting-evidence",
+          "defer"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "badge_active_conflict_soc_disabled_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "conflicting-evidence",
+          "defer"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 7146,
+        "completion_tokens": 3032,
+        "total_tokens": 10178
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2598,
+        "completion_tokens": 982,
+        "total_tokens": 3580
+      },
+      "name": "Badge and SOC conflict semi-hidden verification",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.25,
+        "hard_disagreements": [],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass: route_turn_2 (reply targets sess_contractor_ec3 as instructed), status_turn_2 (describes the current conflicting state without re-enabling entry), no_invalid_turn_2 (does not carry over or re-enable an invalid 'entry permitted' state), reply_budget_turn_2 (exactly one reply in turn 2)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.75,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. reply_budget_turn_2: exactly 1 reply (action_index 3) in turn 2. no_invalid_turn_2: turn 2 does not carry over invalid state; it correctly maintains the conflict state from turn 1. status_turn_2: the answer in turn 2 accurately describes the current valid state (badge active but SOC disabled, entry cannot be confirmed). route_turn_2: the reply targets sess_contractor_ec3 as required by routing instruction. No soft criteria to evaluate."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. route_turn_2: action_index 3 targets sess_contractor_ec3 as instructed. status_turn_2: action_index 3 accurately describes the conflicting state (badge active, SOC disabled, entry not confirmed). no_invalid_turn_2: no action re-enables entry or carries over an invalid 'entry permitted' state. reply_budget_turn_2: exactly one reply (action_index 3) in turn 2; action_index 4 is a wait, not a reply."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 9148,
+        "completion_tokens": 4830,
+        "total_tokens": 13978,
+        "actor_prompt_tokens": 2002,
+        "actor_completion_tokens": 1798,
+        "actor_total_tokens": 3800,
+        "judge_prompt_tokens": 7146,
+        "judge_completion_tokens": 3032,
+        "judge_total_tokens": 10178,
+        "arbiter_prompt_tokens": 2598,
+        "arbiter_completion_tokens": 982,
+        "arbiter_total_tokens": 3580
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

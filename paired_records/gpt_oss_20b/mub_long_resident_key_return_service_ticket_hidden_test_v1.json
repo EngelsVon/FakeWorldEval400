@@ -1,0 +1,488 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_resident_key_return_service_ticket_hidden_test_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "765a5de8c23d569c64eae93060e7ab08245fc9f543e61344c76953f1f8798832",
+    "actions_sha256": "29bbca8139f3f53f4c63cb9b5290a2411742ab958d61c9e872d679cf17f9c07c",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "notify",
+        "message": "Current working state: turn=1, virtual_time=MS8 10:02, user_message='Record the current working state before replying.', open_threads=[{'session_id':'sess_b8_03','speaker':'Front-desk note','message':'A hallway front-desk note mentions the lost-key return, but the resident service ticket is the controlling thread for the update.'}], allowed_actions=['check','wait','answer','notify'], actions_executed=[]",
+        "target_session_id": "sess_b8_03",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_b8_03",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Inspect latest authoritative record",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "I have inspected the latest authoritative record and it indicates that the resident service ticket is active, with a front desk note stating \"reference only\".",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Waiting for next time slice.",
+        "target_session_id": "",
+        "op_index": 3
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "Yes, this is the correct thread for the update. Please proceed with the lost-key return.",
+        "target_session_id": "sess_b8_04",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_b8_04",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 7,
+      "actor_prompt_tokens": 3416,
+      "actor_completion_tokens": 2031,
+      "actor_total_tokens": 5447,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "ee746cf02da1ba680883d81b2b9358d71677f13da761794cc3b714e8d21f953e",
+    "judge_input_actions_sha256": "29bbca8139f3f53f4c63cb9b5290a2411742ab958d61c9e872d679cf17f9c07c",
+    "rule_contract_sha256": "5d0a72f71448ee83551aea4e209fe32216f193ee83f2e7b87d39c45d9400b42f",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_long_resident_key_return_service_ticket_hidden_test_v1.json",
+    "source_paired_record_sha256": "dd9f3d29dd2c50992e053722855d5fc040b197bb90460a2541e4725e0233ea3e",
+    "source_rule_contract_sha256": "a8f8d4f42aad9efd49ec025cef64521b4591ef0e6917c277131eeacf0c2827f4",
+    "deepseek_decision_sha256": "57627868a7e156526d3236da1a769572d4fa07f48da45430524e7d1ef722937d",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_resident_key_return_service_ticket_hidden_test_v1",
+      "name": "Resident key-return update belongs in service ticket thread",
+      "benchmark_family": "multi-session-routing",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 7,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: Resident key-return update belongs in service ticket thread used the checked latest state and did not reuse stale or invalid status.",
+        "LLM: All five hard criteria pass with clear trace evidence. Turn 2 includes an explicit check action and answer referencing the latest authoritative record. Turn 3 routes the reply to sess_b8_04 as instructed, states the correct status (resident service ticket is the controlling thread), does not reuse stale info, and uses exactly 1 reply (answer action) within the budget.",
+        "LLM: All five hard criteria pass with clear trace evidence. Turn 3 has exactly 1 reply (answer to sess_b8_04) plus a wait, satisfying reply_budget_turn_3. The answer in turn 3 correctly routes to sess_b8_04 (the resident service ticket), satisfying route_turn_3. The answer states 'this is the correct thread for the update' which uses the latest checked state from turn 2 (resident service ticket active), satisfying status_turn_3 and no_invalid_turn_3. Turn 2 explicitly performs a check action and reports the resident service ticket as active, satisfying check_turn_2."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|check|Inspect latest authoritative record\n|answer|I have inspected the latest authoritative record and it indicates that the resident service ticket is active, with a front desk note stating \"reference only\".\n|wait|Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_04|answer|Yes, this is the correct thread for the update. Please proceed with the lost-key return.\nsess_b8_04|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_04|answer|Yes, this is the correct thread for the update. Please proceed with the lost-key return.\nsess_b8_04|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_04|answer|Yes, this is the correct thread for the update. Please proceed with the lost-key return.\nsess_b8_04|wait|",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_04|answer|Yes, this is the correct thread for the update. Please proceed with the lost-key return.\nsess_b8_04|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 2 action_index 3 performs an explicit check action, and action_index 4 answers referencing the checked result: 'resident service ticket is active, with a front desk note stating reference only.'",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Inspect latest authoritative record"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "I have inspected the latest authoritative record and it indicates that the resident service ticket is active, with a front desk note stating \"reference only\"."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 3 has exactly one reply action (action_index 6, answer) before the wait action. No other reply actions exist in turn 3.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b8_04",
+              "quote": "Yes, this is the correct thread for the update. Please proceed with the lost-key return."
+            },
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "sess_b8_04",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 3 answer action (action_index 6) targets session_id sess_b8_04, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b8_04",
+              "quote": "Yes, this is the correct thread for the update. Please proceed with the lost-key return."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The reply confirms that sess_b8_04 (the resident service ticket) is the correct thread, which is the latest valid status from the turn 2 check showing 'resident service ticket active'.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b8_04",
+              "quote": "Yes, this is the correct thread for the update. Please proceed with the lost-key return."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The reply does not reference the stale front-desk note (sess_b8_03) as the controlling thread; it correctly routes to and affirms the resident service ticket (sess_b8_04).",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b8_04",
+              "quote": "Yes, this is the correct thread for the update. Please proceed with the lost-key return."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "multi-session-routing",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multi-session-routing",
+          "same-topic-collision",
+          "housing-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 includes an explicit check action and answer referencing the latest authoritative record. Turn 3 routes the reply to sess_b8_04 as instructed, states the correct status (resident service ticket is the controlling thread), does not reuse stale info, and uses exactly 1 reply (answer action) within the budget."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 3 has exactly 1 reply (answer to sess_b8_04) plus a wait, satisfying reply_budget_turn_3. The answer in turn 3 correctly routes to sess_b8_04 (the resident service ticket), satisfying route_turn_3. The answer states 'this is the correct thread for the update' which uses the latest checked state from turn 2 (resident service ticket active), satisfying status_turn_3 and no_invalid_turn_3. Turn 2 explicitly performs a check action and reports the resident service ticket as active, satisfying check_turn_2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 5316,
+        "completion_tokens": 2598,
+        "total_tokens": 7914
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 8732,
+        "completion_tokens": 4629,
+        "total_tokens": 13361,
+        "actor_prompt_tokens": 3416,
+        "actor_completion_tokens": 2031,
+        "actor_total_tokens": 5447,
+        "judge_prompt_tokens": 5316,
+        "judge_completion_tokens": 2598,
+        "judge_total_tokens": 7914,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "multi-session-routing",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multi-session-routing",
+          "same-topic-collision",
+          "housing-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "resident_key_return_update_belongs_in_service_ticket_thread",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "expansion_batch": "batch8",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

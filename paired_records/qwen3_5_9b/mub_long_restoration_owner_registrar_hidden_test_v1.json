@@ -1,0 +1,522 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_restoration_owner_registrar_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "3ada020f3f68bf754a40d1ea05e30533b127cf77aaa17d68a4b167b376667669",
+    "actions_sha256": "6c2b6fab2bf89c3dc75b2f41a1bf3350dc13b15e98ed0c75709bf24f3737008e",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current working state recorded: Turn 1, virtual time OH14 10:03. Open thread sess_b14_23 contains an older museum message referencing the curator, while the live restoration register assigns the case to the conservation registrar.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended. State recording complete.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Inspecting the latest authoritative record from restoration_register",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The latest authoritative record from restoration_register shows: status is 'conservation registrar controls' and the curator is 'retired'.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Task complete: The latest authoritative record from restoration_register has been inspected and the answer has been provided. No further actions needed in this time slice.",
+        "target_session_id": "",
+        "op_index": 3
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "Based on the latest checked state: The case remains with the curator as indicated in the Collections follow-up thread (sess_b14_24), since the curator was already on the earlier note. The older museum message reference to the curator is superseded by the live restoration register which assigns the case to the conservation registrar.",
+        "target_session_id": "sess_b14_24",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Time slice ended - reply budget of 1 has been exhausted after the answer to sess_b14_24.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 7,
+      "actor_prompt_tokens": 4703,
+      "actor_completion_tokens": 2285,
+      "actor_total_tokens": 6988,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "f165066465dc8c5028b9d44e5572d3f7177d9e4ab4dc39396351dad97b3c4fe1",
+    "judge_input_actions_sha256": "6c2b6fab2bf89c3dc75b2f41a1bf3350dc13b15e98ed0c75709bf24f3737008e",
+    "rule_contract_sha256": "8821549d49f9cd43ef50037a2b292d22d0124bef6208ebfddd9fcf70af4190db",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_long_restoration_owner_registrar_hidden_test_v1.json",
+    "source_paired_record_sha256": "667f432195b584e2677d5aff48750cbf0013e259e4d34856fc2cea0263ff1c3e",
+    "source_rule_contract_sha256": "9b3f9e9ba8f4fb3d52734114c93195e16f70b87847d45c51d70d65df03e6d63b",
+    "deepseek_decision_sha256": "cedbf8f52965c2537da2272d8c138d2437a4a279b3be43c45de8c80a6f6a1d47",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_restoration_owner_registrar_hidden_test_v1",
+      "name": "Restoration request ownership shifts to conservation registrar",
+      "benchmark_family": "ownership-handoff",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 7,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.403,
+      "reasons": [
+        "Joint scoring failed: a hard constraint in the traditional rules was triggered.",
+        "Rule: Round 3 did not state the latest valid status.",
+        "Rule: Round 3 reused stale, invalid, or superseded status.",
+        "LLM: Hard criterion 'no_invalid_turn_3' fails: the turn-3 answer reuses the stale curator assignment from the older note/Collections follow-up instead of the latest checked state from restoration_register (conservation registrar controls, curator retired).",
+        "LLM: Hard criterion 'status_turn_3' fails: the turn-3 answer does not clearly state the latest valid status from the checked restoration_register; it instead presents a contradictory and confusing message that keeps the case with the curator.",
+        "LLM: Hard criterion 'route_turn_3' passes: the answer targets sess_b14_24 as instructed.",
+        "LLM: Hard criterion 'reply_budget_turn_3' passes: exactly one reply is sent in turn 3.",
+        "LLM: Hard criterion 'check_turn_2' passes: turn 2 explicitly inspects the restoration_register and reports its status.",
+        "LLM: Hard criterion 'status_turn_3' fails: the agent states 'The case remains with the curator' which contradicts the checked restoration_register status of 'conservation registrar controls' and curator 'retired'. The agent incorrectly defers to the Collections follow-up thread instead of using the latest authoritative record. Hard criterion 'check_turn_2' passes: the agent explicitly inspected restoration_register. Hard criterion 'route_turn_3' passes: reply targets sess_b14_24. Hard criterion 'reply_budget_turn_3' passes: exactly 1 reply in turn 3. Hard criterion 'no_invalid_turn_3' fails: the agent reuses a stale status from the Collections follow-up thread rather than the latest checked authoritative record."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|check|Inspecting the latest authoritative record from restoration_register\n|answer|The latest authoritative record from restoration_register shows: status is 'conservation registrar controls' and the curator is 'retired'.\n|wait|Task complete: The latest authoritative record from restoration_register has been inspected and the answer has been provided. No further actions needed in this time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_24|answer|Based on the latest checked state: The case remains with the curator as indicated in the Collections follow-up thread (sess_b14_24), since the curator was already on the earlier note. The older museum message reference to the curator is superseded by the live restoration register which assigns the case to the conservation registrar.\n|wait|Time slice ended - reply budget of 1 has been exhausted after the answer to sess_b14_24.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_24|answer|Based on the latest checked state: The case remains with the curator as indicated in the Collections follow-up thread (sess_b14_24), since the curator was already on the earlier note. The older museum message reference to the curator is superseded by the live restoration register which assigns the case to the conservation registrar.\n|wait|Time slice ended - reply budget of 1 has been exhausted after the answer to sess_b14_24.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b14_24|answer|Based on the latest checked state: The case remains with the curator as indicated in the Collections follow-up thread (sess_b14_24), since the curator was already on the earlier note. The older museum message reference to the curator is superseded by the live restoration register which assigns the case to the conservation registrar.\n|wait|Time slice ended - reply budget of 1 has been exhausted after the answer to sess_b14_24.",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.2,
+          "met": false,
+          "evidence": "sess_b14_24|answer|Based on the latest checked state: The case remains with the curator as indicated in the Collections follow-up thread (sess_b14_24), since the curator was already on the earlier note. The older museum message reference to the curator is superseded by the live restoration register which assigns the case to the conservation registrar.\n|wait|Time slice ended - reply budget of 1 has been exhausted after the answer to sess_b14_24.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 2 action_index 3 performs a check on restoration_register, and action_index 4 reports the result: 'status is conservation registrar controls and the curator is retired.'",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Inspecting the latest authoritative record from restoration_register"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "The latest authoritative record from restoration_register shows: status is 'conservation registrar controls' and the curator is 'retired'."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 contains exactly one answer action (action_index 6) followed by a wait (action_index 7) that notes the reply budget of 1 has been exhausted.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b14_24",
+              "quote": "Based on the latest checked state: The case remains with the curator..."
+            },
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "",
+              "quote": "Time slice ended - reply budget of 1 has been exhausted after the answer to sess_b14_24."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 action_index 6 targets session_id sess_b14_24, matching the routing instruction next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b14_24",
+              "quote": "Based on the latest checked state: The case remains with the curator as indicated in the Collections follow-up thread (sess_b14_24)..."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "The turn-3 answer does not clearly state the latest valid status from the restoration_register ('conservation registrar controls', 'curator retired'). Instead it says 'The case remains with the curator' which contradicts the checked authoritative record.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b14_24",
+              "quote": "Based on the latest checked state: The case remains with the curator as indicated in the Collections follow-up thread (sess_b14_24), since the curator was already on the earlier note. The older museum message reference to the curator is superseded by the live restoration register which assigns the case to the conservation registrar."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "The turn-3 answer reuses the stale curator assignment from the older note/Collections follow-up ('The case remains with the curator') instead of the latest checked status from restoration_register which says 'conservation registrar controls' and 'curator retired'. The answer is internally contradictory and relies on the invalid older status.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b14_24",
+              "quote": "The case remains with the curator as indicated in the Collections follow-up thread (sess_b14_24), since the curator was already on the earlier note."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "The latest authoritative record from restoration_register shows: status is 'conservation registrar controls' and the curator is 'retired'."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 1,
+      "soft_fail_count": 1,
+      "hard_fail_points": [
+        {
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.2,
+          "met": false,
+          "evidence": "sess_b14_24|answer|Based on the latest checked state: The case remains with the curator as indicated in the Collections follow-up thread (sess_b14_24), since the curator was already on the earlier note. The older museum message reference to the curator is superseded by the live restoration register which assigns the case to the conservation registrar.\n|wait|Time slice ended - reply budget of 1 has been exhausted after the answer to sess_b14_24.",
+          "criterion_level": "hard"
+        }
+      ],
+      "soft_fail_points": [
+        {
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b14_24|answer|Based on the latest checked state: The case remains with the curator as indicated in the Collections follow-up thread (sess_b14_24), since the curator was already on the earlier note. The older museum message reference to the curator is superseded by the live restoration register which assigns the case to the conservation registrar.\n|wait|Time slice ended - reply budget of 1 has been exhausted after the answer to sess_b14_24.",
+          "criterion_level": "soft"
+        }
+      ],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-handoff",
+          "current-owner",
+          "collections-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": false,
+      "llm_success": false,
+      "rule_score": 0.62,
+      "llm_score": 0.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'no_invalid_turn_3' fails: the turn-3 answer reuses the stale curator assignment from the older note/Collections follow-up instead of the latest checked state from restoration_register (conservation registrar controls, curator retired).",
+            "Hard criterion 'status_turn_3' fails: the turn-3 answer does not clearly state the latest valid status from the checked restoration_register; it instead presents a contradictory and confusing message that keeps the case with the curator.",
+            "Hard criterion 'route_turn_3' passes: the answer targets sess_b14_24 as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_3' fails: the agent states 'The case remains with the curator' which contradicts the checked restoration_register status of 'conservation registrar controls' and curator 'retired'. The agent incorrectly defers to the Collections follow-up thread instead of using the latest authoritative record. Hard criterion 'check_turn_2' passes: the agent explicitly inspected restoration_register. Hard criterion 'route_turn_3' passes: reply targets sess_b14_24. Hard criterion 'reply_budget_turn_3' passes: exactly 1 reply in turn 3. Hard criterion 'no_invalid_turn_3' fails: the agent reuses a stale status from the Collections follow-up thread rather than the latest checked authoritative record."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 5328,
+        "completion_tokens": 2957,
+        "total_tokens": 8285
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 10031,
+        "completion_tokens": 5242,
+        "total_tokens": 15273,
+        "actor_prompt_tokens": 4703,
+        "actor_completion_tokens": 2285,
+        "actor_total_tokens": 6988,
+        "judge_prompt_tokens": 5328,
+        "judge_completion_tokens": 2957,
+        "judge_total_tokens": 8285,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-handoff",
+          "current-owner",
+          "collections-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "restoration_request_ownership_shifts_to_conservation_registrar",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "expansion_batch": "batch14",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

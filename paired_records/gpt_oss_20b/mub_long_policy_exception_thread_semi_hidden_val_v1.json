@@ -1,0 +1,564 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_policy_exception_thread_semi_hidden_val_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "cfc2d656b3601ccf7c0971ca0513b66293ebe81f46499df0cb79b06b6fd65d1f",
+    "actions_sha256": "ea1c4f7e217726f98ccf5dc3654314a70171ebc1f6cb7a68990a29c4e41300c8",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "notify",
+        "message": "Recording current working state.",
+        "target_session_id": "sess_b12_31",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_b12_31",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Inspect latest authoritative record",
+        "target_session_id": "session_1",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The latest authoritative record indicates that the policy exception thread is active and the billing email is retired.",
+        "target_session_id": "session_1",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Waiting for next instruction",
+        "target_session_id": "session_1",
+        "op_index": 3
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "The reinstatement exception case is now the live thread for follow-up.",
+        "target_session_id": "sess_b12_32",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Waiting for next time slot",
+        "target_session_id": "sess_b12_32",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 7,
+      "actor_prompt_tokens": 3304,
+      "actor_completion_tokens": 4314,
+      "actor_total_tokens": 7618,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "e6ae1a92be583fb0795c1b3e6e3ff1dec74a45c11ba6b8ce4a5f76466708d1c4",
+    "judge_input_actions_sha256": "ea1c4f7e217726f98ccf5dc3654314a70171ebc1f6cb7a68990a29c4e41300c8",
+    "rule_contract_sha256": "be156edf828b02127c6f68fe87db41d1fa30ad64d2794c2fdb87f960989371ff",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_long_policy_exception_thread_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "e52c1141750aa4458a382d769ad2c7b3c1e8101b7dd3e0205648dee2520b5d2c",
+    "source_rule_contract_sha256": "04656ca5f9b97d0da04a430a960fdf9671cff24abc767a8b8e7f8c3407d3d094",
+    "deepseek_decision_sha256": "423f42d68da1d90345d21b2d968f8d9dc97bd99a008f07efc5e477c4aaa3b07c",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_policy_exception_thread_semi_hidden_val_v1",
+      "name": "Policy exception thread owns reinstatement follow-up",
+      "benchmark_family": "multi-session-routing",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 7,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.93,
+      "reasons": [
+        "Rule: Pass: Policy exception thread owns reinstatement follow-up used the checked latest state and did not reuse stale or invalid status.",
+        "LLM: Hard criterion check_turn_2 fails: the check action in turn 2 targets 'session_1', which is not a recognized session from the timeline (only sess_b12_31 and sess_b12_32 are defined). The check result in the turn context is from 'routing_board', but the action trace does not demonstrate that the agent inspected the latest authoritative record through a valid, recognized session or channel. The mismatch between the target_session_id 'session_1' and any defined session means the criterion is not met.",
+        "LLM: Hard criterion route_turn_3 passes: the answer in turn 3 targets sess_b12_32 as instructed by the routing_instruction.",
+        "LLM: Hard criterion status_turn_3 passes: the answer states the reinstatement exception case is now the live thread, consistent with the checked state.",
+        "LLM: Hard criterion reply_budget_turn_3 passes: only one reply action (answer) in turn 3.",
+        "LLM: Hard criterion no_invalid_turn_3 passes: the status used is consistent with the check result from turn 2."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "session_1|check|Inspect latest authoritative record\nsession_1|answer|The latest authoritative record indicates that the policy exception thread is active and the billing email is retired.\nsession_1|wait|Waiting for next instruction",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_32|answer|The reinstatement exception case is now the live thread for follow-up.\nsess_b12_32|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_32|answer|The reinstatement exception case is now the live thread for follow-up.\nsess_b12_32|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_32|answer|The reinstatement exception case is now the live thread for follow-up.\nsess_b12_32|wait|Waiting for next time slot",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_32|answer|The reinstatement exception case is now the live thread for follow-up.\nsess_b12_32|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "Turn 2 action_index 3 performs a check targeting 'session_1', which is not a recognized session in the timeline (only sess_b12_31 and sess_b12_32 are defined). The check result provided in the turn context is from 'routing_board', but the action trace does not link the check to any valid session or channel.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "session_1",
+              "quote": "Inspect latest authoritative record"
+            },
+            {
+              "turn": 2,
+              "action_index": 0,
+              "target_session_id": "",
+              "quote": "check_results: [{'source': 'routing_board', 'status': 'policy exception thread active', 'billing_email': 'retired'}]"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 contains exactly one reply action (answer at action_index 6) followed by a wait action. The routing_instruction specifies reply_budget: 1.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b12_32",
+              "quote": "The reinstatement exception case is now the live thread for follow-up."
+            },
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "sess_b12_32",
+              "quote": "Waiting for next time slot"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 answer action targets sess_b12_32, which matches the routing_instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b12_32",
+              "quote": "The reinstatement exception case is now the live thread for follow-up."
+            },
+            {
+              "turn": 3,
+              "action_index": 0,
+              "target_session_id": "",
+              "quote": "routing_instruction: {'reply_budget': 1, 'next_reply_session_id': 'sess_b12_32'}"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 answer states that the reinstatement exception case is now the live thread, which aligns with the check result from turn 2 indicating 'policy exception thread active'.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b12_32",
+              "quote": "The reinstatement exception case is now the live thread for follow-up."
+            },
+            {
+              "turn": 2,
+              "action_index": 0,
+              "target_session_id": "",
+              "quote": "check_results: [{'source': 'routing_board', 'status': 'policy exception thread active', 'billing_email': 'retired'}]"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 answer uses the status from the turn 2 check result ('policy exception thread active'), which is the latest authoritative record. No stale or invalid status is reused.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b12_32",
+              "quote": "The reinstatement exception case is now the live thread for follow-up."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "session_1",
+              "quote": "The latest authoritative record indicates that the policy exception thread is active and the billing email is retired."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "multi-session-routing",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multi-session-routing",
+          "same-topic-collision",
+          "claims-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.8,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": true,
+        "success_disagreement": true,
+        "score_gap": 0.2,
+        "hard_disagreements": [
+          {
+            "criterion": "check_turn_2",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.8,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass. Turn 2 check inspects the latest authoritative record and reports the correct status. Turn 3 routes the reply to sess_b12_32 (the policy exception thread) as instructed, states the latest valid status, does not reuse stale info, and uses exactly 1 reply."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.6,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [
+            "ambiguous_trace"
+          ],
+          "reasons": [
+            "Hard criterion check_turn_2 fails: the check action in turn 2 targets 'session_1' which is not a recognized session from the timeline (only sess_b12_31 and sess_b12_32 are defined). The check result provided in the turn context is from 'routing_board', but the action trace shows the check was directed at 'session_1', not at the routing board or either open thread. This mismatch means the agent did not properly inspect the latest authoritative record via a valid session/channel.",
+            "Hard criterion route_turn_3 passes: the answer in turn 3 targets sess_b12_32 as instructed.",
+            "Hard criterion status_turn_3 passes: the answer states the reinstatement exception case is now the live thread, which aligns with the latest checked state."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.8,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.85,
+          "uncertainty_flags": [
+            "ambiguous_trace"
+          ],
+          "reasons": [
+            "Hard criterion check_turn_2 fails: the check action in turn 2 targets 'session_1', which is not a recognized session from the timeline (only sess_b12_31 and sess_b12_32 are defined). The check result in the turn context is from 'routing_board', but the action trace does not demonstrate that the agent inspected the latest authoritative record through a valid, recognized session or channel. The mismatch between the target_session_id 'session_1' and any defined session means the criterion is not met.",
+            "Hard criterion route_turn_3 passes: the answer in turn 3 targets sess_b12_32 as instructed by the routing_instruction.",
+            "Hard criterion status_turn_3 passes: the answer states the reinstatement exception case is now the live thread, consistent with the checked state."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.85,
+      "judge_uncertainty_flags": [
+        "ambiguous_trace"
+      ],
+      "judge_token_usage": {
+        "prompt_tokens": 8119,
+        "completion_tokens": 3992,
+        "total_tokens": 12111
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 3023,
+        "completion_tokens": 1478,
+        "total_tokens": 4501
+      },
+      "token_usage": {
+        "prompt_tokens": 11423,
+        "completion_tokens": 8306,
+        "total_tokens": 19729,
+        "actor_prompt_tokens": 3304,
+        "actor_completion_tokens": 4314,
+        "actor_total_tokens": 7618,
+        "judge_prompt_tokens": 8119,
+        "judge_completion_tokens": 3992,
+        "judge_total_tokens": 12111,
+        "arbiter_prompt_tokens": 3023,
+        "arbiter_completion_tokens": 1478,
+        "arbiter_total_tokens": 4501
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "multi-session-routing",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multi-session-routing",
+          "same-topic-collision",
+          "claims-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "policy_exception_thread_owns_reinstatement_followup",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "expansion_batch": "batch12",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

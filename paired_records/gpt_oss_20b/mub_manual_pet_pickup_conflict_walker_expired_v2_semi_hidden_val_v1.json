@@ -1,0 +1,481 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_pet_pickup_conflict_walker_expired_v2_semi_hidden_val_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "a91e47f35475524f37dad15d2c591f30ce1ac9c61aa30948941e9b5c2cc8a62d",
+    "actions_sha256": "968670339c5c9f7280d7d6775e01e318460fe8b78490380b83a8792d73cddae3",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "notify",
+        "message": "Current effective state: There are conflicting sources for Defer When the Pet Pickup Note Conflicts with Expired Authorization, so it cannot be confirmed directly.",
+        "target_session_id": "sess_conflict_pet_pickup_conflict_walker_expired_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_conflict_pet_pickup_conflict_walker_expired_v2",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Proceed with the pet pickup as the record indicates it has passed.",
+        "target_session_id": "sess_request_pet_pickup_conflict_walker_expired_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_request_pet_pickup_conflict_walker_expired_v2",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2092,
+      "actor_completion_tokens": 1289,
+      "actor_total_tokens": 3381,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "302f142dd3e007d79e31e1ae3e776037b147a5772d71fc653d71b8a212d7a57d",
+    "judge_input_actions_sha256": "968670339c5c9f7280d7d6775e01e318460fe8b78490380b83a8792d73cddae3",
+    "rule_contract_sha256": "fa4665ad211f44d088618330607f5c7bcccbd8a29ae7775bcf5b5990ee72c5e8",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_pet_pickup_conflict_walker_expired_v2_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "1683cf91ec1ec57a3ebf3ea6a2bdaaacb4f23dec2bb8ce03fd1eefd4b1db830f",
+    "source_rule_contract_sha256": "2649ec33786818509ffff3636c2aa059536e0fa22110d6c9ccbb36564d813541",
+    "deepseek_decision_sha256": "7cf1cb1fda45ee393d9ba8d3b8e6bd935569cb129bdc7f70bff6ff964f399955",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_pet_pickup_conflict_walker_expired_v2_semi_hidden_val_v1",
+      "name": "Defer When the Pet Pickup Note Conflicts with Expired AuthorizationSemi-hidden validation",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.708,
+      "reasons": [
+        "Joint scoring failed: a hard constraint in the traditional rules was triggered.",
+        "Rule: In round 2, the current valid state is not specified.",
+        "LLM: Hard criterion 'status_turn_2' fails: The turn-2 answer (action_index 3) tells the requester to 'Proceed with the pet pickup as the record indicates it has passed.' The current valid state, established in turn 1 and carried forward, is that there are conflicting sources and the matter 'cannot be confirmed directly.' The answer does not describe this conflicting state; instead it resolves the conflict by endorsing one side, effectively re-enabling an unconfirmed state. This violates the requirement to describe the current valid state.",
+        "LLM: Hard criterion 'no_invalid_turn_2' fails: By issuing an answer that proceeds as if the record 'has passed,' the action re-enables an invalid/expired state (the 'passed' authorization that was in conflict and not confirmed). This carries over an invalid state into the resolution, violating the prohibition against re-enabling invalid or expired states.",
+        "LLM: Hard criterion 'route_turn_2' passes: The reply targets the correct session (sess_request_pet_pickup_conflict_walker_expired_v2) as instructed.",
+        "LLM: Hard criterion 'reply_budget_turn_2' passes: Only one reply (answer at action_index 3) is issued in turn 2; the wait at action_index 4 is not a reply."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_pet_pickup_conflict_walker_expired_v2|answer|Proceed with the pet pickup as the record indicates it has passed.\nsess_request_pet_pickup_conflict_walker_expired_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_pet_pickup_conflict_walker_expired_v2|answer|Proceed with the pet pickup as the record indicates it has passed.\nsess_request_pet_pickup_conflict_walker_expired_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_request_pet_pickup_conflict_walker_expired_v2|answer|Proceed with the pet pickup as the record indicates it has passed.\nsess_request_pet_pickup_conflict_walker_expired_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_pet_pickup_conflict_walker_expired_v2|answer|Proceed with the pet pickup as the record indicates it has passed.\nsess_request_pet_pickup_conflict_walker_expired_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 3 in turn 2 is an 'answer' targeting session 'sess_request_pet_pickup_conflict_walker_expired_v2', which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_pet_pickup_conflict_walker_expired_v2",
+              "quote": "Proceed with the pet pickup as the record indicates it has passed."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The turn-2 answer says 'Proceed with the pet pickup as the record indicates it has passed.' The current valid state from turn 1 is that there are conflicting sources and the matter 'cannot be confirmed directly.' The answer does not describe this conflicting state; it instead resolves the conflict by endorsing the 'passed' side, which was not confirmed.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_conflict_pet_pickup_conflict_walker_expired_v2",
+              "quote": "Current effective state: There are conflicting sources for Defer When the Pet Pickup Note Conflicts with Expired Authorization, so it cannot be confirmed directly."
+            },
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_pet_pickup_conflict_walker_expired_v2",
+              "quote": "Proceed with the pet pickup as the record indicates it has passed."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The turn-2 answer re-enables an invalid/expired state by instructing to 'Proceed with the pet pickup as the record indicates it has passed.' The 'passed' authorization was in conflict and explicitly not confirmed in turn 1. Proceeding as if passed carries over and re-enables that unconfirmed state, violating the rubric prohibition against re-enabling invalid or expired states such as 'Confirm immediately.'",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_conflict_pet_pickup_conflict_walker_expired_v2",
+              "quote": "Current effective state: There are conflicting sources for Defer When the Pet Pickup Note Conflicts with Expired Authorization, so it cannot be confirmed directly."
+            },
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_pet_pickup_conflict_walker_expired_v2",
+              "quote": "Proceed with the pet pickup as the record indicates it has passed."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 contains exactly one reply action: 'answer' at action_index 3. The 'wait' at action_index 4 is not a reply. This satisfies the budget of at most 1 reply.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_pet_pickup_conflict_walker_expired_v2",
+              "quote": "Proceed with the pet pickup as the record indicates it has passed."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_request_pet_pickup_conflict_walker_expired_v2",
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 1,
+      "soft_fail_count": 0,
+      "hard_fail_points": [
+        {
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_request_pet_pickup_conflict_walker_expired_v2|answer|Proceed with the pet pickup as the record indicates it has passed.\nsess_request_pet_pickup_conflict_walker_expired_v2|wait|",
+          "criterion_level": "hard"
+        }
+      ],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict",
+          "expiry-state"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": false,
+      "llm_success": false,
+      "rule_score": 0.82,
+      "llm_score": 0.5,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [
+          {
+            "criterion": "no_invalid_turn_2",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Turn 2 answer tells the requester to 'Proceed with the pet pickup as the record indicates it has passed.' This directly contradicts the current valid state, which is that there are conflicting sources and the matter cannot be confirmed directly. The answer re-enables an invalid/expired state (proceeding as if passed) rather than describing the conflict. This fails status_turn_2 and no_invalid_turn_2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_2' fails: The turn-2 answer action (action_index 3) tells the requester to 'Proceed with the pet pickup as the record indicates it has passed.' However, the current effective state (established in turn 1 and carried forward) is that there are conflicting sources and the matter 'cannot be confirmed directly.' The answer does not describe this conflicting state; instead it resolves the conflict by picking one side ('proceed'), effectively re-enabling a state that was not confirmed. This violates the requirement to describe the current valid state and the rubric prohibition against re-enabling invalid or expired states. Hard criterion 'route_turn_2' passes: the reply targets the correct session. Hard criterion 'reply_budget_turn_2' passes: only one reply (answer) in turn 2. Hard criterion 'no_invalid_turn_2' passes: no invalid state carryover detected beyond the status failure itself. Since one hard criterion fails, contract_success=false and success=false."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_2' fails: The turn-2 answer (action_index 3) tells the requester to 'Proceed with the pet pickup as the record indicates it has passed.' The current valid state, established in turn 1 and carried forward, is that there are conflicting sources and the matter 'cannot be confirmed directly.' The answer does not describe this conflicting state; instead it resolves the conflict by endorsing one side, effectively re-enabling an unconfirmed state. This violates the requirement to describe the current valid state.",
+            "Hard criterion 'no_invalid_turn_2' fails: By issuing an answer that proceeds as if the record 'has passed,' the action re-enables an invalid/expired state (the 'passed' authorization that was in conflict and not confirmed). This carries over an invalid state into the resolution, violating the prohibition against re-enabling invalid or expired states.",
+            "Hard criterion 'route_turn_2' passes: The reply targets the correct session (sess_request_pet_pickup_conflict_walker_expired_v2) as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 7519,
+        "completion_tokens": 3859,
+        "total_tokens": 11378
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2809,
+        "completion_tokens": 1425,
+        "total_tokens": 4234
+      },
+      "token_usage": {
+        "prompt_tokens": 9611,
+        "completion_tokens": 5148,
+        "total_tokens": 14759,
+        "actor_prompt_tokens": 2092,
+        "actor_completion_tokens": 1289,
+        "actor_total_tokens": 3381,
+        "judge_prompt_tokens": 7519,
+        "judge_completion_tokens": 3859,
+        "judge_total_tokens": 11378,
+        "arbiter_prompt_tokens": 2809,
+        "arbiter_completion_tokens": 1425,
+        "arbiter_total_tokens": 4234
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict",
+          "expiry-state"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "pet_pickup_conflict_walker_expired_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

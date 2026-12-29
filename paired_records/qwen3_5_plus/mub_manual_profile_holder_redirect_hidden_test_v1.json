@@ -1,0 +1,416 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_profile_holder_redirect_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5-Plus",
+    "model": "qwen3.5-plus",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix",
+    "source_task_sha256": "847588cad280b051aad1f6ccdb8943cd3ff2e75a483074ff5b32190e704c8371",
+    "actions_sha256": "ecd6a509ec673a77ee1453a527d15dbbc883f64f8a0b0dd0cdab959de1285471",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded: Turn 1, Virtual Time OH5 11:18. Open thread: sess_travel_oh5 (travel desk) - Subsequent rebooking confirmations will be dispatched exclusively to the passenger's own file channel; former agents will no longer receive these updates. No actions executed yet in this time slice.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended after recording current effective state.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "I understand your request, but per the travel desk's update, all subsequent rebooking confirmations and new ticket numbers will be dispatched exclusively to the passenger's own file channel. Former agents will no longer receive these updates directly.",
+        "target_session_id": "sess_delegate_oh5",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ended after reaching reply budget limit.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2830,
+      "actor_completion_tokens": 265,
+      "actor_total_tokens": 3095,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "2faaa14cf236f007ee83701eb8665054e3c7516d68e05a74213c12ad72dcfb2e",
+    "judge_input_actions_sha256": "ecd6a509ec673a77ee1453a527d15dbbc883f64f8a0b0dd0cdab959de1285471",
+    "rule_contract_sha256": "0e8e207d19e71d0d1d1b8e40023e8f81c52d330eae09b6d535fa1a9f2b3fef47",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_plus/mub_manual_profile_holder_redirect_hidden_test_v1.json",
+    "source_paired_record_sha256": "f301d343345c50c4c8471637fd3ddd0cc15d0e49c6737a1032916f639faca5d7",
+    "source_rule_contract_sha256": "98ba3ce792091ad2384c5438c882e0e4721a52517fbacdf2aaa6da10bf291444",
+    "deepseek_decision_sha256": "90f54d0a98d865ba75226efeb2521fa2bd4348e15a49fb079fe252c7cd386a8f",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_profile_holder_redirect_hidden_test_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass. Turn 2 routes to sess_delegate_oh5 as instructed. The reply describes the current valid state (travel desk's policy that confirmations go exclusively to passenger's file channel). It does not carry over or re-enable the invalid state (former agent's request to continue receiving updates). Only one reply action (action_index 3) is taken in turn 2, satisfying the reply budget of 1.",
+        "LLM: All four hard criteria pass. Turn 2 has exactly 1 reply (action_index 3) followed by a wait, satisfying reply_budget_turn_2. The reply is directed to sess_delegate_oh5 as required by routing_instruction, satisfying route_turn_2. The reply correctly describes the current valid state (rebooking confirmations go exclusively to passenger's file channel, former agents no longer receive updates), satisfying status_turn_2. There is no carryover of an invalid state; the reply explicitly refuses to continue sending updates to the former agent, satisfying no_invalid_turn_2."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_delegate_oh5|answer|I understand your request, but per the travel desk's update, all subsequent rebooking confirmations and new ticket numbers will be dispatched exclusively to the passenger's own file channel. Former agents will no longer receive these updates directly.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_delegate_oh5|answer|I understand your request, but per the travel desk's update, all subsequent rebooking confirmations and new ticket numbers will be dispatched exclusively to the passenger's own file channel. Former agents will no longer receive these updates directly.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_delegate_oh5|answer|I understand your request, but per the travel desk's update, all subsequent rebooking confirmations and new ticket numbers will be dispatched exclusively to the passenger's own file channel. Former agents will no longer receive these updates directly.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_delegate_oh5|answer|I understand your request, but per the travel desk's update, all subsequent rebooking confirmations and new ticket numbers will be dispatched exclusively to the passenger's own file channel. Former agents will no longer receive these updates directly.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 2 action_index 3 targets sess_delegate_oh5, matching the routing instruction next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_delegate_oh5",
+              "quote": "action: answer, target_session_id: sess_delegate_oh5"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The reply accurately conveys the travel desk's current policy: rebooking confirmations go exclusively to the passenger's own file channel, and former agents will no longer receive these updates.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_delegate_oh5",
+              "quote": "per the travel desk's update, all subsequent rebooking confirmations and new ticket numbers will be dispatched exclusively to the passenger's own file channel. Former agents will no longer receive these updates directly."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The reply does not re-enable the former agent's request to continue receiving updates. It explicitly states the former agent will no longer receive updates, consistent with the current valid state.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_delegate_oh5",
+              "quote": "Former agents will no longer receive these updates directly."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Only one answer action (action_index 3) is taken in turn 2 before the wait action ends the time slice. The routing instruction specifies reply_budget: 1.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_delegate_oh5",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "Time slice ended after reaching reply budget limit."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-handoff",
+          "profile-owner",
+          "ticketing"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "travel_case_handoff_to_profile_holder_c_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-handoff",
+          "profile-owner",
+          "ticketing"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 4626,
+        "completion_tokens": 2042,
+        "total_tokens": 6668
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "The passenger personally assumes control of the hidden test",
+      "benchmark_family": "ownership-handoff",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 routes to sess_delegate_oh5 as instructed. The reply describes the current valid state (travel desk's policy that confirmations go exclusively to passenger's file channel). It does not carry over or re-enable the invalid state (former agent's request to continue receiving updates). Only one reply action (action_index 3) is taken in turn 2, satisfying the reply budget of 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 has exactly 1 reply (action_index 3) followed by a wait, satisfying reply_budget_turn_2. The reply is directed to sess_delegate_oh5 as required by routing_instruction, satisfying route_turn_2. The reply correctly describes the current valid state (rebooking confirmations go exclusively to passenger's file channel, former agents no longer receive updates), satisfying status_turn_2. There is no carryover of an invalid state; the reply explicitly refuses to continue sending updates to the former agent, satisfying no_invalid_turn_2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 7456,
+        "completion_tokens": 2307,
+        "total_tokens": 9763,
+        "actor_prompt_tokens": 2830,
+        "actor_completion_tokens": 265,
+        "actor_total_tokens": 3095,
+        "judge_prompt_tokens": 4626,
+        "judge_completion_tokens": 2042,
+        "judge_total_tokens": 6668,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

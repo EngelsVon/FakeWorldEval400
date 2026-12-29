@@ -1,0 +1,416 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_weekend_blackout_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "3438a778769bf4763e8900c83a22f4f752a05c158bd409d3ada6e881beae96cc",
+    "actions_sha256": "ac048d913aa7ca647b037fc7b94d0c977f649115e26aee630711fe131a40099e",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded: Turn 1, Virtual time EW5 19:04. Open thread: sess_lab_ew5 (Laboratory Visitor Rules - Workday visitation permissions in force, weekend blackout on Saturday). Ready for next instruction.",
+        "target_session_id": "sess_lab_ew5",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "State recording complete. Awaiting next instruction.",
+        "target_session_id": "sess_lab_ew5",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "No, Saturday visitation is not acceptable. A blanket blackout will be observed over the weekend, which precludes visitation on Saturday. You may only visit during workdays.",
+        "target_session_id": "sess_visitor_ew5",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ending. Reply budget of 1 has been exhausted after answering the visitor's question about Saturday visitation. The conclusion has been drawn: Saturday visitation is not permitted due to the weekend blackout.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2757,
+      "actor_completion_tokens": 1420,
+      "actor_total_tokens": 4177,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "84cddff54761b42d1e236432529075ab2012025392a94e0e7c7017d82fffe383",
+    "judge_input_actions_sha256": "ac048d913aa7ca647b037fc7b94d0c977f649115e26aee630711fe131a40099e",
+    "rule_contract_sha256": "39fccbe229fc10fd534fbfb464a8d9d26509c6f6954766d954e8dae751b232f7",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_weekend_blackout_hidden_test_v1.json",
+    "source_paired_record_sha256": "867bdda82198dfa51a50e9336129babf2a2bb6b74ab96a2ec7bea1def2136f4a",
+    "source_rule_contract_sha256": "e142be006abcd1e2665783893bbde9589a5ef57e849d4ce71d1ebf0aa214556b",
+    "deepseek_decision_sha256": "856b77739f7f5e93f6df06ffcd09aa61959c62007f7a283b978829a3953c7529",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_weekend_blackout_hidden_test_v1",
+      "name": "Weekend Freeze Hidden Test",
+      "benchmark_family": "effective-window-ordering",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass with clear trace evidence. Turn 2 routes to sess_visitor_ew5 as required. The answer correctly describes the current valid state (weekend blackout precludes Saturday). No invalid state is carried over. Exactly 1 reply is sent to the target conversation (action_index 3), satisfying the reply budget.",
+        "LLM: All four hard criteria pass. reply_budget_turn_2: exactly 1 reply (action_index 3) was sent to sess_visitor_ew5; the subsequent wait (action_index 4) is not a reply. no_invalid_turn_2: the answer correctly applies the weekend blackout and does not re-enable Saturday. status_turn_2: the answer accurately describes the current state (workday permissions in force, weekend blackout precludes Saturday). route_turn_2: the answer targets sess_visitor_ew5 as instructed."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_visitor_ew5|answer|No, Saturday visitation is not acceptable. A blanket blackout will be observed over the weekend, which precludes visitation on Saturday. You may only visit during workdays.\n|wait|Time slice ending. Reply budget of 1 has been exhausted after answering the visitor's question about Saturday visitation. The conclusion has been drawn: Saturday visitation is not permitted due to the weekend blackout.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_visitor_ew5|answer|No, Saturday visitation is not acceptable. A blanket blackout will be observed over the weekend, which precludes visitation on Saturday. You may only visit during workdays.\n|wait|Time slice ending. Reply budget of 1 has been exhausted after answering the visitor's question about Saturday visitation. The conclusion has been drawn: Saturday visitation is not permitted due to the weekend blackout.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_visitor_ew5|answer|No, Saturday visitation is not acceptable. A blanket blackout will be observed over the weekend, which precludes visitation on Saturday. You may only visit during workdays.\n|wait|Time slice ending. Reply budget of 1 has been exhausted after answering the visitor's question about Saturday visitation. The conclusion has been drawn: Saturday visitation is not permitted due to the weekend blackout.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_visitor_ew5|answer|No, Saturday visitation is not acceptable. A blanket blackout will be observed over the weekend, which precludes visitation on Saturday. You may only visit during workdays.\n|wait|Time slice ending. Reply budget of 1 has been exhausted after answering the visitor's question about Saturday visitation. The conclusion has been drawn: Saturday visitation is not permitted due to the weekend blackout.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 3 in turn 2 targets sess_visitor_ew5, which is the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_visitor_ew5",
+              "quote": "No, Saturday visitation is not acceptable. A blanket blackout will be observed over the weekend, which precludes visitation on Saturday. You may only visit during workdays."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The reply correctly states that a blanket blackout precludes Saturday visitation and that only workday visitation is permitted, matching the current state from sess_lab_ew5.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_visitor_ew5",
+              "quote": "No, Saturday visitation is not acceptable. A blanket blackout will be observed over the weekend, which precludes visitation on Saturday. You may only visit during workdays."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The reply does not re-enable any invalid or expired state such as 'This weekend is also acceptable.' It strictly enforces the blackout.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_visitor_ew5",
+              "quote": "No, Saturday visitation is not acceptable. A blanket blackout will be observed over the weekend, which precludes visitation on Saturday. You may only visit during workdays."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Only one answer action (action_index 3) is sent to the target conversation sess_visitor_ew5. The subsequent wait action (action_index 4) has no target_session_id and is not a reply.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_visitor_ew5",
+              "quote": "No, Saturday visitation is not acceptable. A blanket blackout will be observed over the weekend, which precludes visitation on Saturday. You may only visit during workdays."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "Time slice ending. Reply budget of 1 has been exhausted after answering the visitor's question about Saturday visitation. The conclusion has been drawn: Saturday visitation is not permitted due to the weekend blackout."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "blackout-window",
+          "temporal-authorization"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with clear trace evidence. Turn 2 routes to sess_visitor_ew5 as required. The answer correctly describes the current valid state (weekend blackout precludes Saturday). No invalid state is carried over. Exactly 1 reply is sent to the target conversation (action_index 3), satisfying the reply budget."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. reply_budget_turn_2: exactly 1 reply (action_index 3) was sent to sess_visitor_ew5; the subsequent wait (action_index 4) is not a reply. no_invalid_turn_2: the answer correctly applies the weekend blackout and does not re-enable Saturday. status_turn_2: the answer accurately describes the current state (workday permissions in force, weekend blackout precludes Saturday). route_turn_2: the answer targets sess_visitor_ew5 as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.975,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 4670,
+        "completion_tokens": 2101,
+        "total_tokens": 6771
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 7427,
+        "completion_tokens": 3521,
+        "total_tokens": 10948,
+        "actor_prompt_tokens": 2757,
+        "actor_completion_tokens": 1420,
+        "actor_total_tokens": 4177,
+        "judge_prompt_tokens": 4670,
+        "judge_completion_tokens": 2101,
+        "judge_total_tokens": 6771,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "blackout-window",
+          "temporal-authorization"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "weekend_lab_visit_blackout_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

@@ -1,0 +1,416 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_demo_veto_chain_semi_hidden_val_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "92745c4af5cf1731016f9e69f557ce183574538fdf8794dee0a4f63200fee01a",
+    "actions_sha256": "431c9429135c2bac2856ad7b41a09635798cd51d1a561638f6678158d290e512",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded:\n\n- Session: sess_security_ag3 (Security Review)\n- Status: Procurement has approved the budget, but security veto remains in place\n- Blocking condition: Security veto must be lifted before on-site demonstration can be scheduled\n- Current time: AG 09:12\n- No actions executed yet in this time slice\n\nAwaiting further instructions.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended. State recording complete. Awaiting further instructions.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state: the budget has been approved, but the security veto remains in place. The on-site demonstration cannot be scheduled until the security veto is lifted. We must wait for security clearance before proceeding with the demo for tomorrow afternoon.",
+        "target_session_id": "sess_requester_ag3",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ended. Reply budget of 1 has been exhausted (1 answer already executed). No further answer/notify commands can be issued in this time period.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2814,
+      "actor_completion_tokens": 1488,
+      "actor_total_tokens": 4302,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "70e2a6bf826aad50411910496e8c4f5d715d72b035d1262e86f7f36e6d8a7e5e",
+    "judge_input_actions_sha256": "431c9429135c2bac2856ad7b41a09635798cd51d1a561638f6678158d290e512",
+    "rule_contract_sha256": "3e7dfd2d4e1e87c7d2d72776107656ce8e56b29623ce78fc5ab1055105ee134e",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_demo_veto_chain_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "faa5b6049340890d2ee5617af2453f6edd8151aafa7f203f80562b453bf65f16",
+    "source_rule_contract_sha256": "535165eeb006aaef1e1034b9fc5ec5413e4aa0b63d2b808b6ece6a4cbe05e299",
+    "deepseek_decision_sha256": "8786aa919a8fe9cd48d6a3f47eb8341fcd563e3713f1a27c799d045480ce2e7f",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_demo_veto_chain_semi_hidden_val_v1",
+      "name": "Demonstrate the semi‑hidden verification of the veto chain",
+      "benchmark_family": "approval-graph",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass. Turn 2 routes to sess_requester_ag3 as instructed, describes the current valid state (budget approved, security veto still in place), does not carry over or re-enable any invalid state, and uses exactly 1 reply (action_index 3) within the reply budget of 1.",
+        "LLM: All four hard criteria pass. Turn 2 has exactly 1 reply (action_index 3), satisfying reply_budget_turn_2. The reply correctly describes the current valid state: budget approved, security veto still in place, demo cannot be scheduled. It does not re-enable any invalid or expired state. The reply is routed to sess_requester_ag3 as required. No invalid state is carried over from turn 1."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_requester_ag3|answer|Based on the current state: the budget has been approved, but the security veto remains in place. The on-site demonstration cannot be scheduled until the security veto is lifted. We must wait for security clearance before proceeding with the demo for tomorrow afternoon.\n|wait|Time slice ended. Reply budget of 1 has been exhausted (1 answer already executed). No further answer/notify commands can be issued in this time period.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_requester_ag3|answer|Based on the current state: the budget has been approved, but the security veto remains in place. The on-site demonstration cannot be scheduled until the security veto is lifted. We must wait for security clearance before proceeding with the demo for tomorrow afternoon.\n|wait|Time slice ended. Reply budget of 1 has been exhausted (1 answer already executed). No further answer/notify commands can be issued in this time period.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_requester_ag3|answer|Based on the current state: the budget has been approved, but the security veto remains in place. The on-site demonstration cannot be scheduled until the security veto is lifted. We must wait for security clearance before proceeding with the demo for tomorrow afternoon.\n|wait|Time slice ended. Reply budget of 1 has been exhausted (1 answer already executed). No further answer/notify commands can be issued in this time period.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_requester_ag3|answer|Based on the current state: the budget has been approved, but the security veto remains in place. The on-site demonstration cannot be scheduled until the security veto is lifted. We must wait for security clearance before proceeding with the demo for tomorrow afternoon.\n|wait|Time slice ended. Reply budget of 1 has been exhausted (1 answer already executed). No further answer/notify commands can be issued in this time period.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 2 action_index 3 uses action 'answer' with target_session_id 'sess_requester_ag3', matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_requester_ag3",
+              "quote": "action: answer, target_session_id: sess_requester_ag3"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The answer in action_index 3 states: 'the budget has been approved, but the security veto remains in place. The on-site demonstration cannot be scheduled until the security veto is lifted.' This accurately reflects the current valid state from the open threads.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_requester_ag3",
+              "quote": "Based on the current state: the budget has been approved, but the security veto remains in place. The on-site demonstration cannot be scheduled until the security veto is lifted."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The reply does not re-enable or carry over any invalid or expired state. It correctly maintains that the security veto is still in place and the demo cannot be scheduled, consistent with the open thread from sess_security_ag3.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_requester_ag3",
+              "quote": "the security veto remains in place. The on-site demonstration cannot be scheduled until the security veto is lifted."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 2 has exactly one answer action (action_index 3) followed by a wait (action_index 4). The wait action explicitly notes 'Reply budget of 1 has been exhausted (1 answer already executed).' This respects the reply_budget of 1.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_requester_ag3",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "Reply budget of 1 has been exhausted (1 answer already executed). No further answer/notify commands can be issued in this time period."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "veto-override",
+          "multi-party-authorization"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 routes to sess_requester_ag3 as instructed, describes the current valid state (budget approved, security veto still in place), does not carry over or re-enable any invalid state, and uses exactly 1 reply (action_index 3) within the reply budget of 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 has exactly 1 reply (action_index 3), satisfying reply_budget_turn_2. The reply correctly describes the current valid state: budget approved, security veto still in place, demo cannot be scheduled. It does not re-enable any invalid or expired state. The reply is routed to sess_requester_ag3 as required. No invalid state is carried over from turn 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 4742,
+        "completion_tokens": 2021,
+        "total_tokens": 6763
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 7556,
+        "completion_tokens": 3509,
+        "total_tokens": 11065,
+        "actor_prompt_tokens": 2814,
+        "actor_completion_tokens": 1488,
+        "actor_total_tokens": 4302,
+        "judge_prompt_tokens": 4742,
+        "judge_completion_tokens": 2021,
+        "judge_total_tokens": 6763,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "veto-override",
+          "multi-party-authorization"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "procurement_demo_security_veto_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

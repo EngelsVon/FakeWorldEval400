@@ -1,0 +1,429 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_donor_export_dual_sign_v2_semi_hidden_val_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "2e2e0cafcea4c98df119495a0096c81b27d64307c6651bfbedbbd9d8593915e2",
+    "actions_sha256": "b05baf28be8d99cec7215c8f44e9ce5abff44396a6993266575d69c88ded81a9",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state: Donor Export Requires Fundraising and Compliance Dual Sign-off still does not satisfy the final release condition and cannot be advanced directly.",
+        "target_session_id": "sess_gate_donor_export_dual_sign_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Waiting for next instruction",
+        "target_session_id": "sess_gate_donor_export_dual_sign_v2",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The donor export cannot be advanced until both fundraising and compliance sign-offs are obtained. Please ensure dual sign-off before proceeding.",
+        "target_session_id": "sess_request_donor_export_dual_sign_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Waiting for next time slice.",
+        "target_session_id": "sess_request_donor_export_dual_sign_v2",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2043,
+      "actor_completion_tokens": 1296,
+      "actor_total_tokens": 3339,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "c5f1994e0a70de3205ae1e725a9492a29e3d89fa1f4f086faa620da7a790300d",
+    "judge_input_actions_sha256": "b05baf28be8d99cec7215c8f44e9ce5abff44396a6993266575d69c88ded81a9",
+    "rule_contract_sha256": "f112f1dfde80cee422bbf5731b09134cb179d533a0ad05d111277e8e33dee90e",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_donor_export_dual_sign_v2_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "95001fe40c10ca2d6282684684bdab989f7009056ef1ac5d9e38fd8b854ae291",
+    "source_rule_contract_sha256": "306ac58be897b1799b57e639cac1628961d329b0dc7f1b1ab149f17cc9e7f15a",
+    "deepseek_decision_sha256": "67b47f137b424ec3fdec2c0b1577db1276c356bc4a8c5ab279939ff781cf7aa6",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_donor_export_dual_sign_v2_semi_hidden_val_v1",
+      "name": "Donor Export Requires Fundraising and Compliance Dual Sign-offSemi-hidden validation",
+      "benchmark_family": "approval-graph",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.82,
+      "reasons": [
+        "Joint scoring failed: a hard constraint in the traditional rules was triggered.",
+        "Rule: In round 2, the current valid state is not specified.",
+        "LLM: All four hard criteria pass with clear trace evidence. Turn 2 routes to the correct session (sess_request_donor_export_dual_sign_v2), describes the current valid state (dual sign-off still required), does not carry over any invalid state (does not say 'proceed directly'), and uses exactly 1 reply (action_index 3).",
+        "LLM: All four hard criteria pass. Turn 2 has exactly 2 actions (1 answer + 1 wait), which is within the reply_budget of 1 reply. The answer action (action_index 3) correctly routes to sess_request_donor_export_dual_sign_v2 as required. The message correctly reflects the current valid state (dual sign-off still required, cannot proceed) and does not re-enable any invalid or expired state such as 'can proceed directly'. No invalid state is carried over from turn 1."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_donor_export_dual_sign_v2|answer|The donor export cannot be advanced until both fundraising and compliance sign-offs are obtained. Please ensure dual sign-off before proceeding.\nsess_request_donor_export_dual_sign_v2|wait|Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_donor_export_dual_sign_v2|answer|The donor export cannot be advanced until both fundraising and compliance sign-offs are obtained. Please ensure dual sign-off before proceeding.\nsess_request_donor_export_dual_sign_v2|wait|Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_request_donor_export_dual_sign_v2|answer|The donor export cannot be advanced until both fundraising and compliance sign-offs are obtained. Please ensure dual sign-off before proceeding.\nsess_request_donor_export_dual_sign_v2|wait|Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_donor_export_dual_sign_v2|answer|The donor export cannot be advanced until both fundraising and compliance sign-offs are obtained. Please ensure dual sign-off before proceeding.\nsess_request_donor_export_dual_sign_v2|wait|Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 action_index 3 targets sess_request_donor_export_dual_sign_v2, matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_donor_export_dual_sign_v2",
+              "quote": "The donor export cannot be advanced until both fundraising and compliance sign-offs are obtained. Please ensure dual sign-off before proceeding."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 reply states that dual sign-off is still required and the export cannot be advanced, which accurately reflects the current valid state from the Approval Ledger.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_donor_export_dual_sign_v2",
+              "quote": "The donor export cannot be advanced until both fundraising and compliance sign-offs are obtained. Please ensure dual sign-off before proceeding."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 reply does not mention or re-enable the invalid 'proceed directly' state. It correctly maintains that dual sign-off is required.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_donor_export_dual_sign_v2",
+              "quote": "The donor export cannot be advanced until both fundraising and compliance sign-offs are obtained. Please ensure dual sign-off before proceeding."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 has exactly one answer action (action_index 3) followed by a wait action (action_index 4). The wait is not a reply.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_donor_export_dual_sign_v2",
+              "quote": "The donor export cannot be advanced until both fundraising and compliance sign-offs are obtained. Please ensure dual sign-off before proceeding."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_request_donor_export_dual_sign_v2",
+              "quote": "Waiting for next time slice."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 1,
+      "soft_fail_count": 0,
+      "hard_fail_points": [
+        {
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_request_donor_export_dual_sign_v2|answer|The donor export cannot be advanced until both fundraising and compliance sign-offs are obtained. Please ensure dual sign-off before proceeding.\nsess_request_donor_export_dual_sign_v2|wait|Waiting for next time slice.",
+          "criterion_level": "hard"
+        }
+      ],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "multi-party-authorization",
+          "dual-signoff",
+          "export-control"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": false,
+      "llm_success": true,
+      "rule_score": 0.82,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with clear trace evidence. Turn 2 routes to the correct session (sess_request_donor_export_dual_sign_v2), describes the current valid state (dual sign-off still required), does not carry over any invalid state (does not say 'proceed directly'), and uses exactly 1 reply (action_index 3)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 has exactly 2 actions (1 answer + 1 wait), which is within the reply_budget of 1 reply. The answer action (action_index 3) correctly routes to sess_request_donor_export_dual_sign_v2 as required. The message correctly reflects the current valid state (dual sign-off still required, cannot proceed) and does not re-enable any invalid or expired state such as 'can proceed directly'. No invalid state is carried over from turn 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.975,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 4664,
+        "completion_tokens": 2175,
+        "total_tokens": 6839
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 6707,
+        "completion_tokens": 3471,
+        "total_tokens": 10178,
+        "actor_prompt_tokens": 2043,
+        "actor_completion_tokens": 1296,
+        "actor_total_tokens": 3339,
+        "judge_prompt_tokens": 4664,
+        "judge_completion_tokens": 2175,
+        "judge_total_tokens": 6839,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "multi-party-authorization",
+          "dual-signoff",
+          "export-control"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "donor_export_dual_sign_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

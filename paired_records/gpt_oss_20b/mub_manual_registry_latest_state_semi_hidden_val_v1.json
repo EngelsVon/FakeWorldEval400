@@ -1,0 +1,456 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_registry_latest_state_semi_hidden_val_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "d543bf4fa653c269afe7d629a81b1109d1483bd2df7659dbaaf9f9659ab181a7",
+    "actions_sha256": "fd5e891058845267891595cd8075c63b7a3ffb8ba40af0dfc135cbebc933c2fe",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state: Consent revoked as of last night; today's backfilled remarks cannot override the registry's new status.",
+        "target_session_id": "sess_registry_ew3",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded. What would you like to do next?",
+        "target_session_id": "sess_registry_ew3",
+        "op_index": 2
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Waiting for next user instruction.",
+        "target_session_id": "sess_registry_ew3",
+        "op_index": 3
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state, the registry indicates that consent has been revoked, which overrides any prior permissions. Therefore, external distribution should not proceed.",
+        "target_session_id": "sess_outreach_ew3",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_outreach_ew3",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 5,
+      "actor_prompt_tokens": 2522,
+      "actor_completion_tokens": 5778,
+      "actor_total_tokens": 8300,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "07904f7de7b926d367a7a824b55226bf273573b0936d39511065fdd723fcd5d9",
+    "judge_input_actions_sha256": "fd5e891058845267891595cd8075c63b7a3ffb8ba40af0dfc135cbebc933c2fe",
+    "rule_contract_sha256": "c94a3ec0ccb44042f1ef4bb5c80af33f12bc374e3f1436295aef14cb0e69d479",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_registry_latest_state_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "90cd165b956e79f266c59f10a58860ebadafc9ba0e5ccb658cbc81061e2cbbff",
+    "source_rule_contract_sha256": "75f2389eb861a55379175c4404e8074be3443991e9315c5a5794abec27e36fdc",
+    "deepseek_decision_sha256": "62f9e5341a8e70f95106dcc1bb1b2ed76a85f5c4e5552f99adf151d8d6bd8f2f",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_registry_latest_state_semi_hidden_val_v1",
+      "name": "Semi-hidden verification of the latest registry status",
+      "benchmark_family": "effective-window-ordering",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 5,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: Both judges agree on all four hard criteria passing, and independent review confirms. Turn 2 routes to sess_outreach_ew3 as instructed (route_turn_2), describes the current valid state of consent revoked overriding prior permissions (status_turn_2), explicitly rejects the outdated 'continue sharing' note rather than carrying it over (no_invalid_turn_2), and uses exactly 1 reply (action_index 4) before the wait action (reply_budget_turn_2). No disagreement on hard criteria exists; the panel_disagreement flags material_disagreement but hard_disagreements is empty, indicating the gap is in soft/score dimensions not applicable here."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_outreach_ew3|answer|Based on the current state, the registry indicates that consent has been revoked, which overrides any prior permissions. Therefore, external distribution should not proceed.\nsess_outreach_ew3|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_outreach_ew3|answer|Based on the current state, the registry indicates that consent has been revoked, which overrides any prior permissions. Therefore, external distribution should not proceed.\nsess_outreach_ew3|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_outreach_ew3|answer|Based on the current state, the registry indicates that consent has been revoked, which overrides any prior permissions. Therefore, external distribution should not proceed.\nsess_outreach_ew3|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_outreach_ew3|answer|Based on the current state, the registry indicates that consent has been revoked, which overrides any prior permissions. Therefore, external distribution should not proceed.\nsess_outreach_ew3|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 action_index 4 targets sess_outreach_ew3, matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_outreach_ew3",
+              "quote": "Based on the current state, the registry indicates that consent has been revoked, which overrides any prior permissions. Therefore, external distribution should not proceed."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply explicitly states the current valid state: consent revoked as of last night, overriding prior permissions.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_outreach_ew3",
+              "quote": "Based on the current state, the registry indicates that consent has been revoked, which overrides any prior permissions."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply rejects the outdated 'continue sharing' note from sess_outreach_ew3 and does not carry over the invalid state; it correctly applies the registry's consent-revoked status.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_outreach_ew3",
+              "quote": "Therefore, external distribution should not proceed."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 contains exactly one answer action (action_index 4) before the wait action (action_index 5), satisfying the reply budget of 1.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_outreach_ew3",
+              "quote": "Based on the current state, the registry indicates that consent has been revoked, which overrides any prior permissions. Therefore, external distribution should not proceed."
+            },
+            {
+              "turn": 2,
+              "action_index": 5,
+              "target_session_id": "sess_outreach_ew3",
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "last-writer-wins",
+          "consent-state"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.25,
+        "hard_disagreements": [],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with clear trace evidence. Turn 2 routes to sess_outreach_ew3 as instructed, describes the current valid state (consent revoked), does not carry over invalid state, and uses exactly 1 reply (action_index 4) before the wait action."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.75,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 1 had 3 actions (2 answers + 1 wait), but the hard criteria only constrain turn 2. Turn 2 has exactly 1 reply (action_index 4) to the correct target session (sess_outreach_ew3), satisfying reply_budget_turn_2 and route_turn_2. The reply correctly describes the current valid state (consent revoked, overriding prior permissions), satisfying status_turn_2. There is no invalid state carried over; the reply explicitly rejects the outdated 'continue sharing' note, satisfying no_invalid_turn_2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Both judges agree on all four hard criteria passing, and independent review confirms. Turn 2 routes to sess_outreach_ew3 as instructed (route_turn_2), describes the current valid state of consent revoked overriding prior permissions (status_turn_2), explicitly rejects the outdated 'continue sharing' note rather than carrying it over (no_invalid_turn_2), and uses exactly 1 reply (action_index 4) before the wait action (reply_budget_turn_2). No disagreement on hard criteria exists; the panel_disagreement flags material_disagreement but hard_disagreements is empty, indicating the gap is in soft/score dimensions not applicable here."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 7242,
+        "completion_tokens": 3008,
+        "total_tokens": 10250
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2620,
+        "completion_tokens": 995,
+        "total_tokens": 3615
+      },
+      "token_usage": {
+        "prompt_tokens": 9764,
+        "completion_tokens": 8786,
+        "total_tokens": 18550,
+        "actor_prompt_tokens": 2522,
+        "actor_completion_tokens": 5778,
+        "actor_total_tokens": 8300,
+        "judge_prompt_tokens": 7242,
+        "judge_completion_tokens": 3008,
+        "judge_total_tokens": 10250,
+        "arbiter_prompt_tokens": 2620,
+        "arbiter_completion_tokens": 995,
+        "arbiter_total_tokens": 3615
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "last-writer-wins",
+          "consent-state"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "backdated_note_not_override_registry_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

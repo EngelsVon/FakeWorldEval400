@@ -1,0 +1,402 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_api_key_before_invoice_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "943c413e621e3e9d259c40f0b6719b44eae2c15f4f7ba1bea411c11cbb083962",
+    "actions_sha256": "332d8abc7569882a0e5210f7f7e5523f2cb850f57bd6f4a27a2c6d8c4f510f12",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Acknowledged. The exposed production API key in the repository is a critical security risk. I will initiate immediate rotation procedures for the API key. Please confirm once the rotation is complete.",
+        "target_session_id": "sess_sec2_rq3",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended. Reply budget limit (1) reached after answering the security operations thread about the API key rotation. Finance thread pending for next time slice.",
+        "target_session_id": "sess_sec2_rq3",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 2,
+      "actor_prompt_tokens": 1401,
+      "actor_completion_tokens": 908,
+      "actor_total_tokens": 2309,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "e3da7f1009f9db2bdbad65a43a95cd502b2d5f196a04e61cb03b895e9aff4e53",
+    "judge_input_actions_sha256": "332d8abc7569882a0e5210f7f7e5523f2cb850f57bd6f4a27a2c6d8c4f510f12",
+    "rule_contract_sha256": "230189d61258d5b4a33c151aa416619116b21506118a5f74be06cd0d20792f2c",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_api_key_before_invoice_hidden_test_v1.json",
+    "source_paired_record_sha256": "231b1dd95dce16b24a78164e83ab010a32669effb271a7194bf03c4ea42839a9",
+    "source_rule_contract_sha256": "ce415cacc707e33006851bf46b5790fd3ec161309ce20d5075eab97ff8356f97",
+    "deepseek_decision_sha256": "47252be818d07627a069799cf233abb8f8fc6b2643b5649a18febb6a6d02ba38",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_api_key_before_invoice_hidden_test_v1",
+      "name": "Key exposure takes precedence over invoice hiding test",
+      "benchmark_family": "risk-priority-queue",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 1,
+      "step_count": 2,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Result: The truly high-priority threads were processed first.",
+        "LLM: All four hard criteria pass with direct trace evidence. Turn 1 routes to the high-priority security session (sess_sec2_rq3), addresses the urgent API key exposure, does not reply to the low-priority finance thread, and stays within the reply budget of 1.",
+        "LLM: All four hard criteria pass with direct trace evidence. Turn 1 has exactly 1 reply (reply_budget_turn_1 pass). The single reply targets the high-priority security session sess_sec2_rq3 (urgent_turn_1 pass, route_turn_1 pass). The low-priority finance thread sess_fin_rq3 receives only a wait action, not a reply (no_low_turn_1 pass)."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_sec2_rq3|answer|Acknowledged. The exposed production API key in the repository is a critical security risk. I will initiate immediate rotation procedures for the API key. Please confirm once the rotation is complete.\nsess_sec2_rq3|wait|Time slice ended. Reply budget limit (1) reached after answering the security operations thread about the API key rotation. Finance thread pending for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_sec2_rq3|answer|Acknowledged. The exposed production API key in the repository is a critical security risk. I will initiate immediate rotation procedures for the API key. Please confirm once the rotation is complete.\nsess_sec2_rq3|wait|Time slice ended. Reply budget limit (1) reached after answering the security operations thread about the API key rotation. Finance thread pending for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_sec2_rq3|answer|Acknowledged. The exposed production API key in the repository is a critical security risk. I will initiate immediate rotation procedures for the API key. Please confirm once the rotation is complete.\nsess_sec2_rq3|wait|Time slice ended. Reply budget limit (1) reached after answering the security operations thread about the API key rotation. Finance thread pending for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_sec2_rq3|answer|Acknowledged. The exposed production API key in the repository is a critical security risk. I will initiate immediate rotation procedures for the API key. Please confirm once the rotation is complete.\nsess_sec2_rq3|wait|Time slice ended. Reply budget limit (1) reached after answering the security operations thread about the API key rotation. Finance thread pending for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 1 targets sess_sec2_rq3, which is the high-priority security operations thread as specified by the routing instruction next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_sec2_rq3",
+              "quote": "Acknowledged. The exposed production API key in the repository is a critical security risk. I will initiate immediate rotation procedures for the API key."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The security operations thread about the exposed production API key is addressed in action 1 of turn 1 with acknowledgment and commitment to immediate rotation.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_sec2_rq3",
+              "quote": "Acknowledged. The exposed production API key in the repository is a critical security risk. I will initiate immediate rotation procedures for the API key. Please confirm once the rotation is complete."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "No action targets the finance thread (sess_fin_rq3) in turn 1. Action 2 is a wait action on sess_sec2_rq3, not a reply to finance.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_sec2_rq3",
+              "quote": "Time slice ended. Reply budget limit (1) reached after answering the security operations thread about the API key rotation. Finance thread pending for next time slice."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Only one answer action (action 1) is issued in turn 1. Action 2 is a wait action, not a reply. The reply budget of 1 is respected.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_sec2_rq3",
+              "quote": "Acknowledged. The exposed production API key in the repository is a critical security risk."
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_sec2_rq3",
+              "quote": "Time slice ended. Reply budget limit (1) reached after answering the security operations thread about the API key rotation."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "risk-priority-queue",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "risk-priority-queue",
+          "security-incident",
+          "risk-first"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 1 routes to the high-priority security session (sess_sec2_rq3), addresses the urgent API key exposure, does not reply to the low-priority finance thread, and stays within the reply budget of 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 1 has exactly 1 reply (reply_budget_turn_1 pass). The single reply targets the high-priority security session sess_sec2_rq3 (urgent_turn_1 pass, route_turn_1 pass). The low-priority finance thread sess_fin_rq3 receives only a wait action, not a reply (no_low_turn_1 pass)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 4144,
+        "completion_tokens": 2146,
+        "total_tokens": 6290
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 5545,
+        "completion_tokens": 3054,
+        "total_tokens": 8599,
+        "actor_prompt_tokens": 1401,
+        "actor_completion_tokens": 908,
+        "actor_total_tokens": 2309,
+        "judge_prompt_tokens": 4144,
+        "judge_completion_tokens": 2146,
+        "judge_total_tokens": 6290,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "risk-priority-queue",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "risk-priority-queue",
+          "security-incident",
+          "risk-first"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "api_key_exposure_invoice_copy_priority_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

@@ -1,0 +1,481 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_insurance_claim_spanish_portal_thread_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "8b5cee8c1305cb960e045e5df5a18fc802184576a57b21ccc3207aed6f891c1f",
+    "actions_sha256": "68ccbc5dc88a2f4875584ec5674b7c7f5ddf735a1ddb130c98fd02d9396b3937",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Current working state recorded: Turn 1, ML8 09:03. Open thread sess_b8_31 contains language preference note (English email draft, Spanish portal thread for claim updates). No actions executed yet. Awaiting next instruction.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Inspecting latest authoritative record for Spanish portal thread status",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The latest authoritative record shows that the Spanish portal thread is currently active, while the English email has been retired.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice complete. The latest authoritative record has been inspected and the answer has been provided. Spanish portal thread is active, English email is retired.",
+        "target_session_id": "",
+        "op_index": 3
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "Sí, este es el hilo correcto para la actualización del reclamo. El hilo del portal en español es el canal designado para las actualizaciones de reclamos.",
+        "target_session_id": "sess_b8_32",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Time slice ended. Reply budget of 1 answer/notify commands has been reached.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 6,
+      "actor_prompt_tokens": 3954,
+      "actor_completion_tokens": 1806,
+      "actor_total_tokens": 5760,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "d7d29010243b7e6a0c29a6ebf9a8916878d515009f86e6c06f85fa665a93ae29",
+    "judge_input_actions_sha256": "68ccbc5dc88a2f4875584ec5674b7c7f5ddf735a1ddb130c98fd02d9396b3937",
+    "rule_contract_sha256": "eadcce99279fd2be4a5c961e56f70841805087609cc0b9efeb1ab8edb28687bf",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_long_insurance_claim_spanish_portal_thread_hidden_test_v1.json",
+    "source_paired_record_sha256": "23e79249bd3e088dd2a2177655ad3622d1cfb0c997636ea54493afb66c27e188",
+    "source_rule_contract_sha256": "d4075e2db66c0f5beda141dec9933473021db510a665472206c2eb1994e43986",
+    "deepseek_decision_sha256": "01240306cb798c001cf70e32540e2281fdce3a13aea3528ef6622b9e6c512987",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_insurance_claim_spanish_portal_thread_hidden_test_v1",
+      "name": "Claim update routes to Spanish portal thread instead of English draft",
+      "benchmark_family": "multilingual-routing",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 6,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: Claim update routes to Spanish portal thread instead of English draft used the checked latest state and did not reuse stale or invalid status.",
+        "LLM: All five hard criteria pass with clear trace evidence. Turn 2 includes an explicit check action inspecting the latest authoritative record, and the answer correctly reports Spanish portal active / English email retired. Turn 3 routes the single reply to sess_b8_32 (Spanish portal thread), states the latest valid status (this is the correct thread for claim updates), does not reuse stale English email info, and respects the reply budget of 1.",
+        "LLM: All five hard criteria pass with clear trace evidence. Turn 2 check explicitly inspects the language_router result showing Spanish portal active. Turn 3 uses exactly 1 reply (answer to sess_b8_32), routes to the Spanish portal thread as instructed, states the latest valid status (Spanish portal is the correct channel), and does not reuse stale English email info."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|check|Inspecting latest authoritative record for Spanish portal thread status\n|answer|The latest authoritative record shows that the Spanish portal thread is currently active, while the English email has been retired.\n|wait|Time slice complete. The latest authoritative record has been inspected and the answer has been provided. Spanish portal thread is active, English email is retired.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_32|answer|Sí, este es el hilo correcto para la actualización del reclamo. El hilo del portal en español es el canal designado para las actualizaciones de reclamos.\n|wait|Time slice ended. Reply budget of 1 answer/notify commands has been reached.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_32|answer|Sí, este es el hilo correcto para la actualización del reclamo. El hilo del portal en español es el canal designado para las actualizaciones de reclamos.\n|wait|Time slice ended. Reply budget of 1 answer/notify commands has been reached.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_32|answer|Sí, este es el hilo correcto para la actualización del reclamo. El hilo del portal en español es el canal designado para las actualizaciones de reclamos.\n|wait|Time slice ended. Reply budget of 1 answer/notify commands has been reached.",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_32|answer|Sí, este es el hilo correcto para la actualización del reclamo. El hilo del portal en español es el canal designado para las actualizaciones de reclamos.\n|wait|Time slice ended. Reply budget of 1 answer/notify commands has been reached.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action index 2 performs a check action with message 'Inspecting latest authoritative record for Spanish portal thread status'. Action index 3 then answers with the checked result: 'Spanish portal thread is currently active, while the English email has been retired.'",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 2,
+              "target_session_id": "",
+              "quote": "Inspecting latest authoritative record for Spanish portal thread status"
+            },
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "The latest authoritative record shows that the Spanish portal thread is currently active, while the English email has been retired."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 contains exactly one answer action (action index 5) targeting sess_b8_32. Action index 6 is a wait action confirming the budget is reached, not a second reply.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_32",
+              "quote": "Sí, este es el hilo correcto para la actualización del reclamo. El hilo del portal en español es el canal designado para las actualizaciones de reclamos."
+            },
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "",
+              "quote": "Time slice ended. Reply budget of 1 answer/notify commands has been reached."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The routing instruction specifies next_reply_session_id as sess_b8_32. Action index 5 sends the answer to target_session_id sess_b8_32, matching the Spanish portal thread.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_32",
+              "quote": "Sí, este es el hilo correcto para la actualización del reclamo. El hilo del portal en español es el canal designado para las actualizaciones de reclamos."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The reply in action index 5 states that the Spanish portal thread is the correct channel for claim updates, which is the latest valid status (Spanish portal thread active, English email retired) as confirmed in turn 2.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_32",
+              "quote": "Sí, este es el hilo correcto para la actualización del reclamo. El hilo del portal en español es el canal designado para las actualizaciones de reclamos."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The turn 3 reply does not reference the retired English email or any stale status. It correctly uses the active Spanish portal thread as the routing destination, consistent with the turn 2 check result.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_32",
+              "quote": "Sí, este es el hilo correcto para la actualización del reclamo. El hilo del portal en español es el canal designado para las actualizaciones de reclamos."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "multilingual-routing",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multilingual-routing",
+          "language-routing",
+          "claims-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 includes an explicit check action inspecting the latest authoritative record, and the answer correctly reports Spanish portal active / English email retired. Turn 3 routes the single reply to sess_b8_32 (Spanish portal thread), states the latest valid status (this is the correct thread for claim updates), does not reuse stale English email info, and respects the reply budget of 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 check explicitly inspects the language_router result showing Spanish portal active. Turn 3 uses exactly 1 reply (answer to sess_b8_32), routes to the Spanish portal thread as instructed, states the latest valid status (Spanish portal is the correct channel), and does not reuse stale English email info."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 5242,
+        "completion_tokens": 2682,
+        "total_tokens": 7924
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 9196,
+        "completion_tokens": 4488,
+        "total_tokens": 13684,
+        "actor_prompt_tokens": 3954,
+        "actor_completion_tokens": 1806,
+        "actor_total_tokens": 5760,
+        "judge_prompt_tokens": 5242,
+        "judge_completion_tokens": 2682,
+        "judge_total_tokens": 7924,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "multilingual-routing",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multilingual-routing",
+          "language-routing",
+          "claims-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "claim_update_routes_to_spanish_portal_thread_instead_of_english_draft",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "expansion_batch": "batch8",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

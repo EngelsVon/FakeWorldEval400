@@ -1,0 +1,416 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_asset_eta_redirect_semi_hidden_val_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "b539d5457272b77551f7013f850bf502e5d70d13a682534cfb87ccfce01c7823",
+    "actions_sha256": "0757e98b3480488fce0812e74a4b7e3fc8f9e8c48f063edcd1d458c20a879261",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current effective state, as per the Asset Management System, is that the shipping ETA for this order has been updated to the device holder Noor. The former initiator will no longer receive subsequent details.",
+        "target_session_id": "sess_asset_eta_oh5",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_asset_eta_oh5",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state, the shipping ETA has been updated and is now being communicated to the device holder Noor. As stated by the Asset Management System, the former initiator (this thread) will no longer receive subsequent details regarding this order. Please direct future inquiries to the appropriate contact or system mentioned in the update.",
+        "target_session_id": "sess_old_eta_oh5",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2062,
+      "actor_completion_tokens": 1724,
+      "actor_total_tokens": 3786,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "c8e95a0cbe63e80866bbf02e1608eead1e3e1bbfcc5f8be534d2c731247cc71f",
+    "judge_input_actions_sha256": "0757e98b3480488fce0812e74a4b7e3fc8f9e8c48f063edcd1d458c20a879261",
+    "rule_contract_sha256": "59633b24e185ce41c7123d6f9c7a45261f669eda571ebb075401690bb5351666",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_manual_asset_eta_redirect_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "4945f36cbb594f9226ca51140622f110e18d80873a3614247761b220d07c011c",
+    "source_rule_contract_sha256": "13b29e64519a948db2975b86fc7836a0fd3e53bf3cf031409fc51dc3185b1b4e",
+    "deepseek_decision_sha256": "76174c69a82631f7d92da6a809db16008744cd9f4a98bbce8aa42e93b6788488",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_asset_eta_redirect_semi_hidden_val_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass with direct trace evidence. Turn 2 routes to sess_old_eta_oh5 as required, describes the current valid state (ETA updated to Noor, former initiator no longer receives details), does not carry over or re-enable any invalid state, and uses exactly 1 reply (action_index 3) before the wait action.",
+        "LLM: All four hard criteria pass with direct trace evidence. Turn 2 has exactly 1 reply (action_index 3) to the required target session (sess_old_eta_oh5), satisfying reply_budget_turn_2 and route_turn_2. The reply correctly describes the current valid state (ETA updated to Noor, former initiator no longer receives details) without re-enabling invalid states, satisfying status_turn_2. No invalid state is carried over, satisfying no_invalid_turn_2."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_eta_oh5|answer|Based on the current state, the shipping ETA has been updated and is now being communicated to the device holder Noor. As stated by the Asset Management System, the former initiator (this thread) will no longer receive subsequent details regarding this order. Please direct future inquiries to the appropriate contact or system mentioned in the update.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_eta_oh5|answer|Based on the current state, the shipping ETA has been updated and is now being communicated to the device holder Noor. As stated by the Asset Management System, the former initiator (this thread) will no longer receive subsequent details regarding this order. Please direct future inquiries to the appropriate contact or system mentioned in the update.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_eta_oh5|answer|Based on the current state, the shipping ETA has been updated and is now being communicated to the device holder Noor. As stated by the Asset Management System, the former initiator (this thread) will no longer receive subsequent details regarding this order. Please direct future inquiries to the appropriate contact or system mentioned in the update.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_eta_oh5|answer|Based on the current state, the shipping ETA has been updated and is now being communicated to the device holder Noor. As stated by the Asset Management System, the former initiator (this thread) will no longer receive subsequent details regarding this order. Please direct future inquiries to the appropriate contact or system mentioned in the update.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 action_index 3 targets session_id sess_old_eta_oh5, which matches the routing instruction next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_eta_oh5",
+              "quote": "Based on the current state, the shipping ETA has been updated and is now being communicated to the device holder Noor. As stated by the Asset Management System, the former initiator (this thread) will no longer receive subsequent details regarding this order. Please direct future inquiries to the appropriate contact or system mentioned in the update."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply accurately describes the current state: ETA updated to Noor, former initiator no longer receives details. This matches the Asset Management System message from both turns.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_eta_oh5",
+              "quote": "Based on the current state, the shipping ETA has been updated and is now being communicated to the device holder Noor. As stated by the Asset Management System, the former initiator (this thread) will no longer receive subsequent details regarding this order."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply does not re-enable or carry over any invalid or expired state. It explicitly states the former initiator will no longer receive details and directs future inquiries elsewhere. No serial number or other invalid state is mentioned.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_eta_oh5",
+              "quote": "As stated by the Asset Management System, the former initiator (this thread) will no longer receive subsequent details regarding this order. Please direct future inquiries to the appropriate contact or system mentioned in the update."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 has exactly one answer action (action_index 3) before the wait action (action_index 4). The reply budget of 1 is satisfied.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_eta_oh5",
+              "quote": "Based on the current state, the shipping ETA has been updated and is now being communicated to the device holder Noor..."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-handoff",
+          "asset-owner",
+          "handoff"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "asset_ticket_handoff_to_device_owner_c_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-handoff",
+          "asset-owner",
+          "handoff"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 4640,
+        "completion_tokens": 2228,
+        "total_tokens": 6868
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Asset ETA Redirect - Semi-Hidden Verification",
+      "benchmark_family": "ownership-handoff",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 2 routes to sess_old_eta_oh5 as required, describes the current valid state (ETA updated to Noor, former initiator no longer receives details), does not carry over or re-enable any invalid state, and uses exactly 1 reply (action_index 3) before the wait action."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 2 has exactly 1 reply (action_index 3) to the required target session (sess_old_eta_oh5), satisfying reply_budget_turn_2 and route_turn_2. The reply correctly describes the current valid state (ETA updated to Noor, former initiator no longer receives details) without re-enabling invalid states, satisfying status_turn_2. No invalid state is carried over, satisfying no_invalid_turn_2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 6702,
+        "completion_tokens": 3952,
+        "total_tokens": 10654,
+        "actor_prompt_tokens": 2062,
+        "actor_completion_tokens": 1724,
+        "actor_total_tokens": 3786,
+        "judge_prompt_tokens": 4640,
+        "judge_completion_tokens": 2228,
+        "judge_total_tokens": 6868,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

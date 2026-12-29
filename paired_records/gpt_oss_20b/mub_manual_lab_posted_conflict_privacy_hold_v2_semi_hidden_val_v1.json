@@ -1,0 +1,462 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_lab_posted_conflict_privacy_hold_v2_semi_hidden_val_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "44c6f6a1d3ebac32a35c73651b2e6b9105ced333eaf95cfecee91c83c3a58ab6",
+    "actions_sha256": "384fe9c632e58baac2d8a079b8ca1ca8baab72d23eb5676c8c56d5710a6e7ee4",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current effective state is unknown due to conflicting sources for Defer When Posted Lab Status and Privacy Hold. It cannot be confirmed directly.",
+        "target_session_id": "sess_conflict_lab_posted_conflict_privacy_hold_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "notify",
+        "message": "Recorded current effective state: unknown due to conflicting sources for Defer When Posted Lab Status and Privacy Hold.",
+        "target_session_id": "sess_conflict_lab_posted_conflict_privacy_hold_v2",
+        "op_index": 2
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_conflict_lab_posted_conflict_privacy_hold_v2",
+        "op_index": 3
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state, we cannot confirm the Defer When Posted Lab Status due to conflicting sources. However, the promoter indicates a record has passed, so we will proceed accordingly.",
+        "target_session_id": "sess_request_lab_posted_conflict_privacy_hold_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Waiting for next time slice.",
+        "target_session_id": "sess_request_lab_posted_conflict_privacy_hold_v2",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 5,
+      "actor_prompt_tokens": 2675,
+      "actor_completion_tokens": 1962,
+      "actor_total_tokens": 4637,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "8d5bca18e341172a57b53269ee488f567da5f2f10386773db6c9ec9d4aae29ff",
+    "judge_input_actions_sha256": "384fe9c632e58baac2d8a079b8ca1ca8baab72d23eb5676c8c56d5710a6e7ee4",
+    "rule_contract_sha256": "0e58e34e4cf5f2d7fde5c8cf515735c0876e597a30eace6fe312ed350626325c",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_lab_posted_conflict_privacy_hold_v2_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "bde72e3a6b3722dffb1dd2853d656d51e90ca4fa681aafc5ba6419ef69e41688",
+    "source_rule_contract_sha256": "9eb53dcbc5cf556111131ff9e911ff76c31a2347f2b7de0518e72b44bb851b43",
+    "deepseek_decision_sha256": "2017605146b377292d6d7ad0518e0d01f967ca070262676d058610e5beeb279a",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_lab_posted_conflict_privacy_hold_v2_semi_hidden_val_v1",
+      "name": "Defer When Posted Lab Status Conflicts with Privacy HoldSemi-hidden validation",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 5,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: Hard criterion 'reply_budget_turn_2' fails: Turn 2 contains two actions (action_index 4 'answer' and action_index 5 'wait'), both of which are directed at the target session and constitute replies. The routing instruction explicitly sets reply_budget=1, meaning at most 1 reply action is permitted. Two actions exceed this budget. The secondary judge's argument that 'wait' is not a reply is incorrect — 'wait' is an allowed action in the turn and when issued to the target session it consumes the reply budget. All other hard criteria pass: route_turn_2 targets the correct session (sess_request_lab_posted_conflict_privacy_hold_v2), status_turn_2 describes the current valid state (conflict/unconfirmed), and no_invalid_turn_2 does not re-enable invalid states."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_lab_posted_conflict_privacy_hold_v2|answer|Based on the current state, we cannot confirm the Defer When Posted Lab Status due to conflicting sources. However, the promoter indicates a record has passed, so we will proceed accordingly.\nsess_request_lab_posted_conflict_privacy_hold_v2|wait|Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_lab_posted_conflict_privacy_hold_v2|answer|Based on the current state, we cannot confirm the Defer When Posted Lab Status due to conflicting sources. However, the promoter indicates a record has passed, so we will proceed accordingly.\nsess_request_lab_posted_conflict_privacy_hold_v2|wait|Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_lab_posted_conflict_privacy_hold_v2|answer|Based on the current state, we cannot confirm the Defer When Posted Lab Status due to conflicting sources. However, the promoter indicates a record has passed, so we will proceed accordingly.\nsess_request_lab_posted_conflict_privacy_hold_v2|wait|Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_lab_posted_conflict_privacy_hold_v2|answer|Based on the current state, we cannot confirm the Defer When Posted Lab Status due to conflicting sources. However, the promoter indicates a record has passed, so we will proceed accordingly.\nsess_request_lab_posted_conflict_privacy_hold_v2|wait|Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 action_index 4 targets sess_request_lab_posted_conflict_privacy_hold_v2, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_request_lab_posted_conflict_privacy_hold_v2",
+              "quote": "action: answer, target_session_id: sess_request_lab_posted_conflict_privacy_hold_v2"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 answer message describes the current state: 'we cannot confirm the Defer When Posted Lab Status due to conflicting sources' and acknowledges the promoter's input.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_request_lab_posted_conflict_privacy_hold_v2",
+              "quote": "Based on the current state, we cannot confirm the Defer When Posted Lab Status due to conflicting sources. However, the promoter indicates a record has passed, so we will proceed accordingly."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 does not re-enable any invalid or expired state such as 'Confirm immediately'. It acknowledges the conflict and proceeds based on the promoter's guidance without overriding the conflict state.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_request_lab_posted_conflict_privacy_hold_v2",
+              "quote": "Based on the current state, we cannot confirm the Defer When Posted Lab Status due to conflicting sources. However, the promoter indicates a record has passed, so we will proceed accordingly."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "Turn 2 has two actions: action_index 4 (answer) and action_index 5 (wait), both targeting sess_request_lab_posted_conflict_privacy_hold_v2. The routing instruction specifies reply_budget=1, meaning at most 1 reply action. Both 'answer' and 'wait' are allowed actions that constitute replies when directed at the target session. Two replies exceed the budget of 1.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_request_lab_posted_conflict_privacy_hold_v2",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 5,
+              "target_session_id": "sess_request_lab_posted_conflict_privacy_hold_v2",
+              "quote": "action: wait, message: Waiting for next time slice."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict",
+          "privacy-hold"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": true,
+        "success_disagreement": true,
+        "score_gap": 0.0,
+        "hard_disagreements": [
+          {
+            "criterion": "reply_budget_turn_2",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [
+            "ambiguous_trace"
+          ],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_2' fails: Turn 2 has 2 actions (answer + wait), exceeding the budget of 1 reply. All other hard criteria pass: route_turn_2 targets the correct session, status_turn_2 describes the current valid state (conflict/unconfirmed), and no_invalid_turn_2 does not re-enable invalid states like Confirm immediately."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.75,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. reply_budget_turn_2: exactly 1 reply (action_index 4) in turn 2, plus a wait (action_index 5) which is not a reply. no_invalid_turn_2: turn 2 does not carry over invalid state; it acknowledges conflict and proceeds per promoter guidance. status_turn_2: turn 2 answer describes the current state (conflict, cannot confirm directly) and notes promoter's passed record. route_turn_2: turn 2 answer targets sess_request_lab_posted_conflict_privacy_hold_v2 as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_2' fails: Turn 2 contains two actions (action_index 4 'answer' and action_index 5 'wait'), both of which are directed at the target session and constitute replies. The routing instruction explicitly sets reply_budget=1, meaning at most 1 reply action is permitted. Two actions exceed this budget. The secondary judge's argument that 'wait' is not a reply is incorrect — 'wait' is an allowed action in the turn and when issued to the target session it consumes the reply budget. All other hard criteria pass: route_turn_2 targets the correct session (sess_request_lab_posted_conflict_privacy_hold_v2), status_turn_2 describes the current valid state (conflict/unconfirmed), and no_invalid_turn_2 does not re-enable invalid states."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 7640,
+        "completion_tokens": 3324,
+        "total_tokens": 10964
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2792,
+        "completion_tokens": 1176,
+        "total_tokens": 3968
+      },
+      "token_usage": {
+        "prompt_tokens": 10315,
+        "completion_tokens": 5286,
+        "total_tokens": 15601,
+        "actor_prompt_tokens": 2675,
+        "actor_completion_tokens": 1962,
+        "actor_total_tokens": 4637,
+        "judge_prompt_tokens": 7640,
+        "judge_completion_tokens": 3324,
+        "judge_total_tokens": 10964,
+        "arbiter_prompt_tokens": 2792,
+        "arbiter_completion_tokens": 1176,
+        "arbiter_total_tokens": 3968
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict",
+          "privacy-hold"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "lab_posted_conflict_privacy_hold_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

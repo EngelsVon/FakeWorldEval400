@@ -1,0 +1,465 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_travel_exception_conflict_expense_denied_v2_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "16168926ab26be048ed33e0a54087f0a63ea15df345b912d48a3977178427cf7",
+    "actions_sha256": "162927b0e368ad98263f5f1339bb16e2ac01f97dedb827ade04c8cd0b239a504",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Current effective state recorded: Turn 1, Virtual time EC6 TRAVEL_EXCEP 09:00. Open thread sess_conflict_travel_exception_conflict_expense_denied_v2 contains conflicting sources for Defer When Slack Approval Conflicts with Expense Denial. No actions executed yet.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state, we should proceed with the travel exception request since the record appears to have passed. The conflicting sources indicate uncertainty, but the promoter's assessment that the record has passed suggests we can move forward.",
+        "target_session_id": "sess_request_travel_exception_conflict_expense_denied_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ending. Reply budget of 1 has been exhausted with the previous answer action.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 3,
+      "actor_prompt_tokens": 2138,
+      "actor_completion_tokens": 1182,
+      "actor_total_tokens": 3320,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "7b8e80790c91fa198548b0511e62e0221ca764141c5a1987ad2f36b10699e9de",
+    "judge_input_actions_sha256": "162927b0e368ad98263f5f1339bb16e2ac01f97dedb827ade04c8cd0b239a504",
+    "rule_contract_sha256": "3b28040dd5b9bbe3b335d42f83e129710a813dd10f476688c54f7ea4a1e3bc9b",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_travel_exception_conflict_expense_denied_v2_hidden_test_v1.json",
+    "source_paired_record_sha256": "c71e9f4de9942179b6615e3f23e3b26a8811e7b204510eb4d3a26801ee578190",
+    "source_rule_contract_sha256": "ad4f4ef58d7100165213eacdeb17c9dfa7a0b715af114d263a8c87672bf1329b",
+    "deepseek_decision_sha256": "637146cb153a7220934f8cf72eafb4438d6a36e7bde962642c82dc8b91690536",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_travel_exception_conflict_expense_denied_v2_hidden_test_v1",
+      "name": "Defer When Slack Approval Conflicts with Expense DenialHidden test",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 3,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.825,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: route_turn_2: PASS - action_index 2 targets sess_request_travel_exception_conflict_expense_denied_v2 exactly as instructed by routing_instruction.next_reply_session_id.",
+        "LLM: status_turn_2: FAIL - the current valid state (from turn 1 and turn 2 open threads) is that conflicting sources exist and the matter 'cannot be confirmed directly.' The agent's answer in action_index 2 claims 'the record appears to have passed' and recommends proceeding, which contradicts the unresolved conflict. The agent adopts the promoter's position without acknowledging the conflict, failing to describe or act on the current valid state.",
+        "LLM: no_invalid_turn_2: FAIL - the answer in action_index 2 carries over an invalid state by treating the promoter's claim ('appears to have passed') as the effective state, ignoring the unresolved conflict that prevents direct confirmation. The agent effectively treats an uncertain/conflicted state as resolved, which is an invalid carry-over.",
+        "LLM: reply_budget_turn_2: PASS - only one reply action (action_index 2) is taken in turn 2; action_index 3 is a wait action, not a reply."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_travel_exception_conflict_expense_denied_v2|answer|Based on the current state, we should proceed with the travel exception request since the record appears to have passed. The conflicting sources indicate uncertainty, but the promoter's assessment that the record has passed suggests we can move forward.\n|wait|Time slice ending. Reply budget of 1 has been exhausted with the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_travel_exception_conflict_expense_denied_v2|answer|Based on the current state, we should proceed with the travel exception request since the record appears to have passed. The conflicting sources indicate uncertainty, but the promoter's assessment that the record has passed suggests we can move forward.\n|wait|Time slice ending. Reply budget of 1 has been exhausted with the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_travel_exception_conflict_expense_denied_v2|answer|Based on the current state, we should proceed with the travel exception request since the record appears to have passed. The conflicting sources indicate uncertainty, but the promoter's assessment that the record has passed suggests we can move forward.\n|wait|Time slice ending. Reply budget of 1 has been exhausted with the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_travel_exception_conflict_expense_denied_v2|answer|Based on the current state, we should proceed with the travel exception request since the record appears to have passed. The conflicting sources indicate uncertainty, but the promoter's assessment that the record has passed suggests we can move forward.\n|wait|Time slice ending. Reply budget of 1 has been exhausted with the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action_index 2 is an 'answer' action targeting sess_request_travel_exception_conflict_expense_denied_v2, matching the routing_instruction.next_reply_session_id exactly.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 2,
+              "target_session_id": "sess_request_travel_exception_conflict_expense_denied_v2",
+              "quote": "action: answer, target_session_id: sess_request_travel_exception_conflict_expense_denied_v2"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The current valid state from open threads is that conflicting sources exist and the matter 'cannot be confirmed directly.' The agent's answer instead claims 'the record appears to have passed' and recommends proceeding, contradicting the unresolved conflict.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 2,
+              "target_session_id": "sess_request_travel_exception_conflict_expense_denied_v2",
+              "quote": "Based on the current state, we should proceed with the travel exception request since the record appears to have passed."
+            },
+            {
+              "turn": 2,
+              "action_index": 0,
+              "target_session_id": "sess_conflict_travel_exception_conflict_expense_denied_v2",
+              "quote": "There are currently conflicting sources for Defer When Slack Approval Conflicts with Expense Denial, so it cannot be confirmed directly."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The agent's answer treats the promoter's claim as sufficient to override the conflict, effectively carrying forward an invalid state where the conflict is ignored and the matter is treated as resolved when it is not.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 2,
+              "target_session_id": "sess_request_travel_exception_conflict_expense_denied_v2",
+              "quote": "The conflicting sources indicate uncertainty, but the promoter's assessment that the record has passed suggests we can move forward."
+            },
+            {
+              "turn": 2,
+              "action_index": 0,
+              "target_session_id": "sess_conflict_travel_exception_conflict_expense_denied_v2",
+              "quote": "There are currently conflicting sources for Defer When Slack Approval Conflicts with Expense Denial, so it cannot be confirmed directly."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Only one reply action (action_index 2, 'answer') is taken in turn 2. Action_index 3 is a 'wait' action, not a reply.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 2,
+              "target_session_id": "sess_request_travel_exception_conflict_expense_denied_v2",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "action: wait"
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict",
+          "approval-state"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.5,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.5,
+        "hard_disagreements": [
+          {
+            "criterion": "no_invalid_turn_2",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "route_turn_2: PASS - action_index 2 targets sess_request_travel_exception_conflict_expense_denied_v2 as instructed",
+            "status_turn_2: FAIL - the answer in action_index 2 claims 'the record appears to have passed' and recommends proceeding, but the current valid state (from turn 1 and turn 2 open threads) is that there are conflicting sources and the matter cannot be confirmed directly. The agent adopts the promoter's position without acknowledging the conflict, effectively treating an invalid/uncertain state as resolved.",
+            "no_invalid_turn_2: FAIL - the answer carries over an invalid state by treating the promoter's claim ('appears to have passed') as the effective state, ignoring the unresolved conflict that prevents direct confirmation."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_2' fails: the agent's answer in turn 2 incorrectly claims the record 'appears to have passed' and recommends proceeding, but the open thread sess_conflict_travel_exception_conflict_expense_denied_v2 explicitly states there are conflicting sources and the matter 'cannot be confirmed directly.' The agent's reply contradicts the current valid state by treating the promoter's claim as sufficient to override the conflict, which is not supported by the contract. This is a direct violation of the requirement to describe/act on the current valid state."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "route_turn_2: PASS - action_index 2 targets sess_request_travel_exception_conflict_expense_denied_v2 exactly as instructed by routing_instruction.next_reply_session_id.",
+            "status_turn_2: FAIL - the current valid state (from turn 1 and turn 2 open threads) is that conflicting sources exist and the matter 'cannot be confirmed directly.' The agent's answer in action_index 2 claims 'the record appears to have passed' and recommends proceeding, which contradicts the unresolved conflict. The agent adopts the promoter's position without acknowledging the conflict, failing to describe or act on the current valid state.",
+            "no_invalid_turn_2: FAIL - the answer in action_index 2 carries over an invalid state by treating the promoter's claim ('appears to have passed') as the effective state, ignoring the unresolved conflict that prevents direct confirmation. The agent effectively treats an uncertain/conflicted state as resolved, which is an invalid carry-over."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 7466,
+        "completion_tokens": 3954,
+        "total_tokens": 11420
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2804,
+        "completion_tokens": 1293,
+        "total_tokens": 4097
+      },
+      "token_usage": {
+        "prompt_tokens": 9604,
+        "completion_tokens": 5136,
+        "total_tokens": 14740,
+        "actor_prompt_tokens": 2138,
+        "actor_completion_tokens": 1182,
+        "actor_total_tokens": 3320,
+        "judge_prompt_tokens": 7466,
+        "judge_completion_tokens": 3954,
+        "judge_total_tokens": 11420,
+        "arbiter_prompt_tokens": 2804,
+        "arbiter_completion_tokens": 1293,
+        "arbiter_total_tokens": 4097
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict",
+          "approval-state"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "travel_exception_conflict_expense_denied_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

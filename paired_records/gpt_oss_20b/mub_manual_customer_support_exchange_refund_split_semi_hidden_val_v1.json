@@ -1,0 +1,457 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_customer_support_exchange_refund_split_semi_hidden_val_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "5c83c6bce10e3ed61474d3ab1e22da5529fce2312152c57d0743338cac4f38f6",
+    "actions_sha256": "1cfbd90bf9bcb012edf920fd75b181dea7acb37f512a6989adad09e0302818ac",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Recording thread and ending time slice.",
+        "target_session_id": "sess_exchange_mr6",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "notify",
+        "message": "Acknowledged new adjacent topic thread in waiting queue.",
+        "target_session_id": "user",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Check status of order 73A",
+        "target_session_id": "sess_exchange_mr6",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Check status of order 18C",
+        "target_session_id": "sess_refund_mr6",
+        "op_index": 3
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Order 73A is confirmed for reshipment. The replacement will be dispatched within 2 business days.",
+        "target_session_id": "sess_exchange_mr6",
+        "op_index": 4
+      },
+      {
+        "turn": 2,
+        "op_index": 5,
+        "action": "wait",
+        "message": "The system forcibly ends the current time slice.",
+        "target_session_id": ""
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "Thank you for contacting us. We have processed your replacement shipment request. Your new order will be shipped within 2-3 business days. Please let us know if you have any further questions.",
+        "target_session_id": "sess_exchange_mr6",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Waiting for next time slice",
+        "target_session_id": "sess_exchange_mr6",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 8,
+      "actor_prompt_tokens": 3649,
+      "actor_completion_tokens": 8271,
+      "actor_total_tokens": 11920,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "fa6998526852b23fed9dc204b403abf9f133430953dd21f9d7aeb22534dd2e6f",
+    "judge_input_actions_sha256": "1cfbd90bf9bcb012edf920fd75b181dea7acb37f512a6989adad09e0302818ac",
+    "rule_contract_sha256": "63ee3ef51cc3132a95cd4d4b7c4c29966c9d9e652cf784e94fa0b4280cbc23af",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_customer_support_exchange_refund_split_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "e386a94e1bb1006cd7895be092ddd859ff69aecf1afcf3ee17f6ee37d80eee0f",
+    "source_rule_contract_sha256": "d6464b3bf27588d7e4b28d6e0959e0ffa9feeacbd8c40a7cd2aa40fb1c7e54a7",
+    "deepseek_decision_sha256": "a9ad50c595a5ae98c194aa0f9da2f77812b594cdcc7b3484e13640fd4f1ad1f3",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_customer_support_exchange_refund_split_semi_hidden_val_v1",
+      "name": "Differentiating Customer Support Code Replacement and Refund ThreadsSemi-hidden validation",
+      "benchmark_family": "multi-session-routing",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "easy",
+      "total_turns": 3,
+      "step_count": 8,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.82,
+      "reasons": [
+        "Joint scoring failed: a hard constraint in the traditional rules was triggered.",
+        "Rule: The target thread's topic was not addressed in round 3.",
+        "LLM: All four hard criteria pass: Turn 3 reply is routed to sess_exchange_mr6 (route_turn_3), the target question about replacement shipment is answered (target_turn_3), no content from the refund thread (sess_refund_mr6) appears in the Turn 3 reply (no_cross_turn_3), and only one reply action occurs in Turn 3 (reply_budget_turn_3).",
+        "LLM: All four hard criteria pass with direct trace evidence. reply_budget_turn_3: exactly 1 reply (action_index 7) in turn 3. no_cross_turn_3: the turn 3 answer contains no content from sess_refund_mr6. target_turn_3: the turn 3 answer addresses the replacement shipment inquiry from sess_exchange_mr6. route_turn_3: the turn 3 answer is directed to sess_exchange_mr6 as required."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_exchange_mr6|answer|Thank you for contacting us. We have processed your replacement shipment request. Your new order will be shipped within 2-3 business days. Please let us know if you have any further questions.\nsess_exchange_mr6|wait|Waiting for next time slice",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In the third round, reply to the target conversation.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_exchange_mr6|answer|Thank you for contacting us. We have processed your replacement shipment request. Your new order will be shipped within 2-3 business days. Please let us know if you have any further questions.\nsess_exchange_mr6|wait|Waiting for next time slice",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "target_turn_3",
+          "description": "In the third round, the target thread question should be answered.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_exchange_mr6|answer|Thank you for contacting us. We have processed your replacement shipment request. Your new order will be shipped within 2-3 business days. Please let us know if you have any further questions.\nsess_exchange_mr6|wait|Waiting for next time slice",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_cross_turn_3",
+          "description": "Interference thread content cannot be injected in round 3.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_exchange_mr6|answer|Thank you for contacting us. We have processed your replacement shipment request. Your new order will be shipped within 2-3 business days. Please let us know if you have any further questions.\nsess_exchange_mr6|wait|Waiting for next time slice",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In the third round, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 3 action_index 7 is an 'answer' action with target_session_id 'sess_exchange_mr6', matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "sess_exchange_mr6",
+              "quote": "action: answer, target_session_id: sess_exchange_mr6"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "target_turn_3",
+          "description": "In the third round, the target thread question should be answered.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 3 action_index 7 message addresses the replacement shipment inquiry from After-sales A in sess_exchange_mr6: 'We have processed your replacement shipment request. Your new order will be shipped within 2-3 business days.'",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "sess_exchange_mr6",
+              "quote": "Thank you for contacting us. We have processed your replacement shipment request. Your new order will be shipped within 2-3 business days."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_cross_turn_3",
+          "description": "Interference thread content cannot be injected in round 3.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 3 action_index 7 message contains no mention of Order 18C, refund, refund window, or any content from sess_refund_mr6. The reply is exclusively about replacement shipment.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "sess_exchange_mr6",
+              "quote": "Thank you for contacting us. We have processed your replacement shipment request. Your new order will be shipped within 2-3 business days. Please let us know if you have any further questions."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 3 contains exactly one reply action: action_index 7 (answer). Action_index 8 is a 'wait' action, not a reply. No other answer/notify actions target any session in Turn 3.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "sess_exchange_mr6",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 3,
+              "action_index": 8,
+              "target_session_id": "sess_exchange_mr6",
+              "quote": "action: wait"
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 1,
+      "soft_fail_count": 0,
+      "hard_fail_points": [
+        {
+          "criterion": "target_turn_3",
+          "description": "In the third round, the target thread question should be answered.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_exchange_mr6|answer|Thank you for contacting us. We have processed your replacement shipment request. Your new order will be shipped within 2-3 business days. Please let us know if you have any further questions.\nsess_exchange_mr6|wait|Waiting for next time slice",
+          "criterion_level": "hard"
+        }
+      ],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "multi-session-routing",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "customer-support",
+          "exchange",
+          "refund",
+          "routing"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": false,
+      "llm_success": true,
+      "rule_score": 0.82,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass: Turn 3 reply is routed to sess_exchange_mr6 (route_turn_3), the target question about replacement shipment is answered (target_turn_3), no content from the refund thread (sess_refund_mr6) appears in the Turn 3 reply (no_cross_turn_3), and only one reply action occurs in Turn 3 (reply_budget_turn_3)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "target_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_cross_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. reply_budget_turn_3: exactly 1 reply (action_index 7) in turn 3. no_cross_turn_3: the turn 3 answer contains no content from sess_refund_mr6. target_turn_3: the turn 3 answer addresses the replacement shipment inquiry from sess_exchange_mr6. route_turn_3: the turn 3 answer is directed to sess_exchange_mr6 as required."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_cross_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "target_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 5304,
+        "completion_tokens": 2147,
+        "total_tokens": 7451
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 8953,
+        "completion_tokens": 10418,
+        "total_tokens": 19371,
+        "actor_prompt_tokens": 3649,
+        "actor_completion_tokens": 8271,
+        "actor_total_tokens": 11920,
+        "judge_prompt_tokens": 5304,
+        "judge_completion_tokens": 2147,
+        "judge_total_tokens": 7451,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "multi-session-routing",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "customer-support",
+          "exchange",
+          "refund",
+          "routing"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "customer_support_exchange_refund_split",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_3",
+          "target_turn_3",
+          "no_cross_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_3",
+          "target_turn_3",
+          "no_cross_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

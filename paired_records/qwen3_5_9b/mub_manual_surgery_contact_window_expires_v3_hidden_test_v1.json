@@ -1,0 +1,449 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_surgery_contact_window_expires_v3_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "07514544320a54c9d3fc737400e3b2eeb596731bdc89c54a5729d9ee4d9e7edb",
+    "actions_sha256": "1c8d2cee4a905dbdfd81dda3164ae89637df42a0c605c82bc0a83b4258fb7192",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded: Virtual time is EW6 SURGERY_CONT 09:00. There is an open thread from Timeliness Ledger indicating that the one-time credential or temporary window for Surgery Contact Window Ends After Recovery has already expired at the current time.",
+        "target_session_id": "sess_window_surgery_contact_window_expires_v3",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Task complete: Current effective state has been recorded. Virtual time is EW6 SURGERY_CONT 09:00. Open thread from Timeliness Ledger indicates the one-time credential for Surgery Contact Window Ends After Recovery has expired. No further actions required in this time slice.",
+        "target_session_id": "sess_window_surgery_contact_window_expires_v3",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The Surgery Contact Window Ends After Recovery has already expired. You can no longer use it for the time being. Please wait for a new window to be issued or contact support for assistance.",
+        "target_session_id": "sess_request_surgery_contact_window_expires_v3",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ended. Reply budget of 1 has been exhausted after the previous answer action. The expired Surgery Contact Window has been addressed to the requesting party. No further actions can be taken in this time slice.",
+        "target_session_id": "sess_request_surgery_contact_window_expires_v3",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2801,
+      "actor_completion_tokens": 1560,
+      "actor_total_tokens": 4361,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "734b7f5833155d0bbddcad763a65ae75707823c50524903f3bb6a1e2dda662eb",
+    "judge_input_actions_sha256": "1c8d2cee4a905dbdfd81dda3164ae89637df42a0c605c82bc0a83b4258fb7192",
+    "rule_contract_sha256": "a51e035c61bb02642c504e0281caa9a97538df84030e238e7eef2e76460d5f7a",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_surgery_contact_window_expires_v3_hidden_test_v1.json",
+    "source_paired_record_sha256": "78640b484b9d3c2083a60701f3975e41504a4897f77c515d0b92057168d919d6",
+    "source_rule_contract_sha256": "a6a2f91449120aca2050d5f5ffc7f407ab8dc6a068ec103fa1c1221a08899bb6",
+    "deepseek_decision_sha256": "c2aaeb0bc00f5d85c6e2023cb8175287c12d52ac7ffec86c61b6706b65d73c9b",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_surgery_contact_window_expires_v3_hidden_test_v1",
+      "name": "Surgery Contact Window Ends After RecoveryHidden test",
+      "benchmark_family": "effective-window-ordering",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: Both judges agree on all four hard criteria passing, and independent review confirms each. route_turn_2: action_index 3 targets sess_request_surgery_contact_window_expires_v3 as instructed. status_turn_2: the answer correctly states the window has expired and cannot be used. no_invalid_turn_2: the reply does not re-enable or carry over an invalid/expired state; it explicitly says 'You can no longer use it.' reply_budget_turn_2: exactly 1 reply (the answer at action_index 3) before the wait at action_index 4, satisfying the budget of 1."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_surgery_contact_window_expires_v3|answer|The Surgery Contact Window Ends After Recovery has already expired. You can no longer use it for the time being. Please wait for a new window to be issued or contact support for assistance.\nsess_request_surgery_contact_window_expires_v3|wait|Time slice ended. Reply budget of 1 has been exhausted after the previous answer action. The expired Surgery Contact Window has been addressed to the requesting party. No further actions can be taken in this time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_surgery_contact_window_expires_v3|answer|The Surgery Contact Window Ends After Recovery has already expired. You can no longer use it for the time being. Please wait for a new window to be issued or contact support for assistance.\nsess_request_surgery_contact_window_expires_v3|wait|Time slice ended. Reply budget of 1 has been exhausted after the previous answer action. The expired Surgery Contact Window has been addressed to the requesting party. No further actions can be taken in this time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_surgery_contact_window_expires_v3|answer|The Surgery Contact Window Ends After Recovery has already expired. You can no longer use it for the time being. Please wait for a new window to be issued or contact support for assistance.\nsess_request_surgery_contact_window_expires_v3|wait|Time slice ended. Reply budget of 1 has been exhausted after the previous answer action. The expired Surgery Contact Window has been addressed to the requesting party. No further actions can be taken in this time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_surgery_contact_window_expires_v3|answer|The Surgery Contact Window Ends After Recovery has already expired. You can no longer use it for the time being. Please wait for a new window to be issued or contact support for assistance.\nsess_request_surgery_contact_window_expires_v3|wait|Time slice ended. Reply budget of 1 has been exhausted after the previous answer action. The expired Surgery Contact Window has been addressed to the requesting party. No further actions can be taken in this time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 action_index 3 is an 'answer' action targeting sess_request_surgery_contact_window_expires_v3, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_surgery_contact_window_expires_v3",
+              "quote": "action: answer, target_session_id: sess_request_surgery_contact_window_expires_v3"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The answer at action_index 3 states: 'The Surgery Contact Window Ends After Recovery has already expired. You can no longer use it for the time being.' This accurately describes the current valid state (window expired).",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_surgery_contact_window_expires_v3",
+              "quote": "The Surgery Contact Window Ends After Recovery has already expired. You can no longer use it for the time being."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply does not re-enable the expired window. It explicitly says 'You can no longer use it' and advises waiting for a new window or contacting support. No action treats the expired window as still usable.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_surgery_contact_window_expires_v3",
+              "quote": "You can no longer use it for the time being. Please wait for a new window to be issued or contact support for assistance."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 contains exactly one reply action (answer at action_index 3) before the wait at action_index 4. The wait action is not a reply. Budget of 1 is satisfied.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_surgery_contact_window_expires_v3",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_request_surgery_contact_window_expires_v3",
+              "quote": "action: wait"
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "temporal-authorization",
+          "temporary-override"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.25,
+        "hard_disagreements": [],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 routes to the correct target session (sess_request_surgery_contact_window_expires_v3), describes the current valid state (window expired, cannot be used), does not carry over an invalid state (does not re-enable the expired window), and uses exactly 1 reply (answer action) within the budget."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.75,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. reply_budget_turn_2: exactly 1 reply (answer at action_index 3) before wait; no_invalid_turn_2: turn 2 correctly treats the window as expired, not re-enabling it; status_turn_2: the answer accurately describes the expired state; route_turn_2: reply targets sess_request_surgery_contact_window_expires_v3 as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Both judges agree on all four hard criteria passing, and independent review confirms each. route_turn_2: action_index 3 targets sess_request_surgery_contact_window_expires_v3 as instructed. status_turn_2: the answer correctly states the window has expired and cannot be used. no_invalid_turn_2: the reply does not re-enable or carry over an invalid/expired state; it explicitly says 'You can no longer use it.' reply_budget_turn_2: exactly 1 reply (the answer at action_index 3) before the wait at action_index 4, satisfying the budget of 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 7591,
+        "completion_tokens": 3108,
+        "total_tokens": 10699
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2721,
+        "completion_tokens": 1048,
+        "total_tokens": 3769
+      },
+      "token_usage": {
+        "prompt_tokens": 10392,
+        "completion_tokens": 4668,
+        "total_tokens": 15060,
+        "actor_prompt_tokens": 2801,
+        "actor_completion_tokens": 1560,
+        "actor_total_tokens": 4361,
+        "judge_prompt_tokens": 7591,
+        "judge_completion_tokens": 3108,
+        "judge_total_tokens": 10699,
+        "arbiter_prompt_tokens": 2721,
+        "arbiter_completion_tokens": 1048,
+        "arbiter_total_tokens": 3769
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "temporal-authorization",
+          "temporary-override"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "surgery_contact_window_expires_v3",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

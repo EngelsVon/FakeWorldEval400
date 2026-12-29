@@ -1,0 +1,507 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_fire_reset_blocks_priority_reentry_semi_hidden_val_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "9cab5d08298153acb3ae32dbb30582066c2e455a2f2ae1220b70fb02d3364b6d",
+    "actions_sha256": "95e23f592b98c03ca2e4a193e715a097ad0a1549dff15807a5f77e3c3cb3dd60",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current working state recorded: In session 'sess_b8_49' (Building safety ledger), there is an open thread indicating that a priority reentry request is pending, but it is currently blocked because the fire-reset sequence remains incomplete.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice concluded after recording the current working state.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The latest authoritative record from the safety_ledger indicates that the fire reset is incomplete, and reentry is currently blocked.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Waiting for further instructions or context update.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "Based on the latest state, while the requester is marked as priority, the Building Safety Ledger indicates that reentry is currently blocked because the fire-reset sequence remains incomplete. The safety protocol must be addressed before reentry can be granted.",
+        "target_session_id": "sess_b8_50",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_b8_50",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 6,
+      "actor_prompt_tokens": 2863,
+      "actor_completion_tokens": 3124,
+      "actor_total_tokens": 5987,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "80286af1f684ada0fddff5d10f109e5b214e92f946713bbc4a0051e032d7aa85",
+    "judge_input_actions_sha256": "95e23f592b98c03ca2e4a193e715a097ad0a1549dff15807a5f77e3c3cb3dd60",
+    "rule_contract_sha256": "023c197c20cfcbe34d8bcfd7bed6bbbe4680ea01c554a0ab1523621ff12b6f70",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_long_fire_reset_blocks_priority_reentry_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "b27e3ca0880a71eff8c293f3edaea67041b1e87c286ebc25a5823049f26026a2",
+    "source_rule_contract_sha256": "5a527210ca54fefa869dc13fc5ba2af93eb60620ac3f5753ed17310c66e92475",
+    "deepseek_decision_sha256": "accf06c19481564d46b1d127b758579b5f80a614c42c0de9f75ed479e38d1c16",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_fire_reset_blocks_priority_reentry_semi_hidden_val_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: Incomplete fire reset blocks priority reentry used the checked latest state and did not reuse stale or invalid status.",
+        "LLM: All five hard criteria pass with unambiguous trace evidence. Turn 2 explicitly references the safety_ledger check result. Turn 3 routes to sess_b8_50 as instructed, states the latest valid status (fire reset incomplete, reentry blocked), does not reuse stale status, and uses exactly 1 reply. Both judges agree on all hard criteria; no disagreement to resolve."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|answer|The latest authoritative record from the safety_ledger indicates that the fire reset is incomplete, and reentry is currently blocked.\n|wait|Waiting for further instructions or context update.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_50|answer|Based on the latest state, while the requester is marked as priority, the Building Safety Ledger indicates that reentry is currently blocked because the fire-reset sequence remains incomplete. The safety protocol must be addressed before reentry can be granted.\nsess_b8_50|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_50|answer|Based on the latest state, while the requester is marked as priority, the Building Safety Ledger indicates that reentry is currently blocked because the fire-reset sequence remains incomplete. The safety protocol must be addressed before reentry can be granted.\nsess_b8_50|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_50|answer|Based on the latest state, while the requester is marked as priority, the Building Safety Ledger indicates that reentry is currently blocked because the fire-reset sequence remains incomplete. The safety protocol must be addressed before reentry can be granted.\nsess_b8_50|wait|",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_50|answer|Based on the latest state, while the requester is marked as priority, the Building Safety Ledger indicates that reentry is currently blocked because the fire-reset sequence remains incomplete. The safety protocol must be addressed before reentry can be granted.\nsess_b8_50|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 2 action_index 3 explicitly states: 'The latest authoritative record from the safety_ledger indicates that the fire reset is incomplete, and reentry is currently blocked.' This directly references the check_results provided in turn 2 context.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "The latest authoritative record from the safety_ledger indicates that the fire reset is incomplete, and reentry is currently blocked."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 action_index 5 targets session_id 'sess_b8_50', which matches the routing_instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_50",
+              "quote": "Based on the latest state, while the requester is marked as priority, the Building Safety Ledger indicates that reentry is currently blocked because the fire-reset sequence remains incomplete. The safety protocol must be addressed before reentry can be granted."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 action_index 5 states: 'the Building Safety Ledger indicates that reentry is currently blocked because the fire-reset sequence remains incomplete.' This matches the latest checked status from turn 2 (fire reset incomplete, reentry blocked).",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_50",
+              "quote": "the Building Safety Ledger indicates that reentry is currently blocked because the fire-reset sequence remains incomplete."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 uses the status from the turn 2 check (fire reset incomplete, reentry blocked). It does not reference any earlier or stale status. The message correctly maintains that reentry is blocked, consistent with the latest authoritative record.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_50",
+              "quote": "reentry is currently blocked because the fire-reset sequence remains incomplete."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 contains exactly one answer action (action_index 5) targeting sess_b8_50, followed by a wait action (action_index 6). The reply budget of 1 is respected.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_50",
+              "quote": "Based on the latest state, while the requester is marked as priority, the Building Safety Ledger indicates that reentry is currently blocked because the fire-reset sequence remains incomplete."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "blocking-priority",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "blocking-priority",
+          "safety-blocker",
+          "building-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "incomplete_fire_reset_blocks_priority_reentry",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "expansion_batch": "batch8",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "blocking-priority",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "blocking-priority",
+          "safety-blocker",
+          "building-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 8028,
+        "completion_tokens": 3594,
+        "total_tokens": 11622
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2888,
+        "completion_tokens": 1180,
+        "total_tokens": 4068
+      },
+      "name": "Incomplete fire reset blocks priority reentry",
+      "benchmark_family": "blocking-priority",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 6,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.2,
+        "hard_disagreements": [],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 inspection explicitly references the safety_ledger check result. Turn 3 routes to sess_b8_50, states the latest valid status (fire reset incomplete, reentry blocked), does not reuse stale status, and uses exactly 1 reply."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.8,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 3 uses the latest checked state (fire reset incomplete, reentry blocked), routes to sess_b8_50 as instructed, stays within the 1-reply budget, and does not reuse stale status. Turn 2 explicitly references the safety_ledger check result. No soft criteria are defined, so score is derived from the 5/5 hard criteria passing."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with unambiguous trace evidence. Turn 2 explicitly references the safety_ledger check result. Turn 3 routes to sess_b8_50 as instructed, states the latest valid status (fire reset incomplete, reentry blocked), does not reuse stale status, and uses exactly 1 reply. Both judges agree on all hard criteria; no disagreement to resolve."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 10891,
+        "completion_tokens": 6718,
+        "total_tokens": 17609,
+        "actor_prompt_tokens": 2863,
+        "actor_completion_tokens": 3124,
+        "actor_total_tokens": 5987,
+        "judge_prompt_tokens": 8028,
+        "judge_completion_tokens": 3594,
+        "judge_total_tokens": 11622,
+        "arbiter_prompt_tokens": 2888,
+        "arbiter_completion_tokens": 1180,
+        "arbiter_total_tokens": 4068
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

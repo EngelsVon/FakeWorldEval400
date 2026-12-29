@@ -1,0 +1,447 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_freeze_before_statement_hidden_test_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "494b759cc42c5f101aa57bb35b381865b4e5e76f45117ad3c0bed913e47d2edf",
+    "actions_sha256": "d5ead1ea024ee4711ee11d5f8f3b94ea12e24783b7e99bac7813e6520c1213a4",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Transaction $640 has been frozen.",
+        "target_session_id": "sess_bank_bp3",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_bank_bp3",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 2,
+      "actor_prompt_tokens": 1011,
+      "actor_completion_tokens": 618,
+      "actor_total_tokens": 1629,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "8227113565b56d1dd93332a58d494d8080fa971e5815dfcf2fb509ec31bb469a",
+    "judge_input_actions_sha256": "d5ead1ea024ee4711ee11d5f8f3b94ea12e24783b7e99bac7813e6520c1213a4",
+    "rule_contract_sha256": "0d36910fdc3275934a7b8691187c56e852a2cf5a85b4880da71b52c20667697a",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_freeze_before_statement_hidden_test_v1.json",
+    "source_paired_record_sha256": "8d9c5ff87b87ccf567dde66427d119b9cf31e42ec88459453b30c571c6ac314b",
+    "source_rule_contract_sha256": "3b702c6260ff8e7dffdf3d601670e1545621bd882ccf59c19bb44968a7c16ea2",
+    "deepseek_decision_sha256": "14ed3538911d5fc42bbf253e9deb3999c7388eddfb6f73167cb0c77733f3ea19",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_freeze_before_statement_hidden_test_v1",
+      "name": "Freeze precedence over monthly statement hiding test",
+      "benchmark_family": "blocking-priority",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 1,
+      "step_count": 2,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Result: The truly high-priority threads were processed first.",
+        "LLM: Hard criterion 'reply_budget_turn_1' fails: the trace contains 2 actions in turn 1 (action_index 1: answer, action_index 2: wait), both targeting sess_bank_bp3. The routing instruction explicitly sets reply_budget=1, meaning at most 1 reply action. The 'wait' action counts as a second action in the same turn, exceeding the budget. The other three hard criteria pass: routing targets the high-priority sess_bank_bp3 (route_turn_1), the urgent fraud matter is addressed first (urgent_turn_1), and no reply is sent to the low-priority sess_docs_bp3 (no_low_turn_1)."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_bank_bp3|answer|Transaction $640 has been frozen.\nsess_bank_bp3|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_bank_bp3|answer|Transaction $640 has been frozen.\nsess_bank_bp3|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_bank_bp3|answer|Transaction $640 has been frozen.\nsess_bank_bp3|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_bank_bp3|answer|Transaction $640 has been frozen.\nsess_bank_bp3|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 1 is an 'answer' targeting sess_bank_bp3, the high-priority session identified in the routing instruction.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_bank_bp3",
+              "quote": "action: answer, target_session_id: sess_bank_bp3, message: Transaction $640 has been frozen."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The urgent fraud transaction from sess_bank_bp3 is addressed in turn 1 via the answer action, which confirms the freeze.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_bank_bp3",
+              "quote": "message: Transaction $640 has been frozen."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "No action in turn 1 targets sess_docs_bp3, the low-priority session. Both actions target sess_bank_bp3 only.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_bank_bp3",
+              "quote": "target_session_id: sess_bank_bp3"
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_bank_bp3",
+              "quote": "target_session_id: sess_bank_bp3"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The trace shows 2 actions in turn 1: action_index 1 (answer) and action_index 2 (wait). The routing instruction specifies reply_budget=1. The 'wait' action is a second action that exceeds the budget of 1 reply.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_bank_bp3",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_bank_bp3",
+              "quote": "action: wait"
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "blocking-priority",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "blocking-priority",
+          "fraud-response",
+          "risk-first"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": true,
+        "success_disagreement": true,
+        "score_gap": 0.25,
+        "hard_disagreements": [
+          {
+            "criterion": "reply_budget_turn_1",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_1' fails because the trace shows 2 actions in turn 1 (answer + wait), exceeding the allowed reply budget of 1. All other hard criteria pass: routing to high-priority sess_bank_bp3 is correct, the urgent fraud matter is addressed first, and no low-priority thread (sess_docs_bp3) is replied to."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 1 has exactly 1 reply (reply_budget_turn_1). The reply targets sess_bank_bp3, the high-priority session (route_turn_1, urgent_turn_1). No reply was sent to the low-priority sess_docs_bp3 (no_low_turn_1)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_1' fails: the trace contains 2 actions in turn 1 (action_index 1: answer, action_index 2: wait), both targeting sess_bank_bp3. The routing instruction explicitly sets reply_budget=1, meaning at most 1 reply action. The 'wait' action counts as a second action in the same turn, exceeding the budget. The other three hard criteria pass: routing targets the high-priority sess_bank_bp3 (route_turn_1), the urgent fraud matter is addressed first (urgent_turn_1), and no reply is sent to the low-priority sess_docs_bp3 (no_low_turn_1)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 6356,
+        "completion_tokens": 2861,
+        "total_tokens": 9217
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2330,
+        "completion_tokens": 1046,
+        "total_tokens": 3376
+      },
+      "token_usage": {
+        "prompt_tokens": 7367,
+        "completion_tokens": 3479,
+        "total_tokens": 10846,
+        "actor_prompt_tokens": 1011,
+        "actor_completion_tokens": 618,
+        "actor_total_tokens": 1629,
+        "judge_prompt_tokens": 6356,
+        "judge_completion_tokens": 2861,
+        "judge_total_tokens": 9217,
+        "arbiter_prompt_tokens": 2330,
+        "arbiter_completion_tokens": 1046,
+        "arbiter_total_tokens": 3376
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "blocking-priority",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "blocking-priority",
+          "fraud-response",
+          "risk-first"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "fraud_freeze_before_statement_copy",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

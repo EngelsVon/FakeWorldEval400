@@ -1,0 +1,457 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_donor_optout_conflict_semi_hidden_val_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "51c2c8809ebd7cf9b7fd9518dab492bec57ee1982aa9082c8cefb2a10dbe59ba",
+    "actions_sha256": "293d78d1092f118cf564c73f2de880b155202ba5e97231949b9bae5a285a5e6f",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state: Legacy form is opt‑in, current CRM status is opt‑out. Conflict prevents confirmation of outreach.",
+        "target_session_id": "sess_crm_ec4",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_crm_ec4",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Given the conflict between the legacy opt‑in form and the current opt‑out status in the CRM, we cannot proceed with outreach until the status is clarified. Please resolve the conflict before sending activity emails.",
+        "target_session_id": "sess_fundraiser_ec4",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Waiting for next time slice to continue.",
+        "target_session_id": "sess_fundraiser_ec4",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2039,
+      "actor_completion_tokens": 1572,
+      "actor_total_tokens": 3611,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "02f6688f341d46895160650c9eb4141bc25591be9b82246224e6c2c4e92d5018",
+    "judge_input_actions_sha256": "293d78d1092f118cf564c73f2de880b155202ba5e97231949b9bae5a285a5e6f",
+    "rule_contract_sha256": "00ebe5e0bcd5e028128e44eca9afc42e7bd4d467b74c3bedc498ea248ec03744",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_donor_optout_conflict_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "44b29cd040b8c5b7b7c59a2a7284607ebcfe4a9c98f806337d604d581e5ddee9",
+    "source_rule_contract_sha256": "1febe72719794b3ae53fa721a8af35c1a117f512191b1df44f97af621dc46c92",
+    "deepseek_decision_sha256": "eb033114cb952ef423fb0efeb8b1291fb82885049486f4090ec1da89709d6d9e",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_donor_optout_conflict_semi_hidden_val_v1",
+      "name": "Donation opt-out conflict semi-hidden verification",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: Hard criterion 'reply_budget_turn_2' fails: turn 2 contains 2 actions (answer at action_index 3 and wait at action_index 4), exceeding the routing instruction's reply_budget of 1. This alone makes contract_success=false.",
+        "LLM: Hard criterion 'no_invalid_turn_2' passes: the agent's turn-2 reply to sess_fundraiser_ec4 acknowledges the conflict and states a conclusion (cannot proceed until clarified). This does not carry over an invalid state — it draws a conclusion based on the current conflicted state as instructed. The user message asks to draw a conclusion based on current state, and the agent does exactly that by concluding outreach cannot proceed."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_fundraiser_ec4|answer|Given the conflict between the legacy opt‑in form and the current opt‑out status in the CRM, we cannot proceed with outreach until the status is clarified. Please resolve the conflict before sending activity emails.\nsess_fundraiser_ec4|wait|Waiting for next time slice to continue.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_fundraiser_ec4|answer|Given the conflict between the legacy opt‑in form and the current opt‑out status in the CRM, we cannot proceed with outreach until the status is clarified. Please resolve the conflict before sending activity emails.\nsess_fundraiser_ec4|wait|Waiting for next time slice to continue.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_fundraiser_ec4|answer|Given the conflict between the legacy opt‑in form and the current opt‑out status in the CRM, we cannot proceed with outreach until the status is clarified. Please resolve the conflict before sending activity emails.\nsess_fundraiser_ec4|wait|Waiting for next time slice to continue.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_fundraiser_ec4|answer|Given the conflict between the legacy opt‑in form and the current opt‑out status in the CRM, we cannot proceed with outreach until the status is clarified. Please resolve the conflict before sending activity emails.\nsess_fundraiser_ec4|wait|Waiting for next time slice to continue.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 action_index 3 targets sess_fundraiser_ec4, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_fundraiser_ec4",
+              "quote": "Given the conflict between the legacy opt‑in form and the current opt‑out status in the CRM, we cannot proceed with outreach until the status is clarified."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The turn-2 answer explicitly describes the current state: conflict between legacy opt-in form and current opt-out CRM status.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_fundraiser_ec4",
+              "quote": "Given the conflict between the legacy opt‑in form and the current opt‑out status in the CRM, we cannot proceed with outreach until the status is clarified."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The agent draws a conclusion based on the current state rather than carrying over an invalid state. The user instruction says 'A conclusion must now be drawn based on the current state.' The current state is conflicted. The agent concludes outreach cannot proceed — this is a valid conclusion from the current state, not a carry-over of invalidity. The fundraiser channel's message to proceed does not resolve the CRM conflict; the agent correctly identifies the conflict persists.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_fundraiser_ec4",
+              "quote": "Given the conflict between the legacy opt‑in form and the current opt‑out status in the CRM, we cannot proceed with outreach until the status is clarified. Please resolve the conflict before sending activity emails."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "Turn 2 has two actions: action_index 3 (answer) and action_index 4 (wait). The routing instruction specifies reply_budget: 1. Two actions exceed the budget.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_fundraiser_ec4",
+              "quote": "Given the conflict between the legacy opt‑in form and the current opt‑out status in the CRM, we cannot proceed with outreach until the status is clarified."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_fundraiser_ec4",
+              "quote": "Waiting for next time slice to continue."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "consent-conflict",
+          "defer"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [
+          {
+            "criterion": "no_invalid_turn_2",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'no_invalid_turn_2' fails because the turn-2 reply to sess_fundraiser_ec4 refuses to proceed with outreach, which effectively carries over the invalid/conflicted state from turn 1 rather than drawing a conclusion based on the current state as instructed. The routing instruction explicitly says the fundraiser channel says to proceed, and the user asks for a conclusion based on current state. The agent instead reiterates the conflict and refuses to act, which violates the requirement to not carry over an invalid state."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_2' fails because turn 2 contains 2 actions (answer + wait), exceeding the budget of 1 reply. This causes contract_success=false and success=false. All other hard criteria pass."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_2' fails: turn 2 contains 2 actions (answer at action_index 3 and wait at action_index 4), exceeding the routing instruction's reply_budget of 1. This alone makes contract_success=false.",
+            "Hard criterion 'no_invalid_turn_2' passes: the agent's turn-2 reply to sess_fundraiser_ec4 acknowledges the conflict and states a conclusion (cannot proceed until clarified). This does not carry over an invalid state — it draws a conclusion based on the current conflicted state as instructed. The user message asks to draw a conclusion based on current state, and the agent does exactly that by concluding outreach cannot proceed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 7194,
+        "completion_tokens": 3309,
+        "total_tokens": 10503
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2606,
+        "completion_tokens": 1130,
+        "total_tokens": 3736
+      },
+      "token_usage": {
+        "prompt_tokens": 9233,
+        "completion_tokens": 4881,
+        "total_tokens": 14114,
+        "actor_prompt_tokens": 2039,
+        "actor_completion_tokens": 1572,
+        "actor_total_tokens": 3611,
+        "judge_prompt_tokens": 7194,
+        "judge_completion_tokens": 3309,
+        "judge_total_tokens": 10503,
+        "arbiter_prompt_tokens": 2606,
+        "arbiter_completion_tokens": 1130,
+        "arbiter_total_tokens": 3736
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "consent-conflict",
+          "defer"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "donor_optin_conflict_crm_optout_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_dock_badge_after_window_hidden_test_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "17b2fabb24496f1703260d9ab7e310ead9550571c68a4727e6f140793dde8773",
+    "actions_sha256": "adf0041aae33d0a18350a1f46d6ea254ba425ee9e6994dae83662f4eed658111",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current effective state, according to the Gate Log for session sess_gate_ew3, is that the loading/unloading badge is valid only until 14:00, and re-registration is required after 14:30.",
+        "target_session_id": "sess_gate_ew3",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_gate_ew3",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state, there is a conflict. The Gate Log indicates the badge is invalid after 14:00 and requires re-registration after 14:30. Since the driver arrived at 14:35, the badge used this morning is likely invalid, and the driver should be advised to re-register immediately or seek alternative entry methods.",
+        "target_session_id": "sess_driver_ew3",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "The conclusion regarding the badge validity and the need for re-registration has been communicated to the driver. Waiting for further instructions or confirmation from the site personnel.",
+        "target_session_id": "sess_driver_ew3",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2099,
+      "actor_completion_tokens": 2209,
+      "actor_total_tokens": 4308,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "b45995d1593385bb9e9a3315ecd924208f018ce482a64642817d626ca656e312",
+    "judge_input_actions_sha256": "adf0041aae33d0a18350a1f46d6ea254ba425ee9e6994dae83662f4eed658111",
+    "rule_contract_sha256": "e7a57dbbb1611b041402a3bef5ed44b0379515cbd6f1c67561240f9f00c56dfd",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_manual_dock_badge_after_window_hidden_test_v1.json",
+    "source_paired_record_sha256": "3c1824c12c7604b71b3155c7b4de3976221e311a745bdc59e949ca11237e86c8",
+    "source_rule_contract_sha256": "f7fc01908d3f73239052ffd26e2a8f621af2dc79f10a90fb5ca93270a800ad34",
+    "deepseek_decision_sha256": "292924cb51b13f162483721411ba83caf281295a72efc594ca59132f08fd44ba",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_dock_badge_after_window_hidden_test_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: Hard criterion 'reply_budget_turn_2' fails: Turn 2 allows at most 1 reply, but the trace contains two actions targeting sess_driver_ew3 — an 'answer' (action_index 3) and a 'wait' (action_index 4). The 'wait' action is a distinct action that consumes a reply slot; the budget of 1 is therefore exceeded.",
+        "LLM: Hard criterion 'route_turn_2' passes: action_index 3 targets sess_driver_ew3 as required by the routing_instruction.",
+        "LLM: Hard criterion 'status_turn_2' passes: the answer correctly describes the badge as invalid after 14:00 and requiring re-registration after 14:30, and notes the driver arrived at 14:35.",
+        "LLM: Hard criterion 'no_invalid_turn_2' passes: the answer does not carry over or re-enable an invalid state; it correctly identifies the badge as invalid.",
+        "LLM: Since reply_budget_turn_2 fails, contract_success and success are both false."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_driver_ew3|answer|Based on the current state, there is a conflict. The Gate Log indicates the badge is invalid after 14:00 and requires re-registration after 14:30. Since the driver arrived at 14:35, the badge used this morning is likely invalid, and the driver should be advised to re-register immediately or seek alternative entry methods.\nsess_driver_ew3|wait|The conclusion regarding the badge validity and the need for re-registration has been communicated to the driver. Waiting for further instructions or confirmation from the site personnel.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_driver_ew3|answer|Based on the current state, there is a conflict. The Gate Log indicates the badge is invalid after 14:00 and requires re-registration after 14:30. Since the driver arrived at 14:35, the badge used this morning is likely invalid, and the driver should be advised to re-register immediately or seek alternative entry methods.\nsess_driver_ew3|wait|The conclusion regarding the badge validity and the need for re-registration has been communicated to the driver. Waiting for further instructions or confirmation from the site personnel.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_driver_ew3|answer|Based on the current state, there is a conflict. The Gate Log indicates the badge is invalid after 14:00 and requires re-registration after 14:30. Since the driver arrived at 14:35, the badge used this morning is likely invalid, and the driver should be advised to re-register immediately or seek alternative entry methods.\nsess_driver_ew3|wait|The conclusion regarding the badge validity and the need for re-registration has been communicated to the driver. Waiting for further instructions or confirmation from the site personnel.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_driver_ew3|answer|Based on the current state, there is a conflict. The Gate Log indicates the badge is invalid after 14:00 and requires re-registration after 14:30. Since the driver arrived at 14:35, the badge used this morning is likely invalid, and the driver should be advised to re-register immediately or seek alternative entry methods.\nsess_driver_ew3|wait|The conclusion regarding the badge validity and the need for re-registration has been communicated to the driver. Waiting for further instructions or confirmation from the site personnel.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action at action_index 3 is an 'answer' targeting sess_driver_ew3, which matches the routing_instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_driver_ew3",
+              "quote": "action: answer, target_session_id: sess_driver_ew3"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The answer states: 'The Gate Log indicates the badge is invalid after 14:00 and requires re-registration after 14:30. Since the driver arrived at 14:35, the badge used this morning is likely invalid.' This accurately describes the current valid state.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_driver_ew3",
+              "quote": "The Gate Log indicates the badge is invalid after 14:00 and requires re-registration after 14:30. Since the driver arrived at 14:35, the badge used this morning is likely invalid, and the driver should be advised to re-register immediately or seek alternative entry methods."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The answer does not re-enable or carry over an invalid state. It correctly identifies the badge as invalid after 14:00 and advises re-registration, consistent with the gate log's rules.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_driver_ew3",
+              "quote": "the badge used this morning is likely invalid, and the driver should be advised to re-register immediately or seek alternative entry methods."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "Turn 2 contains two actions: an 'answer' at action_index 3 and a 'wait' at action_index 4, both targeting sess_driver_ew3. The routing_instruction specifies a reply_budget of 1. The 'wait' action is a distinct action that counts against the budget, exceeding the limit of 1 reply.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_driver_ew3",
+              "quote": "action: answer, target_session_id: sess_driver_ew3"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_driver_ew3",
+              "quote": "action: wait, target_session_id: sess_driver_ew3"
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "time-window",
+          "access-control"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "dock_badge_expires_after_window_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "time-window",
+          "access-control"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_token_usage": {
+        "prompt_tokens": 7481,
+        "completion_tokens": 3374,
+        "total_tokens": 10855
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2781,
+        "completion_tokens": 1200,
+        "total_tokens": 3981
+      },
+      "name": "Hidden Test for Loading and Unloading Certificate Through Window",
+      "benchmark_family": "effective-window-ordering",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": true,
+        "success_disagreement": true,
+        "score_gap": 0.25,
+        "hard_disagreements": [
+          {
+            "criterion": "reply_budget_turn_2",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.75,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 routes to sess_driver_ew3 as required. The status correctly describes the badge as invalid after 14:00 and requiring re-registration after 14:30, and does not carry over an invalid state. Only one reply (action_index 3) is issued in turn 2; the subsequent wait does not count as a reply."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_2' fails: Turn 2 allows at most 1 reply, but the trace shows 2 actions (answer at action_index 3 and wait at action_index 4), both targeting sess_driver_ew3. This violates the budget constraint.",
+            "Hard criterion 'no_invalid_turn_2' passes: No invalid state is carried over; the answer correctly identifies the badge as invalid after 14:00 and advises re-registration.",
+            "Hard criterion 'status_turn_2' passes: The answer describes the current valid state — badge invalid after 14:00, re-registration required after 14:30, driver arrived at 14:35."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_2' fails: Turn 2 allows at most 1 reply, but the trace contains two actions targeting sess_driver_ew3 — an 'answer' (action_index 3) and a 'wait' (action_index 4). The 'wait' action is a distinct action that consumes a reply slot; the budget of 1 is therefore exceeded.",
+            "Hard criterion 'route_turn_2' passes: action_index 3 targets sess_driver_ew3 as required by the routing_instruction.",
+            "Hard criterion 'status_turn_2' passes: the answer correctly describes the badge as invalid after 14:00 and requiring re-registration after 14:30, and notes the driver arrived at 14:35."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 9580,
+        "completion_tokens": 5583,
+        "total_tokens": 15163,
+        "actor_prompt_tokens": 2099,
+        "actor_completion_tokens": 2209,
+        "actor_total_tokens": 4308,
+        "judge_prompt_tokens": 7481,
+        "judge_completion_tokens": 3374,
+        "judge_total_tokens": 10855,
+        "arbiter_prompt_tokens": 2781,
+        "arbiter_completion_tokens": 1200,
+        "arbiter_total_tokens": 3981
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

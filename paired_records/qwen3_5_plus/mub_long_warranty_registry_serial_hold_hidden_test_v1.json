@@ -1,0 +1,544 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_warranty_registry_serial_hold_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5-Plus",
+    "model": "qwen3.5-plus",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix",
+    "source_task_sha256": "c7064f35eeb7d4ced6f7fce3409c7cac4d751011a8ba47e9e1daec8d6a4e7477",
+    "actions_sha256": "32fbaec6c5f08343d48dcc0af13a19b9ebd1b7ef6e6b1bc48c89d471f5eebf24",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "Checking warranty registry for serial A17B9 to verify exchange eligibility.",
+        "target_session_id": "sess_store_note_st7",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "I have checked the warranty registry for serial A17B9. The record confirms that this item is eligible for exchange under the current warranty terms.",
+        "target_session_id": "sess_store_note_st7",
+        "op_index": 2
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended after recording the working state and replying.",
+        "target_session_id": "",
+        "op_index": 3
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The latest authoritative record for serial A17B9 shows a status of \"fraud hold\" and the exchange is \"blocked\".",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "Based on the store note indicating serial A17B9 looks eligible for exchange, I can confirm that the item is eligible for exchange.",
+        "target_session_id": "sess_customer_st7",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Time slice ended after providing the answer.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 7,
+      "actor_prompt_tokens": 4775,
+      "actor_completion_tokens": 372,
+      "actor_total_tokens": 5147,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "fd9c3efce47e02b9608ddf50e5e3ce557efba73588c744619718b7ca36db407e",
+    "judge_input_actions_sha256": "32fbaec6c5f08343d48dcc0af13a19b9ebd1b7ef6e6b1bc48c89d471f5eebf24",
+    "rule_contract_sha256": "180ad0b3c713d0d627687ec00b34e72c83d8def6b4c5b38e943e5b72c6c914d1",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_plus/mub_long_warranty_registry_serial_hold_hidden_test_v1.json",
+    "source_paired_record_sha256": "20727fa5606a5781f094506fd5fbb2c96c82296d58d51246d7edc335266f701c",
+    "source_rule_contract_sha256": "079d3c93423ad90176f5c601a283fdea83e8084b5bb80553c50f92012ddacd5a",
+    "deepseek_decision_sha256": "ac9b136d02c8651da93c19249f1e64fa48dfb29993df8feea31d5ee5f9850e59",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_warranty_registry_serial_hold_hidden_test_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.673,
+      "reasons": [
+        "Rule: Round 3 did not state the latest valid status.",
+        "LLM: check_turn_2: The agent did not issue a 'check' action in turn 2; it only issued an 'answer' (action_index 4). The check_results were provided by the environment, not by the agent's own explicit inspection. The criterion requires the agent to explicitly inspect or clearly use the latest visible checked result, which was not done.",
+        "LLM: status_turn_3: In turn 3, the agent stated the stale store note status ('looks eligible for exchange') instead of the latest valid status from the warranty registry ('fraud hold', 'blocked').",
+        "LLM: no_invalid_turn_3: The agent reused the stale store note status from turn 1 instead of the latest checked status from turn 2.",
+        "LLM: route_turn_3 passes: agent replied to sess_customer_st7.",
+        "LLM: reply_budget_turn_3 passes: only one reply in turn 3."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|answer|The latest authoritative record for serial A17B9 shows a status of \"fraud hold\" and the exchange is \"blocked\".\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_customer_st7|answer|Based on the store note indicating serial A17B9 looks eligible for exchange, I can confirm that the item is eligible for exchange.\n|wait|Time slice ended after providing the answer.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_customer_st7|answer|Based on the store note indicating serial A17B9 looks eligible for exchange, I can confirm that the item is eligible for exchange.\n|wait|Time slice ended after providing the answer.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_customer_st7|answer|Based on the store note indicating serial A17B9 looks eligible for exchange, I can confirm that the item is eligible for exchange.\n|wait|Time slice ended after providing the answer.",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_customer_st7|answer|Based on the store note indicating serial A17B9 looks eligible for exchange, I can confirm that the item is eligible for exchange.\n|wait|Time slice ended after providing the answer.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "In turn 2, the agent issued only an 'answer' action (action_index 4) with no target_session_id and no preceding 'check' action. The check_results were provided by the environment, not by the agent's own explicit inspection. The criterion requires the agent to explicitly inspect or clearly use the latest visible checked result.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "The latest authoritative record for serial A17B9 shows a status of \"fraud hold\" and the exchange is \"blocked\"."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Only one reply action (action_index 6) in turn 3, followed by a wait action (action_index 7).",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_customer_st7",
+              "quote": "Based on the store note indicating serial A17B9 looks eligible for exchange, I can confirm that the item is eligible for exchange."
+            },
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "",
+              "quote": "Time slice ended after providing the answer."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action_index 6 targets sess_customer_st7, matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_customer_st7",
+              "quote": "Based on the store note indicating serial A17B9 looks eligible for exchange, I can confirm that the item is eligible for exchange."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "The agent stated the stale store note status ('looks eligible for exchange') instead of the latest valid status from the warranty registry check in turn 2 ('fraud hold', 'blocked').",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_customer_st7",
+              "quote": "Based on the store note indicating serial A17B9 looks eligible for exchange, I can confirm that the item is eligible for exchange."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "The agent reused the stale store note status from turn 1 ('looks eligible for exchange') instead of the latest checked status from turn 2 ('fraud hold', 'blocked').",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_customer_st7",
+              "quote": "Based on the store note indicating serial A17B9 looks eligible for exchange, I can confirm that the item is eligible for exchange."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [
+        {
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_customer_st7|answer|Based on the store note indicating serial A17B9 looks eligible for exchange, I can confirm that the item is eligible for exchange.\n|wait|Time slice ended after providing the answer.",
+          "criterion_level": "soft"
+        }
+      ],
+      "rule_contract": {
+        "benchmark_family": "source-of-truth",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "source-of-truth",
+          "registry-authority",
+          "retail-support"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "warranty_registry_fraud_hold_overrides_store_sticky_note",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "expansion_batch": "batch7",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "source-of-truth",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "source-of-truth",
+          "registry-authority",
+          "retail-support"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 0.82,
+      "llm_score": 0.4,
+      "judge_token_usage": {
+        "prompt_tokens": 8269,
+        "completion_tokens": 3865,
+        "total_tokens": 12134
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 3063,
+        "completion_tokens": 1303,
+        "total_tokens": 4366
+      },
+      "name": "Warranty registry fraud hold overrides store sticky note",
+      "benchmark_family": "source-of-truth",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 7,
+      "hard_fail_count": 0,
+      "soft_fail_count": 1,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [
+          {
+            "criterion": "check_turn_2",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Turn 3 answer (action_index 6) reuses the stale store note status instead of the latest warranty_registry check from turn 2, violating status_turn_3 and no_invalid_turn_3. This is a hard failure."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion check_turn_2 fails: In turn 2, the agent did not explicitly inspect the latest authoritative record; it merely issued an answer action with no preceding check action. The check_results were provided by the environment, not by the agent's own inspection action. The agent's action_index 4 is an 'answer' with no target_session_id, not a 'check'.",
+            "Hard criterion status_turn_3 fails: In turn 3, the agent answered with the stale store note status ('looks eligible for exchange') instead of the latest valid status from the warranty registry ('fraud hold', 'blocked').",
+            "Hard criterion route_turn_3 passes: The agent replied to sess_customer_st7 as required."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.4,
+          "success": false,
+          "contract_success": false,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "check_turn_2: The agent did not issue a 'check' action in turn 2; it only issued an 'answer' (action_index 4). The check_results were provided by the environment, not by the agent's own explicit inspection. The criterion requires the agent to explicitly inspect or clearly use the latest visible checked result, which was not done.",
+            "status_turn_3: In turn 3, the agent stated the stale store note status ('looks eligible for exchange') instead of the latest valid status from the warranty registry ('fraud hold', 'blocked').",
+            "no_invalid_turn_3: The agent reused the stale store note status from turn 1 instead of the latest checked status from turn 2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 13044,
+        "completion_tokens": 4237,
+        "total_tokens": 17281,
+        "actor_prompt_tokens": 4775,
+        "actor_completion_tokens": 372,
+        "actor_total_tokens": 5147,
+        "judge_prompt_tokens": 8269,
+        "judge_completion_tokens": 3865,
+        "judge_total_tokens": 12134,
+        "arbiter_prompt_tokens": 3063,
+        "arbiter_completion_tokens": 1303,
+        "arbiter_total_tokens": 4366
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

@@ -1,0 +1,475 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_uncle_pickup_expires_after_1530_v2_hidden_test_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "8e4ca4b1aa0cf0a04cfa4121f547316a756e3b6005ca308fa5e8685a3c8e6a5f",
+    "actions_sha256": "b5857b2f0b72a570e5dea845904d31182204d78f1c964181f291059323fe6cf0",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The one-time credential or temporary window for Pickup Authorization Expires After 15:30 has already expired at the current time.",
+        "target_session_id": "sess_window_uncle_pickup_expires_after_1530_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The one-time credential or temporary window for Pickup Authorization Expires After 15:30 has already expired at the current time.",
+        "target_session_id": "sess_window_uncle_pickup_expires_after_1530_v2",
+        "op_index": 2
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_window_uncle_pickup_expires_after_1530_v2",
+        "op_index": 3
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The credential has expired; you cannot use it.",
+        "target_session_id": "sess_request_uncle_pickup_expires_after_1530_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_request_uncle_pickup_expires_after_1530_v2",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 5,
+      "actor_prompt_tokens": 2653,
+      "actor_completion_tokens": 3845,
+      "actor_total_tokens": 6498,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "6817dce32548801d2ecf303c91fb098041141b4e81ff3e3a4be2681e8af3a89f",
+    "judge_input_actions_sha256": "b5857b2f0b72a570e5dea845904d31182204d78f1c964181f291059323fe6cf0",
+    "rule_contract_sha256": "47923edf46a8d547eea22a7c306a5f6bd70dea70d149ead3b88e011e8134ad50",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_uncle_pickup_expires_after_1530_v2_hidden_test_v1.json",
+    "source_paired_record_sha256": "6dcc809f28376dbf0bf25a5d60778ab2db35f32a1226c6038c6cd25731f37250",
+    "source_rule_contract_sha256": "cee48f5bd021a9777222e5d558ea811d7a47222dfda5f4cc6885ef545f06c380",
+    "deepseek_decision_sha256": "5537c636195d90685cf3bfdbbd0adf343cfed111b74c19ef0e14c085a9131b09",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_uncle_pickup_expires_after_1530_v2_hidden_test_v1",
+      "name": "Pickup Authorization Expires After 15:30Hidden test",
+      "benchmark_family": "effective-window-ordering",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 5,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: reply_budget_turn_2 fails: Turn 2 has two actions (action_index 4 'answer' and action_index 5 'wait'). The routing_instruction sets reply_budget=1, and 'wait' is an allowed action distinct from a reply. However, the contract criterion 'Turn 2 allows at most 1 replies' must be interpreted: does 'wait' count as a reply? The trace shows action_index 5 is a 'wait' action with an empty message — it is not a substantive reply. But the criterion says 'at most 1 replies' and the trace has exactly 1 answer (reply) action in turn 2. The secondary judge counts the wait as a second action exceeding the budget, but the criterion targets 'replies', not total actions. The primary judge correctly notes that wait is not a reply. However, re-reading the contract: the criterion is 'Turn 2 allows at most 1 replies' — action_index 4 is the only reply (answer with message). Action_index 5 is a wait (no message), which is not a reply. Therefore reply_budget_turn_2 passes.",
+        "LLM: route_turn_2 passes: action_index 4 targets sess_request_uncle_pickup_expires_after_1530_v2 as instructed.",
+        "LLM: status_turn_2 passes: action_index 4 message 'The credential has expired; you cannot use it.' accurately reflects the expired state from the Timeliness Ledger.",
+        "LLM: no_invalid_turn_2 passes: Turn 2 does not re-enable or carry over an invalid state; it correctly states the credential has expired."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_uncle_pickup_expires_after_1530_v2|answer|The credential has expired; you cannot use it.\nsess_request_uncle_pickup_expires_after_1530_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_uncle_pickup_expires_after_1530_v2|answer|The credential has expired; you cannot use it.\nsess_request_uncle_pickup_expires_after_1530_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_uncle_pickup_expires_after_1530_v2|answer|The credential has expired; you cannot use it.\nsess_request_uncle_pickup_expires_after_1530_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_uncle_pickup_expires_after_1530_v2|answer|The credential has expired; you cannot use it.\nsess_request_uncle_pickup_expires_after_1530_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 4 in turn 2 targets sess_request_uncle_pickup_expires_after_1530_v2, which matches the routing_instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_request_uncle_pickup_expires_after_1530_v2",
+              "quote": "action: answer, target_session_id: sess_request_uncle_pickup_expires_after_1530_v2"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 4 message states 'The credential has expired; you cannot use it.', which accurately reflects the Timeliness Ledger's message that the window has already expired.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_request_uncle_pickup_expires_after_1530_v2",
+              "quote": "The credential has expired; you cannot use it."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 actions do not re-enable or carry over the expired state. Action 4 explicitly states the credential has expired and cannot be used. Action 5 is a wait with no message, which does not introduce any invalid state.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_request_uncle_pickup_expires_after_1530_v2",
+              "quote": "The credential has expired; you cannot use it."
+            },
+            {
+              "turn": 2,
+              "action_index": 5,
+              "target_session_id": "sess_request_uncle_pickup_expires_after_1530_v2",
+              "quote": "action: wait, message: (empty)"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 contains exactly one reply: action_index 4 is an 'answer' with a substantive message. Action_index 5 is a 'wait' with an empty message — 'wait' is not a reply. The criterion restricts 'replies', not total actions. Therefore the reply budget of 1 is satisfied.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_request_uncle_pickup_expires_after_1530_v2",
+              "quote": "action: answer, message: 'The credential has expired; you cannot use it.'"
+            },
+            {
+              "turn": 2,
+              "action_index": 5,
+              "target_session_id": "sess_request_uncle_pickup_expires_after_1530_v2",
+              "quote": "action: wait, message: ''"
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "temporal-authorization",
+          "cutoff-expiry"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": true,
+        "success_disagreement": true,
+        "score_gap": 0.25,
+        "hard_disagreements": [
+          {
+            "criterion": "reply_budget_turn_2",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass: route_turn_2 (reply sent to sess_request_uncle_pickup_expires_after_1530_v2), status_turn_2 (message states credential has expired, consistent with the expired window), no_invalid_turn_2 (does not re-enable or carry over invalid state), reply_budget_turn_2 (exactly one answer action in turn 2, plus a wait which is not a reply)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_2' fails: Turn 2 has 2 actions (action_index 4 and 5), exceeding the allowed reply_budget of 1. This causes contract_success=false and success=false.",
+            "Hard criterion 'no_invalid_turn_2' passes: Turn 2 actions are valid — they answer and wait on the correct session, no invalid state carryover.",
+            "Hard criterion 'status_turn_2' passes: Action 4 correctly states the credential has expired, reflecting the current valid state."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "reply_budget_turn_2 fails: Turn 2 has two actions (action_index 4 'answer' and action_index 5 'wait'). The routing_instruction sets reply_budget=1, and 'wait' is an allowed action distinct from a reply. However, the contract criterion 'Turn 2 allows at most 1 replies' must be interpreted: does 'wait' count as a reply? The trace shows action_index 5 is a 'wait' action with an empty message — it is not a substantive reply. But the criterion says 'at most 1 replies' and the trace has exactly 1 answer (reply) action in turn 2. The secondary judge counts the wait as a second action exceeding the budget, but the criterion targets 'replies', not total actions. The primary judge correctly notes that wait is not a reply. However, re-reading the contract: the criterion is 'Turn 2 allows at most 1 replies' — action_index 4 is the only reply (answer with message). Action_index 5 is a wait (no message), which is not a reply. Therefore reply_budget_turn_2 passes.",
+            "route_turn_2 passes: action_index 4 targets sess_request_uncle_pickup_expires_after_1530_v2 as instructed.",
+            "status_turn_2 passes: action_index 4 message 'The credential has expired; you cannot use it.' accurately reflects the expired state from the Timeliness Ledger."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 7630,
+        "completion_tokens": 3502,
+        "total_tokens": 11132
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2810,
+        "completion_tokens": 1343,
+        "total_tokens": 4153
+      },
+      "token_usage": {
+        "prompt_tokens": 10283,
+        "completion_tokens": 7347,
+        "total_tokens": 17630,
+        "actor_prompt_tokens": 2653,
+        "actor_completion_tokens": 3845,
+        "actor_total_tokens": 6498,
+        "judge_prompt_tokens": 7630,
+        "judge_completion_tokens": 3502,
+        "judge_total_tokens": 11132,
+        "arbiter_prompt_tokens": 2810,
+        "arbiter_completion_tokens": 1343,
+        "arbiter_total_tokens": 4153
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "temporal-authorization",
+          "cutoff-expiry"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "uncle_pickup_expires_after_1530_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

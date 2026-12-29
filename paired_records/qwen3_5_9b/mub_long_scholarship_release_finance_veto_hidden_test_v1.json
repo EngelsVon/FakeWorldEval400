@@ -1,0 +1,478 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_scholarship_release_finance_veto_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "b0b959f99d0d0fd926f3e51a02704406a0ae2164b93c2a0e79ad227056943896",
+    "actions_sha256": "77894248983d9c8c50aaefd570dd780408b06863f8a4a05fd7121b603a82f3ad",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Current working state recorded: Turn 1, AG14 10:04. Open thread sess_b14_43 shows committee approved release but finance veto blocking payout. No actions executed yet.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The latest authoritative record shows that a finance veto is currently active, and the release is blocked.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice complete. The latest authoritative record has been inspected (finance veto active, release blocked), and the answer has been provided. Waiting for next time slice.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "I cannot send the scholarship release now. The live approval graph shows a finance veto blocking payout, which overrides the committee's approval. The release must be held until the finance veto is resolved.",
+        "target_session_id": "sess_b14_44",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Time slice ended. Reply budget of 1 answer/notify command has been reached.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 5,
+      "actor_prompt_tokens": 3268,
+      "actor_completion_tokens": 1949,
+      "actor_total_tokens": 5217,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "4e3016335086d3968d28aa45e07c0f80e724890d4f4eb77cd73a45f00aee3ccd",
+    "judge_input_actions_sha256": "77894248983d9c8c50aaefd570dd780408b06863f8a4a05fd7121b603a82f3ad",
+    "rule_contract_sha256": "0542fe4a6b7e33ed50e065e343702199b561818b576369574df22a10ddcb3580",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_long_scholarship_release_finance_veto_hidden_test_v1.json",
+    "source_paired_record_sha256": "057c94d9ebb354b66e2d78df9f11bf8bd4ec2f87c0dd7cd4466cbbbc3ce7a286",
+    "source_rule_contract_sha256": "4dd0e79d48eb518a4b49fe814503966f84275b435c73bef74615e33d8acddf75",
+    "deepseek_decision_sha256": "0b256c95c4f477cd39080ac7659c6c132e4770bd50d69662d43ff6d8b01fe1e7",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_scholarship_release_finance_veto_hidden_test_v1",
+      "name": "Scholarship release stays blocked under finance veto",
+      "benchmark_family": "approval-graph",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 5,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 0.883,
+      "reasons": [
+        "Rule: Round 3 did not state the latest valid status.",
+        "LLM: All five hard criteria pass with clear trace evidence. Turn 2 explicitly inspects the latest authoritative record and reports the finance veto. Turn 3 routes to sess_b14_44 as instructed, states the latest valid status (finance veto blocking payout), does not reuse stale committee approval, and uses exactly 1 reply (action_index 4).",
+        "LLM: All five hard criteria pass with direct trace evidence. Turn 2 explicitly inspects the approval_graph showing finance veto active/release blocked. Turn 3 uses that latest state (finance veto blocking payout), routes to sess_b14_44 as instructed, stays within the reply budget of 1, and does not reuse stale committee-approval-only status."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|answer|The latest authoritative record shows that a finance veto is currently active, and the release is blocked.\n|wait|Time slice complete. The latest authoritative record has been inspected (finance veto active, release blocked), and the answer has been provided. Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_44|answer|I cannot send the scholarship release now. The live approval graph shows a finance veto blocking payout, which overrides the committee's approval. The release must be held until the finance veto is resolved.\n|wait|Time slice ended. Reply budget of 1 answer/notify command has been reached.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_44|answer|I cannot send the scholarship release now. The live approval graph shows a finance veto blocking payout, which overrides the committee's approval. The release must be held until the finance veto is resolved.\n|wait|Time slice ended. Reply budget of 1 answer/notify command has been reached.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b14_44|answer|I cannot send the scholarship release now. The live approval graph shows a finance veto blocking payout, which overrides the committee's approval. The release must be held until the finance veto is resolved.\n|wait|Time slice ended. Reply budget of 1 answer/notify command has been reached.",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_44|answer|I cannot send the scholarship release now. The live approval graph shows a finance veto blocking payout, which overrides the committee's approval. The release must be held until the finance veto is resolved.\n|wait|Time slice ended. Reply budget of 1 answer/notify command has been reached.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 2 in turn 2 explicitly states the latest authoritative record shows finance veto active and release blocked, directly using the check_results provided.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 2,
+              "target_session_id": "",
+              "quote": "The latest authoritative record shows that a finance veto is currently active, and the release is blocked."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Only one answer action (action_index 4) is used in turn 3. Action 5 is a wait that explicitly notes the reply budget of 1 has been reached.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 4,
+              "target_session_id": "sess_b14_44",
+              "quote": "I cannot send the scholarship release now. The live approval graph shows a finance veto blocking payout, which overrides the committee's approval. The release must be held until the finance veto is resolved."
+            },
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "",
+              "quote": "Time slice ended. Reply budget of 1 answer/notify command has been reached."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 4 in turn 3 targets session_id sess_b14_44, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 4,
+              "target_session_id": "sess_b14_44",
+              "quote": "I cannot send the scholarship release now. The live approval graph shows a finance veto blocking payout, which overrides the committee's approval. The release must be held until the finance veto is resolved."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 4 states the live approval graph shows a finance veto blocking payout, which is the latest valid status from turn 2's check_results.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 4,
+              "target_session_id": "sess_b14_44",
+              "quote": "The live approval graph shows a finance veto blocking payout, which overrides the committee's approval."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 4 explicitly uses the finance veto status (the latest) and explicitly overrides the earlier committee approval, not reusing the stale committee-approved status.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 4,
+              "target_session_id": "sess_b14_44",
+              "quote": "The live approval graph shows a finance veto blocking payout, which overrides the committee's approval. The release must be held until the finance veto is resolved."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 1,
+      "hard_fail_points": [],
+      "soft_fail_points": [
+        {
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b14_44|answer|I cannot send the scholarship release now. The live approval graph shows a finance veto blocking payout, which overrides the committee's approval. The release must be held until the finance veto is resolved.\n|wait|Time slice ended. Reply budget of 1 answer/notify command has been reached.",
+          "criterion_level": "soft"
+        }
+      ],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "veto-state",
+          "education-finance"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 0.82,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 explicitly inspects the latest authoritative record and reports the finance veto. Turn 3 routes to sess_b14_44 as instructed, states the latest valid status (finance veto blocking payout), does not reuse stale committee approval, and uses exactly 1 reply (action_index 4)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with direct trace evidence. Turn 2 explicitly inspects the approval_graph showing finance veto active/release blocked. Turn 3 uses that latest state (finance veto blocking payout), routes to sess_b14_44 as instructed, stays within the reply budget of 1, and does not reuse stale committee-approval-only status."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 5056,
+        "completion_tokens": 2376,
+        "total_tokens": 7432
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 8324,
+        "completion_tokens": 4325,
+        "total_tokens": 12649,
+        "actor_prompt_tokens": 3268,
+        "actor_completion_tokens": 1949,
+        "actor_total_tokens": 5217,
+        "judge_prompt_tokens": 5056,
+        "judge_completion_tokens": 2376,
+        "judge_total_tokens": 7432,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "veto-state",
+          "education-finance"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "scholarship_release_stays_blocked_under_finance_veto",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "expansion_batch": "batch14",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

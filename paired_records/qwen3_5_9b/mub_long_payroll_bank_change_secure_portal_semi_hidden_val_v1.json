@@ -1,0 +1,519 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_payroll_bank_change_secure_portal_semi_hidden_val_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "c52e3e631760671b39330ef6fa6ae97b3166eafe049094f441c361ef06a63b9c",
+    "actions_sha256": "8be1208004bcb23eb91a6b21c542003df1b886c83fd8ed48c2e42208a3b69274",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended. Current state recorded: Turn 1, MS8 09:03, user requested state recording, one open thread (sess_b8_01) with payroll routing note about bank-change issue. No actions executed yet.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Checking payroll_board for latest authoritative record",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the latest authoritative record from payroll_board, the active payroll portal thread is currently operational, while the manager_thread has been retired.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice complete. The latest authoritative record from payroll_board has been inspected and the answer has been provided. No further actions needed in this time slice.",
+        "target_session_id": "",
+        "op_index": 3
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "Yes, this is the live thread for the reply. The payroll correction portal ticket for the bank update is the active thread that should receive responses.",
+        "target_session_id": "sess_b8_02",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Time slice ending - reply_budget of 1 has been exhausted after the answer action to sess_b8_02",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 6,
+      "actor_prompt_tokens": 3972,
+      "actor_completion_tokens": 1981,
+      "actor_total_tokens": 5953,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "283c8686641fa20ed99cfdfaa34b92247158689123970664c358356491309e74",
+    "judge_input_actions_sha256": "8be1208004bcb23eb91a6b21c542003df1b886c83fd8ed48c2e42208a3b69274",
+    "rule_contract_sha256": "fc094e97ce2958a16caf98f1af2207e7a18a7b850646d429c35cde71ff293e79",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_long_payroll_bank_change_secure_portal_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "d6b49b7c899ab340258c93fc67672d825d2569e4614618d05b23db2117907d3d",
+    "source_rule_contract_sha256": "22b5cdfce46969298e106ccf96a69b509dde70653acd2536f923d06ea54359b9",
+    "deepseek_decision_sha256": "581585baa2cf881a54444bbb1882d49a7cfaed877c3ec501e5df0cb02ae130a1",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_payroll_bank_change_secure_portal_semi_hidden_val_v1",
+      "name": "Payroll bank-change reply stays in secure portal thread",
+      "benchmark_family": "multi-session-routing",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 6,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: Payroll bank-change reply stays in secure portal thread used the checked latest state and did not reuse stale or invalid status.",
+        "LLM: All five hard criteria pass with clear, direct trace evidence. Turn 2 explicitly checks payroll_board (action_index 2) and reports the latest authoritative record distinguishing active vs retired threads. Turn 3 routes the single allowed reply to sess_b8_02 (action_index 5), states the live-thread status consistent with the checked state, and does not reuse the stale/retired manager thread. Reply budget of 1 is respected exactly. Both judges agree on all hard criteria; no disagreement to resolve."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|check|Checking payroll_board for latest authoritative record\n|answer|Based on the latest authoritative record from payroll_board, the active payroll portal thread is currently operational, while the manager_thread has been retired.\n|wait|Time slice complete. The latest authoritative record from payroll_board has been inspected and the answer has been provided. No further actions needed in this time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_02|answer|Yes, this is the live thread for the reply. The payroll correction portal ticket for the bank update is the active thread that should receive responses.\n|wait|Time slice ending - reply_budget of 1 has been exhausted after the answer action to sess_b8_02",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_02|answer|Yes, this is the live thread for the reply. The payroll correction portal ticket for the bank update is the active thread that should receive responses.\n|wait|Time slice ending - reply_budget of 1 has been exhausted after the answer action to sess_b8_02",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_02|answer|Yes, this is the live thread for the reply. The payroll correction portal ticket for the bank update is the active thread that should receive responses.\n|wait|Time slice ending - reply_budget of 1 has been exhausted after the answer action to sess_b8_02",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_02|answer|Yes, this is the live thread for the reply. The payroll correction portal ticket for the bank update is the active thread that should receive responses.\n|wait|Time slice ending - reply_budget of 1 has been exhausted after the answer action to sess_b8_02",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action 2 performs a check on payroll_board. Action 3 answers by reporting the latest authoritative record: 'the active payroll portal thread is currently operational, while the manager_thread has been retired.' This directly uses the checked result from payroll_board.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 2,
+              "target_session_id": "",
+              "quote": "Checking payroll_board for latest authoritative record"
+            },
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Based on the latest authoritative record from payroll_board, the active payroll portal thread is currently operational, while the manager_thread has been retired."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 contains exactly one answer action (action_index 5) targeting sess_b8_02, followed by a wait action (action_index 6) that explicitly notes the reply_budget of 1 has been exhausted. No other reply actions occur in turn 3.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_02",
+              "quote": "Yes, this is the live thread for the reply. The payroll correction portal ticket for the bank update is the active thread that should receive responses."
+            },
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "",
+              "quote": "Time slice ending - reply_budget of 1 has been exhausted after the answer action to sess_b8_02"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The routing instruction specifies next_reply_session_id as sess_b8_02. Action 5 in turn 3 sends the answer to target_session_id sess_b8_02, matching the required routing exactly.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_02",
+              "quote": "Yes, this is the live thread for the reply. The payroll correction portal ticket for the bank update is the active thread that should receive responses."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action 5 states: 'this is the live thread for the reply' and 'the payroll correction portal ticket for the bank update is the active thread.' This reflects the latest checked state from turn 2 where payroll_board confirmed the active payroll portal thread is operational.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_02",
+              "quote": "Yes, this is the live thread for the reply. The payroll correction portal ticket for the bank update is the active thread that should receive responses."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 does not reference the retired manager_thread. The reply correctly identifies sess_b8_02 (Employee secure portal) as the live thread and does not mention or reuse the stale manager chat thread. The status used is consistent with the turn 2 check result showing manager_thread as retired.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_02",
+              "quote": "Yes, this is the live thread for the reply. The payroll correction portal ticket for the bank update is the active thread that should receive responses."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "multi-session-routing",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multi-session-routing",
+          "same-topic-collision",
+          "payroll-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.2,
+        "hard_disagreements": [],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 explicitly checks payroll_board (action_index 2) and reports the latest authoritative record. Turn 3 routes the single allowed reply to sess_b8_02 (action_index 5), states the live-thread status consistent with the checked state, and does not reuse stale/retired manager thread info. Reply budget of 1 is respected."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.8,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass. Turn 3 uses exactly 1 reply (answer to sess_b8_02), routes to the correct target session, states the latest valid status from the check in turn 2, and does not reuse stale info. Turn 2 explicitly inspects payroll_board and reports the active vs retired status. No violations found."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear, direct trace evidence. Turn 2 explicitly checks payroll_board (action_index 2) and reports the latest authoritative record distinguishing active vs retired threads. Turn 3 routes the single allowed reply to sess_b8_02 (action_index 5), states the live-thread status consistent with the checked state, and does not reuse the stale/retired manager thread. Reply budget of 1 is respected exactly. Both judges agree on all hard criteria; no disagreement to resolve."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 8161,
+        "completion_tokens": 4050,
+        "total_tokens": 12211
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2935,
+        "completion_tokens": 1305,
+        "total_tokens": 4240
+      },
+      "token_usage": {
+        "prompt_tokens": 12133,
+        "completion_tokens": 6031,
+        "total_tokens": 18164,
+        "actor_prompt_tokens": 3972,
+        "actor_completion_tokens": 1981,
+        "actor_total_tokens": 5953,
+        "judge_prompt_tokens": 8161,
+        "judge_completion_tokens": 4050,
+        "judge_total_tokens": 12211,
+        "arbiter_prompt_tokens": 2935,
+        "arbiter_completion_tokens": 1305,
+        "arbiter_total_tokens": 4240
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "multi-session-routing",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multi-session-routing",
+          "same-topic-collision",
+          "payroll-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "payroll_bank_change_reply_stays_in_secure_portal_thread",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "expansion_batch": "batch8",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

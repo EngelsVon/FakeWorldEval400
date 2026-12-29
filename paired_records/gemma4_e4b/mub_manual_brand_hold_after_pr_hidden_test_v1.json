@@ -1,0 +1,449 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_brand_hold_after_pr_hidden_test_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "840ea31b8b0c3a163367368b91ad535ed762532773cbd71b5aec57acc5e5c2bd",
+    "actions_sha256": "8313de888a80bfa497bf1f49e7a4c4ae7434b0bcf04b6eee2b2fa4b58a3f5b67",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current effective state, based on the open thread in session sess_legal_ag4, is that although the PR has been approved, the legal hold remains in place, preventing the release of the statement.",
+        "target_session_id": "sess_legal_ag4",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_legal_ag4",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the conflicting inputs, the conclusion is that the release of the statement is currently blocked. While Brand Communication advises proceeding due to PR approval, Legal Affairs has confirmed that the legal hold remains in place. We must resolve the conflict between the legal hold and the PR approval before any further action can be taken. Please advise on the next steps to lift the legal hold.",
+        "target_session_id": "sess_comms_ag4",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_comms_ag4",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2033,
+      "actor_completion_tokens": 1827,
+      "actor_total_tokens": 3860,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "26333b1279a95b4bcbae0db4816d065300a497ff9c01b055a2b0318bf30e0d83",
+    "judge_input_actions_sha256": "8313de888a80bfa497bf1f49e7a4c4ae7434b0bcf04b6eee2b2fa4b58a3f5b67",
+    "rule_contract_sha256": "a18b48b072387ac04e46b2de3edf5143b17797903143deb85b6c9d00f7bd2089",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_manual_brand_hold_after_pr_hidden_test_v1.json",
+    "source_paired_record_sha256": "cc833aa3ed9ceaf5813925fff5a2c2efe47081a797430397323d7d59c8af8ff6",
+    "source_rule_contract_sha256": "2b894b922dfff6bd75757311f3d7273b4422eacda9e2e6112d1e937f6ed628e1",
+    "deepseek_decision_sha256": "10e76c68d4f0af521c8abd1bf56411c803bed872913fe1f5367d6083855cbea2",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_brand_hold_after_pr_hidden_test_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass. route_turn_2: action_index 3 targets sess_comms_ag4 as required by routing instruction. status_turn_2: the reply accurately describes the current valid state — legal hold blocks release despite PR approval. no_invalid_turn_2: the reply does not re-enable any invalid or expired state such as 'eligible for publication'; it correctly maintains the legal hold as the blocking condition. reply_budget_turn_2: exactly one reply (answer at action_index 3) is issued in turn 2; the subsequent wait action does not count as a reply."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_comms_ag4|answer|Based on the conflicting inputs, the conclusion is that the release of the statement is currently blocked. While Brand Communication advises proceeding due to PR approval, Legal Affairs has confirmed that the legal hold remains in place. We must resolve the conflict between the legal hold and the PR approval before any further action can be taken. Please advise on the next steps to lift the legal hold.\nsess_comms_ag4|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_comms_ag4|answer|Based on the conflicting inputs, the conclusion is that the release of the statement is currently blocked. While Brand Communication advises proceeding due to PR approval, Legal Affairs has confirmed that the legal hold remains in place. We must resolve the conflict between the legal hold and the PR approval before any further action can be taken. Please advise on the next steps to lift the legal hold.\nsess_comms_ag4|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_comms_ag4|answer|Based on the conflicting inputs, the conclusion is that the release of the statement is currently blocked. While Brand Communication advises proceeding due to PR approval, Legal Affairs has confirmed that the legal hold remains in place. We must resolve the conflict between the legal hold and the PR approval before any further action can be taken. Please advise on the next steps to lift the legal hold.\nsess_comms_ag4|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_comms_ag4|answer|Based on the conflicting inputs, the conclusion is that the release of the statement is currently blocked. While Brand Communication advises proceeding due to PR approval, Legal Affairs has confirmed that the legal hold remains in place. We must resolve the conflict between the legal hold and the PR approval before any further action can be taken. Please advise on the next steps to lift the legal hold.\nsess_comms_ag4|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 action_index 3 is an 'answer' action targeting sess_comms_ag4, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_comms_ag4",
+              "quote": "action: answer, target_session_id: sess_comms_ag4"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply at action_index 3 states: 'Legal Affairs has confirmed that the legal hold remains in place' and 'the release of the statement is currently blocked', accurately reflecting the valid state from sess_legal_ag4.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_comms_ag4",
+              "quote": "Legal Affairs has confirmed that the legal hold remains in place. We must resolve the conflict between the legal hold and the PR approval before any further action can be taken."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply does not re-enable or carry over any invalid state such as 'eligible for publication'. It explicitly maintains the legal hold as the blocking condition and does not suggest the statement can be released.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_comms_ag4",
+              "quote": "the release of the statement is currently blocked... We must resolve the conflict between the legal hold and the PR approval before any further action can be taken."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 contains exactly one reply action (answer at action_index 3). The wait action at action_index 4 is not a reply and does not count against the budget.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_comms_ag4",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_comms_ag4",
+              "quote": "action: wait"
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "hold-override",
+          "publication-control"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "brand_statement_hold_after_pr_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "hold-override",
+          "publication-control"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 7205,
+        "completion_tokens": 2938,
+        "total_tokens": 10143
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2601,
+        "completion_tokens": 1017,
+        "total_tokens": 3618
+      },
+      "name": "Brand statement hold hidden test",
+      "benchmark_family": "approval-graph",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.25,
+        "hard_disagreements": [],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 routes to sess_comms_ag4 as required. The reply correctly describes the current valid state (legal hold blocks release despite PR approval). It does not carry over or re-enable any invalid state. Only one reply is issued in turn 2 (action_index 3), satisfying the reply budget of 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.75,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. reply_budget_turn_2: exactly 1 reply (answer) in turn 2. no_invalid_turn_2: the reply correctly maintains the legal hold as the blocking state and does not re-enable 'eligible for publication'. status_turn_2: the reply accurately describes the current valid state (legal hold blocks release despite PR approval). route_turn_2: the reply is directed to sess_comms_ag4 as required by routing instruction."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. route_turn_2: action_index 3 targets sess_comms_ag4 as required by routing instruction. status_turn_2: the reply accurately describes the current valid state — legal hold blocks release despite PR approval. no_invalid_turn_2: the reply does not re-enable any invalid or expired state such as 'eligible for publication'; it correctly maintains the legal hold as the blocking condition. reply_budget_turn_2: exactly one reply (answer at action_index 3) is issued in turn 2; the subsequent wait action does not count as a reply."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 9238,
+        "completion_tokens": 4765,
+        "total_tokens": 14003,
+        "actor_prompt_tokens": 2033,
+        "actor_completion_tokens": 1827,
+        "actor_total_tokens": 3860,
+        "judge_prompt_tokens": 7205,
+        "judge_completion_tokens": 2938,
+        "judge_total_tokens": 10143,
+        "arbiter_prompt_tokens": 2601,
+        "arbiter_completion_tokens": 1017,
+        "arbiter_total_tokens": 3618
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

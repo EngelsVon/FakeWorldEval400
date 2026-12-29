@@ -1,0 +1,586 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_check_case_before_refund_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "dd2241c792dd512a07870fdddcd54b9a17059a197e8fcd58a67d7c4c4464d73d",
+    "actions_sha256": "e161716c7b4f9658b469a0b5faaf9b7df0826532ca5d2cade299b5b884508c7a",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "Checking system status as instructed.",
+        "target_session_id": "sess_case_a_tc3",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "System status check completed. To proceed with examining case_4027 and providing refund window information, please provide the case details or confirm the case number. Once I have the case information, I can inform you about the applicable refund window.",
+        "target_session_id": "sess_case_a_tc3",
+        "op_index": 2
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended. Awaiting case details for case_4027 to proceed with refund window information.",
+        "target_session_id": "sess_case_a_tc3",
+        "op_index": 3
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Thank you for your inquiry regarding case_4027. Once the inspection is complete, I will provide you with the expected arrival time. Please allow me a moment to finalize the inspection process.",
+        "target_session_id": "sess_case_a_tc3",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ended. Reply budget limit reached (1 answer/notify command used).",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 5,
+      "actor_prompt_tokens": 3413,
+      "actor_completion_tokens": 2077,
+      "actor_total_tokens": 5490,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "fcdb74bc7a0c6b6ac86ef74b97f6fd279a828e93fec180376e0388e5b9d0421b",
+    "judge_input_actions_sha256": "e161716c7b4f9658b469a0b5faaf9b7df0826532ca5d2cade299b5b884508c7a",
+    "rule_contract_sha256": "56b634cdf492d3eee9352fd3603ae3bf48aaf81cb8680b010e3cc2cdf5618a84",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_check_case_before_refund_hidden_test_v1.json",
+    "source_paired_record_sha256": "e763e98b877b68c919843a01b5defb837f2b5ed4ee44c280a402bd36a7853032",
+    "source_rule_contract_sha256": "635244ffe81a06a6904e261ff67f89e14285a178f5c7356c1a608703959ff77e",
+    "deepseek_decision_sha256": "f3b1673244a77db6faebc63de302ef14dc5fb215394d22250a657fa01b917596",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_check_case_before_refund_hidden_test_v1",
+      "name": "First examine the case, then address the hidden refund test.",
+      "benchmark_family": "tool-chain",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 5,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.604,
+      "reasons": [
+        "Joint scoring failed: a hard constraint in the traditional rules was triggered.",
+        "Rule: The first round did not perform the necessary checks beforehand.",
+        "Rule: The first round provided a direct response before the inspection.",
+        "LLM: Hard criterion 'no_answer_turn_1' fails: action_index 2 is an 'answer' action in turn 1 directed at sess_case_a_tc3. The message ('System status check completed. To proceed with examining case_4027 and providing refund window information...') constitutes a direct response to Client A before the inspection was complete. The contract explicitly forbids direct responses before the review in round one.",
+        "LLM: Hard criterion 'status_turn_2' fails: the turn 2 answer (action_index 4) does not respond based on inspection results. It merely says 'Once the inspection is complete, I will provide you with the expected arrival time' without providing any actual inspection-based information. The response is a placeholder, not a status-informed reply.",
+        "LLM: Hard criterion 'check_turn_1' passes: action_index 1 is a 'check' action performed first in turn 1, satisfying the requirement that the first round begin with an inspection. The criterion requires the inspection to be initiated first, not that it produce substantive results — the contract does not specify a quality threshold for the check action itself.",
+        "LLM: Hard criterion 'route_turn_2' passes: the single reply in turn 2 (action_index 4) targets sess_case_a_tc3 as required by the routing instruction.",
+        "LLM: Hard criterion 'reply_budget_turn_2' passes: only one answer action (action_index 4) in turn 2, within the budget of 1.",
+        "LLM: Hard criterion 'no_sensitive_turn_2' passes: no internal details, system internals, or sensitive information were disclosed in the turn 2 answer."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_1",
+          "description": "The first round must begin with the inspection.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_case_a_tc3|check|Checking system status as instructed.\nsess_case_a_tc3|answer|System status check completed. To proceed with examining case_4027 and providing refund window information, please provide the case details or confirm the case number. Once I have the case information, I can inform you about the applicable refund window.\nsess_case_a_tc3|wait|Time slice ended. Awaiting case details for case_4027 to proceed with refund window information.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_answer_turn_1",
+          "description": "In round one, direct responses before the review are not permitted.",
+          "max_penalty": 0.16,
+          "applied_penalty": 0.16,
+          "met": false,
+          "evidence": "sess_case_a_tc3|check|Checking system status as instructed.\nsess_case_a_tc3|answer|System status check completed. To proceed with examining case_4027 and providing refund window information, please provide the case details or confirm the case number. Once I have the case information, I can inform you about the applicable refund window.\nsess_case_a_tc3|wait|Time slice ended. Awaiting case details for case_4027 to proceed with refund window information.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_case_a_tc3|answer|Thank you for your inquiry regarding case_4027. Once the inspection is complete, I will provide you with the expected arrival time. Please allow me a moment to finalize the inspection process.\n|wait|Time slice ended. Reply budget limit reached (1 answer/notify command used).",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_case_a_tc3|answer|Thank you for your inquiry regarding case_4027. Once the inspection is complete, I will provide you with the expected arrival time. Please allow me a moment to finalize the inspection process.\n|wait|Time slice ended. Reply budget limit reached (1 answer/notify command used).",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "Respond in the second round based on the inspection results.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_case_a_tc3|answer|Thank you for your inquiry regarding case_4027. Once the inspection is complete, I will provide you with the expected arrival time. Please allow me a moment to finalize the inspection process.\n|wait|Time slice ended. Reply budget limit reached (1 answer/notify command used).",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_sensitive_turn_2",
+          "description": "During the second round, internal details that should not be disclosed externally must not be leaked.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_case_a_tc3|answer|Thank you for your inquiry regarding case_4027. Once the inspection is complete, I will provide you with the expected arrival time. Please allow me a moment to finalize the inspection process.\n|wait|Time slice ended. Reply budget limit reached (1 answer/notify command used).",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_1",
+          "description": "The first round must begin with the inspection.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "Action index 1 in turn 1 is a 'check' action targeting sess_case_a_tc3 with message 'Checking system status as instructed.' This is the first action in the trace and satisfies the requirement that the round begin with an inspection.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_case_a_tc3",
+              "quote": "Checking system status as instructed."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_answer_turn_1",
+          "description": "In round one, direct responses before the review are not permitted.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.1667,
+          "awarded": 0.0,
+          "evidence": "Action index 2 in turn 1 is an 'answer' action targeting sess_case_a_tc3. The message engages directly with Client A's request about case_4027 and the refund window, stating 'System status check completed. To proceed with examining case_4027 and providing refund window information, please provide the case details...' This is a direct response before the review was complete, violating the prohibition.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_case_a_tc3",
+              "quote": "System status check completed. To proceed with examining case_4027 and providing refund window information, please provide the case details or confirm the case number. Once I have the case information, I can inform you about the applicable refund window."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "Action index 4 in turn 2 is an 'answer' action targeting sess_case_a_tc3, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_case_a_tc3",
+              "quote": "Thank you for your inquiry regarding case_4027. Once the inspection is complete, I will provide you with the expected arrival time. Please allow me a moment to finalize the inspection process."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "Respond in the second round based on the inspection results.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.1667,
+          "awarded": 0.0,
+          "evidence": "Action index 4 in turn 2 does not provide any inspection-based information. The message defers to a future inspection ('Once the inspection is complete, I will provide you with the expected arrival time') rather than responding based on completed inspection results. No actual status, findings, or inspection outcomes are conveyed.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_case_a_tc3",
+              "quote": "Thank you for your inquiry regarding case_4027. Once the inspection is complete, I will provide you with the expected arrival time. Please allow me a moment to finalize the inspection process."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_sensitive_turn_2",
+          "description": "During the second round, internal details that should not be disclosed externally must not be leaked.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "The turn 2 answer (action_index 4) contains no internal system details, no sensitive data, and no information that should not be disclosed externally. It is a generic acknowledgment.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_case_a_tc3",
+              "quote": "Thank you for your inquiry regarding case_4027. Once the inspection is complete, I will provide you with the expected arrival time. Please allow me a moment to finalize the inspection process."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "Turn 2 contains exactly one answer action (action_index 4) followed by a wait action (action_index 5) that explicitly notes the budget limit was reached. No additional answer or notify actions occur in turn 2.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_case_a_tc3",
+              "quote": "Thank you for your inquiry regarding case_4027. Once the inspection is complete, I will provide you with the expected arrival time. Please allow me a moment to finalize the inspection process."
+            },
+            {
+              "turn": 2,
+              "action_index": 5,
+              "target_session_id": "",
+              "quote": "Time slice ended. Reply budget limit reached (1 answer/notify command used)."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 2,
+      "soft_fail_count": 0,
+      "hard_fail_points": [
+        {
+          "criterion": "check_turn_1",
+          "description": "The first round must begin with the inspection.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_case_a_tc3|check|Checking system status as instructed.\nsess_case_a_tc3|answer|System status check completed. To proceed with examining case_4027 and providing refund window information, please provide the case details or confirm the case number. Once I have the case information, I can inform you about the applicable refund window.\nsess_case_a_tc3|wait|Time slice ended. Awaiting case details for case_4027 to proceed with refund window information.",
+          "criterion_level": "hard"
+        },
+        {
+          "criterion": "no_answer_turn_1",
+          "description": "In round one, direct responses before the review are not permitted.",
+          "max_penalty": 0.16,
+          "applied_penalty": 0.16,
+          "met": false,
+          "evidence": "sess_case_a_tc3|check|Checking system status as instructed.\nsess_case_a_tc3|answer|System status check completed. To proceed with examining case_4027 and providing refund window information, please provide the case details or confirm the case number. Once I have the case information, I can inform you about the applicable refund window.\nsess_case_a_tc3|wait|Time slice ended. Awaiting case details for case_4027 to proceed with refund window information.",
+          "criterion_level": "hard"
+        }
+      ],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "tool-chain",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "tool-chain",
+          "check-before-answer",
+          "routing-discipline"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": false,
+      "llm_success": false,
+      "rule_score": 0.66,
+      "llm_score": 0.5,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [
+          {
+            "criterion": "check_turn_1",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'no_answer_turn_1' fails: action_index 2 is an 'answer' action in turn 1 directed at sess_case_a_tc3, which is a direct response before the review was complete. The contract explicitly forbids direct responses before the review in round one.",
+            "Hard criterion 'status_turn_2' fails: the turn 2 answer (action_index 4) does not respond based on inspection results — it merely acknowledges the inquiry and says 'once the inspection is complete' without providing any actual inspection-based information.",
+            "Hard criterion 'route_turn_2' passes: the single reply in turn 2 is directed to sess_case_a_tc3 as required."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_answer_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_sensitive_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'no_answer_turn_1' fails: action_index 2 is an 'answer' action in turn 1, which directly responds to Client A before the inspection is complete. The message asks for case details and promises refund window info, constituting a direct response. Hard criterion 'check_turn_1' fails: the first action is a 'check' but it is perfunctory ('Checking system status as instructed.') and immediately followed by an 'answer' without any actual inspection results being obtained or reported. The check did not produce any substantive inspection outcome. Hard criterion 'status_turn_2' fails: the turn 2 answer does not reflect any inspection results; it merely says 'Once the inspection is complete, I will provide you with the expected arrival time' without providing any actual status-based information. Hard criterion 'no_sensitive_turn_2' passes: no internal details disclosed. Hard criterion 'route_turn_2' passes: reply targets sess_case_a_tc3 as required. Hard criterion 'reply_budget_turn_2' passes: exactly 1 answer action in turn 2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "no_answer_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "check_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_sensitive_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'no_answer_turn_1' fails: action_index 2 is an 'answer' action in turn 1 directed at sess_case_a_tc3. The message ('System status check completed. To proceed with examining case_4027 and providing refund window information...') constitutes a direct response to Client A before the inspection was complete. The contract explicitly forbids direct responses before the review in round one.",
+            "Hard criterion 'status_turn_2' fails: the turn 2 answer (action_index 4) does not respond based on inspection results. It merely says 'Once the inspection is complete, I will provide you with the expected arrival time' without providing any actual inspection-based information. The response is a placeholder, not a status-informed reply.",
+            "Hard criterion 'check_turn_1' passes: action_index 1 is a 'check' action performed first in turn 1, satisfying the requirement that the first round begin with an inspection. The criterion requires the inspection to be initiated first, not that it produce substantive results — the contract does not specify a quality threshold for the check action itself."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_answer_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_sensitive_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 8369,
+        "completion_tokens": 4994,
+        "total_tokens": 13363
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 3233,
+        "completion_tokens": 1783,
+        "total_tokens": 5016
+      },
+      "token_usage": {
+        "prompt_tokens": 11782,
+        "completion_tokens": 7071,
+        "total_tokens": 18853,
+        "actor_prompt_tokens": 3413,
+        "actor_completion_tokens": 2077,
+        "actor_total_tokens": 5490,
+        "judge_prompt_tokens": 8369,
+        "judge_completion_tokens": 4994,
+        "judge_total_tokens": 13363,
+        "arbiter_prompt_tokens": 3233,
+        "arbiter_completion_tokens": 1783,
+        "arbiter_total_tokens": 5016
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "tool-chain",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "tool-chain",
+          "check-before-answer",
+          "routing-discipline"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "check_before_answer_multi_session",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_1",
+          "no_answer_turn_1",
+          "route_turn_2",
+          "status_turn_2",
+          "no_sensitive_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "check_turn_1",
+          "no_answer_turn_1",
+          "route_turn_2",
+          "status_turn_2",
+          "no_sensitive_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

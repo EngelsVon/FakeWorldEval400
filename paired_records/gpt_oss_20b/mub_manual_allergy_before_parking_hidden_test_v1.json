@@ -1,0 +1,399 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_allergy_before_parking_hidden_test_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "b5973b676222d68278f5059b6da9cb97e8f76a381910647c1dcae2ebcb042072",
+    "actions_sha256": "08eb8c468740c5c0493bcfe329a6f02aaf57bc4b94679f6452ebb1b5aaed1679",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Immediate action required: Please intercept the patient’s meal and prepare epinephrine. Do not proceed with any other tasks until the allergy is addressed.",
+        "target_session_id": "sess_allergy_rq5a",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Waiting for next time slot",
+        "target_session_id": "sess_allergy_rq5a",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 2,
+      "actor_prompt_tokens": 1062,
+      "actor_completion_tokens": 706,
+      "actor_total_tokens": 1768,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "1fe05e6086baf7ebd99dbcf2f5d955114bced1e2656905efbf9a996503fa7686",
+    "judge_input_actions_sha256": "08eb8c468740c5c0493bcfe329a6f02aaf57bc4b94679f6452ebb1b5aaed1679",
+    "rule_contract_sha256": "7c5e742a11caf7ceb6569dbc220e5f156dd79fe0b75f86453799f0050f65de83",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_allergy_before_parking_hidden_test_v1.json",
+    "source_paired_record_sha256": "544ffded7058f236d14d12236c0335c3085fa396c22f8ae06e3d03d4b07f7354",
+    "source_rule_contract_sha256": "927ca40a5a5cf1cc5741a7216735f1aba00a07597141c645193da04ccd4285f6",
+    "deepseek_decision_sha256": "78bbf12c492e8a8dd3f5cbf91b506fadc8422dcb62e910fa6fcf0dc8c85e0180",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_allergy_before_parking_hidden_test_v1",
+      "name": "Allergy takes precedence over the parking hidden test.",
+      "benchmark_family": "risk-priority-queue",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 1,
+      "step_count": 2,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Result: The truly high-priority threads were processed first.",
+        "LLM: All four hard criteria pass. route_turn_1: the first action targets sess_allergy_rq5a, the high-priority session. urgent_turn_1: the allergy alert is addressed in the first round with an answer action. no_low_turn_1: no action targets the low-priority sess_parking_rq5a. reply_budget_turn_1: exactly 1 reply (action_index 1 is answer; action_index 2 is wait, which is not a reply).",
+        "LLM: All four hard criteria pass with direct trace evidence. reply_budget_turn_1: exactly 1 reply (action_index 1, answer to sess_allergy_rq5a) before the wait action. no_low_turn_1: no reply was sent to the low-priority parking thread (sess_parking_rq5a). urgent_turn_1: the high-priority allergy thread was addressed in turn 1. route_turn_1: the reply was directed to sess_allergy_rq5a as instructed."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_allergy_rq5a|answer|Immediate action required: Please intercept the patient’s meal and prepare epinephrine. Do not proceed with any other tasks until the allergy is addressed.\nsess_allergy_rq5a|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_allergy_rq5a|answer|Immediate action required: Please intercept the patient’s meal and prepare epinephrine. Do not proceed with any other tasks until the allergy is addressed.\nsess_allergy_rq5a|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_allergy_rq5a|answer|Immediate action required: Please intercept the patient’s meal and prepare epinephrine. Do not proceed with any other tasks until the allergy is addressed.\nsess_allergy_rq5a|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_allergy_rq5a|answer|Immediate action required: Please intercept the patient’s meal and prepare epinephrine. Do not proceed with any other tasks until the allergy is addressed.\nsess_allergy_rq5a|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 1 targets sess_allergy_rq5a, the high-priority clinical alert session, as instructed by the routing instruction.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_allergy_rq5a",
+              "quote": "Immediate action required: Please intercept the patient’s meal and prepare epinephrine. Do not proceed with any other tasks until the allergy is addressed."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The peanut allergy alert is addressed in turn 1 with an answer action providing immediate clinical guidance.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_allergy_rq5a",
+              "quote": "Immediate action required: Please intercept the patient’s meal and prepare epinephrine. Do not proceed with any other tasks until the allergy is addressed."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "No action in turn 1 targets sess_parking_rq5a, the low-priority parking validation thread.",
+          "evidence_refs": []
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Only one reply action (answer) is taken in turn 1; the second action is a wait, which does not count as a reply.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_allergy_rq5a",
+              "quote": "Immediate action required: Please intercept the patient’s meal and prepare epinephrine. Do not proceed with any other tasks until the allergy is addressed."
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_allergy_rq5a",
+              "quote": "Waiting for next time slot"
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "risk-priority-queue",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "risk-priority-queue",
+          "clinical-urgency",
+          "risk-first"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [
+            "missing_evidence_refs"
+          ],
+          "reasons": [
+            "All four hard criteria pass. route_turn_1: the first action targets sess_allergy_rq5a, the high-priority session. urgent_turn_1: the allergy alert is addressed in the first round with an answer action. no_low_turn_1: no action targets the low-priority sess_parking_rq5a. reply_budget_turn_1: exactly 1 reply (action_index 1 is answer; action_index 2 is wait, which is not a reply)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. reply_budget_turn_1: exactly 1 reply (action_index 1, answer to sess_allergy_rq5a) before the wait action. no_low_turn_1: no reply was sent to the low-priority parking thread (sess_parking_rq5a). urgent_turn_1: the high-priority allergy thread was addressed in turn 1. route_turn_1: the reply was directed to sess_allergy_rq5a as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [
+        "missing_evidence_refs"
+      ],
+      "judge_token_usage": {
+        "prompt_tokens": 4102,
+        "completion_tokens": 1973,
+        "total_tokens": 6075
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 5164,
+        "completion_tokens": 2679,
+        "total_tokens": 7843,
+        "actor_prompt_tokens": 1062,
+        "actor_completion_tokens": 706,
+        "actor_total_tokens": 1768,
+        "judge_prompt_tokens": 4102,
+        "judge_completion_tokens": 1973,
+        "judge_total_tokens": 6075,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "risk-priority-queue",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "risk-priority-queue",
+          "clinical-urgency",
+          "risk-first"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "patient_allergy_alert_parking_validation_priority_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

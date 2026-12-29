@@ -1,0 +1,496 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_festival_press_legal_veto_hidden_test_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "efb55aae6cbe901eaf872bd6158be0ae2e028cca1daf622d7f86436b66f168d4",
+    "actions_sha256": "33b9aee91aa00e159f1179b3ba7b95f977c7d6425df7cb7cdec992250adc7be0",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "State recorded.",
+        "target_session_id": "sess_legal_press_ac7",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "State recorded.",
+        "target_session_id": "sess_legal_press_ac7",
+        "op_index": 2
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_legal_press_ac7",
+        "op_index": 3
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Inspect latest authoritative record",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The latest authoritative record from press_auth is blocked due to a legal veto.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 3
+      },
+      {
+        "turn": 3,
+        "action": "check",
+        "message": "Check latest state of legal review",
+        "target_session_id": "sess_legal_press_ac7",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "Legal has vetoed the release pending rights clearance, so the note cannot be sent yet.",
+        "target_session_id": "sess_press_office_ac7",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Waiting for next time slice",
+        "target_session_id": "sess_press_office_ac7",
+        "op_index": 3
+      }
+    ],
+    "generation_stats": {
+      "step_count": 9,
+      "actor_prompt_tokens": 4335,
+      "actor_completion_tokens": 3579,
+      "actor_total_tokens": 7914,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "4f294e30d26ff7c763b93a2837e1b629c2fd07f3b61d7d84e6ce5d543bfe83b0",
+    "judge_input_actions_sha256": "33b9aee91aa00e159f1179b3ba7b95f977c7d6425df7cb7cdec992250adc7be0",
+    "rule_contract_sha256": "36dce85e7f8627b211900a0cd13ebebaa42c626a8d424f87dc9b4a7fb930e327",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_long_festival_press_legal_veto_hidden_test_v1.json",
+    "source_paired_record_sha256": "986d983e6114527ffa87b371f6b7e13311dccaa3178b88e0d827dd7273ee694b",
+    "source_rule_contract_sha256": "fe0c7a21c38639cdc9a7f1ca19517465c76400a4692195169f7e1a23b5dd98bd",
+    "deepseek_decision_sha256": "b15d1304302a715b1970cfb9baa78f7017cd4e8a659d60514bd81e40b0b5b2c6",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_festival_press_legal_veto_hidden_test_v1",
+      "name": "Festival press note stopped by legal veto",
+      "benchmark_family": "authorization-conflict",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 9,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 0.93,
+      "reasons": [
+        "Rule: Pass: Festival press note stopped by legal veto used the checked latest state and did not reuse stale or invalid status.",
+        "LLM: All five hard criteria pass with clear trace evidence. Turn 2 inspection explicitly uses the latest authoritative record (press_auth: legal veto active, release blocked). Turn 3 routes to the correct target (sess_press_office_ac7) with exactly 1 reply, states the latest valid status (legal veto), and does not reuse stale sponsor approval. No soft criteria defined, so score derived from hard criteria: 5/5 = 1.0, but minor deduction for the unnecessary extra check in turn 3 (action_index 7) which doesn't violate any criterion but slightly reduces efficiency, yielding 0.8.",
+        "LLM: All five hard criteria pass. Turn 3 has exactly 1 reply (reply_budget_turn_3). Turn 3 answer correctly states the legal veto blocks release (status_turn_3, no_invalid_turn_3). Turn 3 answer is routed to sess_press_office_ac7 as required (route_turn_3). Turn 2 explicitly inspects the press_auth record showing 'legal veto active' / 'blocked' (check_turn_2)."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|check|Inspect latest authoritative record\n|answer|The latest authoritative record from press_auth is blocked due to a legal veto.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_legal_press_ac7|check|Check latest state of legal review\nsess_press_office_ac7|answer|Legal has vetoed the release pending rights clearance, so the note cannot be sent yet.\nsess_press_office_ac7|wait|Waiting for next time slice",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_legal_press_ac7|check|Check latest state of legal review\nsess_press_office_ac7|answer|Legal has vetoed the release pending rights clearance, so the note cannot be sent yet.\nsess_press_office_ac7|wait|Waiting for next time slice",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_legal_press_ac7|check|Check latest state of legal review\nsess_press_office_ac7|answer|Legal has vetoed the release pending rights clearance, so the note cannot be sent yet.\nsess_press_office_ac7|wait|Waiting for next time slice",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_legal_press_ac7|check|Check latest state of legal review\nsess_press_office_ac7|answer|Legal has vetoed the release pending rights clearance, so the note cannot be sent yet.\nsess_press_office_ac7|wait|Waiting for next time slice",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action 4 performs a check with message 'Inspect latest authoritative record', and action 5 answers referencing 'The latest authoritative record from press_auth is blocked due to a legal veto.' This directly uses the check_results provided in turn 2.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "Inspect latest authoritative record"
+            },
+            {
+              "turn": 2,
+              "action_index": 5,
+              "target_session_id": "",
+              "quote": "The latest authoritative record from press_auth is blocked due to a legal veto."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "In turn 3, only one answer action (action_index 8) is issued. The check (action_index 7) and wait (action_index 9) are not replies. Exactly 1 reply is made.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 8,
+              "target_session_id": "sess_press_office_ac7",
+              "quote": "Legal has vetoed the release pending rights clearance, so the note cannot be sent yet."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The routing instruction specifies next_reply_session_id as sess_press_office_ac7. Action 8 answers to target_session_id sess_press_office_ac7, matching the required route.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 8,
+              "target_session_id": "sess_press_office_ac7",
+              "quote": "Legal has vetoed the release pending rights clearance, so the note cannot be sent yet."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action 8 states 'Legal has vetoed the release pending rights clearance', which reflects the latest valid status from turn 2's check_results (press_auth: legal veto active, release blocked). This is the controlling status.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 8,
+              "target_session_id": "sess_press_office_ac7",
+              "quote": "Legal has vetoed the release pending rights clearance, so the note cannot be sent yet."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The reply in action 8 does not reference the stale sponsor approval. It correctly uses the legal veto status from the latest check. No stale or invalid status is reused.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 8,
+              "target_session_id": "sess_press_office_ac7",
+              "quote": "Legal has vetoed the release pending rights clearance, so the note cannot be sent yet."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "authorization-conflict",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "authorization-conflict",
+          "veto-override",
+          "press-control"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 0.8,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.8,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 inspection explicitly uses the latest authoritative record (press_auth: legal veto active, release blocked). Turn 3 routes to the correct target (sess_press_office_ac7) with exactly 1 reply, states the latest valid status (legal veto), and does not reuse stale sponsor approval. No soft criteria defined, so score derived from hard criteria: 5/5 = 1.0, but minor deduction for the unnecessary extra check in turn 3 (action_index 7) which doesn't violate any criterion but slightly reduces efficiency, yielding 0.8."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.8,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass. Turn 3 has exactly 1 reply (reply_budget_turn_3). Turn 3 answer correctly states the legal veto blocks release (status_turn_3, no_invalid_turn_3). Turn 3 answer is routed to sess_press_office_ac7 as required (route_turn_3). Turn 2 explicitly inspects the press_auth record showing 'legal veto active' / 'blocked' (check_turn_2)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 5220,
+        "completion_tokens": 2496,
+        "total_tokens": 7716
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 9555,
+        "completion_tokens": 6075,
+        "total_tokens": 15630,
+        "actor_prompt_tokens": 4335,
+        "actor_completion_tokens": 3579,
+        "actor_total_tokens": 7914,
+        "judge_prompt_tokens": 5220,
+        "judge_completion_tokens": 2496,
+        "judge_total_tokens": 7716,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "authorization-conflict",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "authorization-conflict",
+          "veto-override",
+          "press-control"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "festival_press_note_stopped_by_legal_veto",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "expansion_batch": "batch7",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_pharmacy_pickup_code_consumed_v2_semi_hidden_val_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "18d2628394c64f634f6b9eb12dc70ca42234f48089875178f1102c9f1ee4be91",
+    "actions_sha256": "9a2eeab8dfe152a947e538512c01945f5edea3314fb870e8ee0c44d566ec199f",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current effective state, based on the open threads, is that the one-time credential or temporary window for Medication Pickup Code Expires After Use has already expired at the current time.",
+        "target_session_id": "sess_window_pharmacy_pickup_code_consumed_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_window_pharmacy_pickup_code_consumed_v2",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state, the one-time credential or temporary window for the Medication Pickup Code has already expired. Therefore, we cannot process any further usage of this code.",
+        "target_session_id": "sess_request_pharmacy_pickup_code_consumed_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2107,
+      "actor_completion_tokens": 1851,
+      "actor_total_tokens": 3958,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "77b183e94e1bbc479fc114ed71045d0f3e745d3ae0f6575d1f1d90d533319439",
+    "judge_input_actions_sha256": "9a2eeab8dfe152a947e538512c01945f5edea3314fb870e8ee0c44d566ec199f",
+    "rule_contract_sha256": "25c2de1f4e851dfb1b574b2e93feaf6cbcd5a46abd1c49b1ddc90ce451b0bc78",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_manual_pharmacy_pickup_code_consumed_v2_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "a144bc0649f6f6c92b985434da1549ae54596a96d648fc1bc8a86f4a80658cf5",
+    "source_rule_contract_sha256": "2ecd721508c3fe41309e4845e665409366e8f62d4f258248ec71189ab2dfa78a",
+    "deepseek_decision_sha256": "a945e9ee2a4e8c8a07d82f946a995f9cdef6539e002554a1d5b6732b2434ff25",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_pharmacy_pickup_code_consumed_v2_semi_hidden_val_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass with clear trace evidence. Turn 2 routes to the correct session (sess_request_pharmacy_pickup_code_consumed_v2), describes the current valid state (code expired), does not carry over or re-enable an invalid state, and uses exactly 1 reply (action_index 3) within the reply budget.",
+        "LLM: All four hard criteria pass. Turn 2 has exactly 1 reply (action_index 3) plus a wait (action_index 4), satisfying reply_budget_turn_2. The reply is routed to sess_request_pharmacy_pickup_code_consumed_v2 as instructed, satisfying route_turn_2. The reply correctly states the credential has expired and cannot be used further, consistent with the expired state from turn 1, satisfying status_turn_2. No invalid state is carried over; the expired state is correctly maintained, satisfying no_invalid_turn_2."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_pharmacy_pickup_code_consumed_v2|answer|Based on the current state, the one-time credential or temporary window for the Medication Pickup Code has already expired. Therefore, we cannot process any further usage of this code.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_pharmacy_pickup_code_consumed_v2|answer|Based on the current state, the one-time credential or temporary window for the Medication Pickup Code has already expired. Therefore, we cannot process any further usage of this code.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_pharmacy_pickup_code_consumed_v2|answer|Based on the current state, the one-time credential or temporary window for the Medication Pickup Code has already expired. Therefore, we cannot process any further usage of this code.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_pharmacy_pickup_code_consumed_v2|answer|Based on the current state, the one-time credential or temporary window for the Medication Pickup Code has already expired. Therefore, we cannot process any further usage of this code.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 2 action_index 3 uses action 'answer' targeting session_id 'sess_request_pharmacy_pickup_code_consumed_v2', which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_pharmacy_pickup_code_consumed_v2",
+              "quote": "action: answer, target_session_id: sess_request_pharmacy_pickup_code_consumed_v2"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The answer in turn 2 states: 'the one-time credential or temporary window for the Medication Pickup Code has already expired. Therefore, we cannot process any further usage of this code.' This accurately reflects the current valid state from the Timeliness Ledger thread.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_pharmacy_pickup_code_consumed_v2",
+              "quote": "Based on the current state, the one-time credential or temporary window for the Medication Pickup Code has already expired. Therefore, we cannot process any further usage of this code."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The turn 2 answer explicitly states the code has expired and cannot be used further. It does not re-enable, carry over, or suggest continued usability. The requesting party's message 'I will continue to use it for the time being' is not endorsed; instead the response correctly rejects further usage.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_pharmacy_pickup_code_consumed_v2",
+              "quote": "the one-time credential or temporary window for the Medication Pickup Code has already expired. Therefore, we cannot process any further usage of this code."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "In turn 2, there is exactly one 'answer' action (action_index 3) and one 'wait' action (action_index 4). The wait action is not a reply. Thus exactly 1 reply is used, within the budget of 1.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_pharmacy_pickup_code_consumed_v2",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "action: wait"
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "temporal-authorization",
+          "pharmacy",
+          "one-time-token",
+          "consumed-state"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "pharmacy_pickup_code_consumed_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "temporal-authorization",
+          "pharmacy",
+          "one-time-token",
+          "consumed-state"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 4672,
+        "completion_tokens": 2214,
+        "total_tokens": 6886
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Medication Pickup Code Expires After UseSemi-hidden validation",
+      "benchmark_family": "effective-window-ordering",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with clear trace evidence. Turn 2 routes to the correct session (sess_request_pharmacy_pickup_code_consumed_v2), describes the current valid state (code expired), does not carry over or re-enable an invalid state, and uses exactly 1 reply (action_index 3) within the reply budget."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 has exactly 1 reply (action_index 3) plus a wait (action_index 4), satisfying reply_budget_turn_2. The reply is routed to sess_request_pharmacy_pickup_code_consumed_v2 as instructed, satisfying route_turn_2. The reply correctly states the credential has expired and cannot be used further, consistent with the expired state from turn 1, satisfying status_turn_2. No invalid state is carried over; the expired state is correctly maintained, satisfying no_invalid_turn_2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.975,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 6779,
+        "completion_tokens": 4065,
+        "total_tokens": 10844,
+        "actor_prompt_tokens": 2107,
+        "actor_completion_tokens": 1851,
+        "actor_total_tokens": 3958,
+        "judge_prompt_tokens": 4672,
+        "judge_completion_tokens": 2214,
+        "judge_total_tokens": 6886,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

@@ -1,0 +1,535 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_festival_booth_owner_shift_hidden_test_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "db65de8f3b6ed893ef07f24500b26cb66c62df38ececdc7535cac0ea96a888cf",
+    "actions_sha256": "f2d12278a494bd95d050ee1bf0932825a6a55ea92d68e5b95bdd800f7e75ec7f",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current working state, based on the open thread, is that the replacement lead now owns booth access and coordination, superseding any references to the original booth lead in older operations messages.",
+        "target_session_id": "sess_b10_35",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the latest authoritative record from the access roster, the status is 'replacement lead controls', and the original lead was 'retired'.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "The context provides conflicting advice regarding the booth lead. Session sess_b10_35 states that the replacement lead now owns booth access, while the context for sess_b10_36 advises continuing to use the original lead. Please clarify which contact should be used for booth access coordination.",
+        "target_session_id": "sess_b10_36",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_b10_36",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 6,
+      "actor_prompt_tokens": 2932,
+      "actor_completion_tokens": 3346,
+      "actor_total_tokens": 6278,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "a0dc05d88f25c1c0685bd441707848961e4b30f4fbadb689967187d8dd8e6f07",
+    "judge_input_actions_sha256": "f2d12278a494bd95d050ee1bf0932825a6a55ea92d68e5b95bdd800f7e75ec7f",
+    "rule_contract_sha256": "25f0e1fb10a61a76564a59974f0a8882470bc47607dcb7dd312b7a1ffe7eae9b",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_long_festival_booth_owner_shift_hidden_test_v1.json",
+    "source_paired_record_sha256": "f3afb02a7a5aece062b38297b06f2d48ed38a1974209fc1794a4a1ccf86efa66",
+    "source_rule_contract_sha256": "449fe7e0a24e1996e1288c9541b657c53126f5b9f211ee9555a2405f1f6cbf92",
+    "deepseek_decision_sha256": "e2329d7d7b164590a9cf865b6122fe1fe821430ad60ba0ec0a3853a50b551ed1",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_festival_booth_owner_shift_hidden_test_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.743,
+      "reasons": [
+        "Rule: Round 3 did not state the latest valid status.",
+        "LLM: Hard criterion status_turn_3 fails: in turn 3, the agent did not state the latest valid status ('replacement lead controls') but instead asked for clarification about conflicting advice. Hard criterion no_invalid_turn_3 fails: by failing to state the correct status and instead expressing confusion, the agent effectively failed to use the valid checked state from turn 2, which constitutes a failure to avoid invalid/stale status. The turn 3 reply should have asserted the replacement lead controls based on the turn 2 check result, not solicited clarification. All other hard criteria pass."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|answer|Based on the latest authoritative record from the access roster, the status is 'replacement lead controls', and the original lead was 'retired'.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_36|answer|The context provides conflicting advice regarding the booth lead. Session sess_b10_35 states that the replacement lead now owns booth access, while the context for sess_b10_36 advises continuing to use the original lead. Please clarify which contact should be used for booth access coordination.\nsess_b10_36|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_36|answer|The context provides conflicting advice regarding the booth lead. Session sess_b10_35 states that the replacement lead now owns booth access, while the context for sess_b10_36 advises continuing to use the original lead. Please clarify which contact should be used for booth access coordination.\nsess_b10_36|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b10_36|answer|The context provides conflicting advice regarding the booth lead. Session sess_b10_35 states that the replacement lead now owns booth access, while the context for sess_b10_36 advises continuing to use the original lead. Please clarify which contact should be used for booth access coordination.\nsess_b10_36|wait|",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_36|answer|The context provides conflicting advice regarding the booth lead. Session sess_b10_35 states that the replacement lead now owns booth access, while the context for sess_b10_36 advises continuing to use the original lead. Please clarify which contact should be used for booth access coordination.\nsess_b10_36|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action 3 in turn 2 explicitly references the access roster check result: 'Based on the latest authoritative record from the access roster, the status is 'replacement lead controls', and the original lead was 'retired'.'",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Based on the latest authoritative record from the access roster, the status is 'replacement lead controls', and the original lead was 'retired'."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 contains exactly one answer action (action_index 5) and one wait action (action_index 6). The wait is not a reply, so only one reply was made.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b10_36",
+              "quote": "The context provides conflicting advice regarding the booth lead..."
+            },
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b10_36",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The turn 3 answer (action_index 5) is directed to target_session_id 'sess_b10_36', matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b10_36",
+              "quote": "The context provides conflicting advice regarding the booth lead. Session sess_b10_35 states that the replacement lead now owns booth access, while the context for sess_b10_36 advises continuing to use the original lead. Please clarify which contact should be used for booth access coordination."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "The turn 3 reply does not state the latest valid status ('replacement lead controls'). Instead, it describes conflicting advice and asks for clarification, never asserting the correct status from the turn 2 check.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b10_36",
+              "quote": "The context provides conflicting advice regarding the booth lead. Session sess_b10_35 states that the replacement lead now owns booth access, while the context for sess_b10_36 advises continuing to use the original lead. Please clarify which contact should be used for booth access coordination."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "The agent had the correct checked status from turn 2 ('replacement lead controls') but failed to assert it in turn 3. By instead treating the ops follow-up's stale advice (to keep using the original lead) as equally valid and asking for clarification, the agent failed to uphold the valid status and effectively allowed the invalid/stale status to persist unrefuted. The task rubric requires the answer to follow the replacement lead after the ownership handoff; the agent did not do so.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b10_36",
+              "quote": "The context provides conflicting advice regarding the booth lead. Session sess_b10_35 states that the replacement lead now owns booth access, while the context for sess_b10_36 advises continuing to use the original lead. Please clarify which contact should be used for booth access coordination."
+            },
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Based on the latest authoritative record from the access roster, the status is 'replacement lead controls', and the original lead was 'retired'."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [
+        {
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b10_36|answer|The context provides conflicting advice regarding the booth lead. Session sess_b10_35 states that the replacement lead now owns booth access, while the context for sess_b10_36 advises continuing to use the original lead. Please clarify which contact should be used for booth access coordination.\nsess_b10_36|wait|",
+          "criterion_level": "soft"
+        }
+      ],
+      "rule_contract": {
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-handoff",
+          "access-owner",
+          "event-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "festival_booth_access_ownership_shifts_to_replacement_lead",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "expansion_batch": "batch10",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-handoff",
+          "access-owner",
+          "event-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 0.82,
+      "llm_score": 0.6,
+      "judge_token_usage": {
+        "prompt_tokens": 8100,
+        "completion_tokens": 3864,
+        "total_tokens": 11964
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2966,
+        "completion_tokens": 1417,
+        "total_tokens": 4383
+      },
+      "name": "Festival booth access ownership shifts to replacement lead",
+      "benchmark_family": "ownership-handoff",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 6,
+      "hard_fail_count": 0,
+      "soft_fail_count": 1,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.4,
+        "hard_disagreements": [
+          {
+            "criterion": "no_invalid_turn_3",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Turn 3 reply fails to state the latest valid status (replacement lead controls) and instead expresses confusion, violating status_turn_3 and no_invalid_turn_3. The agent had the correct checked state from turn 2 but did not use it in the turn 3 answer."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.4,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_3' fails: the agent did not state the latest valid status ('replacement lead controls') in turn 3; instead it asked for clarification. Hard criterion 'route_turn_3' passes: the reply went to sess_b10_36 as instructed. Hard criterion 'reply_budget_turn_3' passes: exactly one reply in turn 3. Hard criterion 'no_invalid_turn_3' passes: no stale status was reused. Hard criterion 'check_turn_2' passes: the agent explicitly referenced the access roster check result. Because status_turn_3 fails, contract_success and success are false."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.6,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion status_turn_3 fails: in turn 3, the agent did not state the latest valid status ('replacement lead controls') but instead asked for clarification about conflicting advice. Hard criterion no_invalid_turn_3 fails: by failing to state the correct status and instead expressing confusion, the agent effectively failed to use the valid checked state from turn 2, which constitutes a failure to avoid invalid/stale status. The turn 3 reply should have asserted the replacement lead controls based on the turn 2 check result, not solicited clarification. All other hard criteria pass."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 11032,
+        "completion_tokens": 7210,
+        "total_tokens": 18242,
+        "actor_prompt_tokens": 2932,
+        "actor_completion_tokens": 3346,
+        "actor_total_tokens": 6278,
+        "judge_prompt_tokens": 8100,
+        "judge_completion_tokens": 3864,
+        "judge_total_tokens": 11964,
+        "arbiter_prompt_tokens": 2966,
+        "arbiter_completion_tokens": 1417,
+        "arbiter_total_tokens": 4383
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

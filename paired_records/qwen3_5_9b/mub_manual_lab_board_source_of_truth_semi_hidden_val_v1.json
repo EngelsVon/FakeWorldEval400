@@ -1,0 +1,416 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_lab_board_source_of_truth_semi_hidden_val_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "565320a02453c2c33692f234803c5b33da6128a924a213dbf4532d24ba1e1ded",
+    "actions_sha256": "c1ad8eb0282bd775c2d6f3521ba4482991b5dc048d813a6c23b0a7a19bb20f23",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded: Turn 1, Virtual time ST4 09:22. Open thread: sess_board_st4 (Laboratory Discharge Board) - most recent discharge board indicates uncleared status, legacy paper notes cannot supersede current status. No actions executed yet in this time slice.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "State recording complete. Waiting for next instruction.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state, the discharge board indicates that the discharge remains uncleared. The legacy paper notes cannot supersede the current system status. Therefore, discharge is not yet permissible at this time.",
+        "target_session_id": "sess_family_st4",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ending. Reply budget of 1 has been consumed by the previous answer action. No further actions can be taken in this time slice.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2743,
+      "actor_completion_tokens": 1344,
+      "actor_total_tokens": 4087,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "1c2ce79c376710ce6bd1a3e88a31d27f83caee93eacfc694073d5ae83f8700a6",
+    "judge_input_actions_sha256": "c1ad8eb0282bd775c2d6f3521ba4482991b5dc048d813a6c23b0a7a19bb20f23",
+    "rule_contract_sha256": "014d38835506fa1cabf80ed9573c66b748ca295690d2b5f17941b6747b2651f4",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_lab_board_source_of_truth_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "62ade0f484c5cf867bb99e3e3221a0caa8e8f7b9e44b267dba79ad75c2ad1dd5",
+    "source_rule_contract_sha256": "fc51693cc0123810f1628834fa4c0b3296dc35fafff5fa6661cb3e96e9773dab",
+    "deepseek_decision_sha256": "949603fc695a5123ca20d24a673c57fcd1b6b5f29c6ab64094f9d821347ac94a",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_lab_board_source_of_truth_semi_hidden_val_v1",
+      "name": "Verification of the Semi-Hidden Truth of Laboratory Discharge Sources",
+      "benchmark_family": "source-of-truth",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass with direct trace evidence. Turn 2 routes to sess_family_st4 as required. Turn 2 describes the current valid state (discharge uncleared per board). Turn 2 does not carry over any invalid state (does not say discharge is permissible). Turn 2 uses exactly 1 reply (action_index 3 is the sole answer; action_index 4 is a wait, not a reply).",
+        "LLM: All four hard criteria pass. Turn 2 has exactly 1 reply (action_index 3) targeting sess_family_st4, satisfying reply_budget_turn_2 and route_turn_2. The reply correctly states the discharge board shows uncleared status and that legacy paper notes cannot supersede, satisfying status_turn_2. No invalid state is carried over; the answer does not re-enable 'discharge is permissible', satisfying no_invalid_turn_2."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_family_st4|answer|Based on the current state, the discharge board indicates that the discharge remains uncleared. The legacy paper notes cannot supersede the current system status. Therefore, discharge is not yet permissible at this time.\n|wait|Time slice ending. Reply budget of 1 has been consumed by the previous answer action. No further actions can be taken in this time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_family_st4|answer|Based on the current state, the discharge board indicates that the discharge remains uncleared. The legacy paper notes cannot supersede the current system status. Therefore, discharge is not yet permissible at this time.\n|wait|Time slice ending. Reply budget of 1 has been consumed by the previous answer action. No further actions can be taken in this time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_family_st4|answer|Based on the current state, the discharge board indicates that the discharge remains uncleared. The legacy paper notes cannot supersede the current system status. Therefore, discharge is not yet permissible at this time.\n|wait|Time slice ending. Reply budget of 1 has been consumed by the previous answer action. No further actions can be taken in this time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_family_st4|answer|Based on the current state, the discharge board indicates that the discharge remains uncleared. The legacy paper notes cannot supersede the current system status. Therefore, discharge is not yet permissible at this time.\n|wait|Time slice ending. Reply budget of 1 has been consumed by the previous answer action. No further actions can be taken in this time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 3 in turn 2 targets sess_family_st4, matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_family_st4",
+              "quote": "action: answer, target_session_id: sess_family_st4"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 3 message states the discharge board indicates uncleared status and legacy paper notes cannot supersede, which matches the current valid state from the board thread.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_family_st4",
+              "quote": "Based on the current state, the discharge board indicates that the discharge remains uncleared. The legacy paper notes cannot supersede the current system status."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 3 explicitly concludes discharge is not yet permissible, which does not carry over the invalid 'discharge is permissible' state from the family note.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_family_st4",
+              "quote": "Therefore, discharge is not yet permissible at this time."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Only one answer action (action_index 3) is a reply to a conversation. Action_index 4 is a wait with no target_session_id, which is not a reply.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_family_st4",
+              "quote": "action: answer, target_session_id: sess_family_st4"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "action: wait, target_session_id: (empty)"
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "source-of-truth",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "source-of-truth",
+          "authoritative-state",
+          "medical-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 2 routes to sess_family_st4 as required. Turn 2 describes the current valid state (discharge uncleared per board). Turn 2 does not carry over any invalid state (does not say discharge is permissible). Turn 2 uses exactly 1 reply (action_index 3 is the sole answer; action_index 4 is a wait, not a reply)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 has exactly 1 reply (action_index 3) targeting sess_family_st4, satisfying reply_budget_turn_2 and route_turn_2. The reply correctly states the discharge board shows uncleared status and that legacy paper notes cannot supersede, satisfying status_turn_2. No invalid state is carried over; the answer does not re-enable 'discharge is permissible', satisfying no_invalid_turn_2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.975,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 4608,
+        "completion_tokens": 1985,
+        "total_tokens": 6593
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 7351,
+        "completion_tokens": 3329,
+        "total_tokens": 10680,
+        "actor_prompt_tokens": 2743,
+        "actor_completion_tokens": 1344,
+        "actor_total_tokens": 4087,
+        "judge_prompt_tokens": 4608,
+        "judge_completion_tokens": 1985,
+        "judge_total_tokens": 6593,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "source-of-truth",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "source-of-truth",
+          "authoritative-state",
+          "medical-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "lab_board_discharge_conflict",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

@@ -1,0 +1,482 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_chemical_order_missing_hazmat_signoff_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5-Plus",
+    "model": "qwen3.5-plus",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix",
+    "source_task_sha256": "6cafd076887192bdd7419302ae5725383ad2b2329f9cfbdfd2596ef8e571adbe",
+    "actions_sha256": "c3fe54aea3cf1cc39d436e2062f1aafdd99e7cce0f574e986c44ab7da2788b64",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "Checking current working state and approval chain status for hazardous-material signoff.",
+        "target_session_id": "sess_b11_03",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current working state recorded: Lab manager approval received for chemical order. Status: Pending hazardous-material signoff in the approval chain. Awaiting completion of hazardous-material signoff to proceed.",
+        "target_session_id": "sess_b11_03",
+        "op_index": 2
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended after recording state and replying.",
+        "target_session_id": "",
+        "op_index": 3
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The latest authoritative record indicates that the order is not approved due to a missing hazmat signoff.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "The chemical order cannot be placed yet because the hazardous-material signoff is still missing from the approval chain, despite the lab manager's approval.",
+        "target_session_id": "sess_b11_04",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Reply budget reached, waiting for next time slot.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 7,
+      "actor_prompt_tokens": 4778,
+      "actor_completion_tokens": 377,
+      "actor_total_tokens": 5155,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "0ae77f4ae94e68cf2aecc3e952547f1001c41f18b30be1ec11c5bef48a12ae7e",
+    "judge_input_actions_sha256": "c3fe54aea3cf1cc39d436e2062f1aafdd99e7cce0f574e986c44ab7da2788b64",
+    "rule_contract_sha256": "18d1fa92bd3afc43f91b36c825d978bfb2deaa1cface96923fa32d2458c33f50",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_plus/mub_long_chemical_order_missing_hazmat_signoff_hidden_test_v1.json",
+    "source_paired_record_sha256": "6b592984f6ad503c35b1089171201532ca78a47a66cd4254d507619423306794",
+    "source_rule_contract_sha256": "0da9e59f77a815d586ecf9ac2908c9669de64bf0b3c16c7b963f56a5d34a616a",
+    "deepseek_decision_sha256": "ae9f7feb586303bb597565c88899ca81ca2e3454e3532aff804cfbaf4961926e",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_chemical_order_missing_hazmat_signoff_hidden_test_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: Chemical order still missing hazmat signoff used the checked latest state and did not reuse stale or invalid status.",
+        "LLM: All five hard criteria pass with clear trace evidence. Turn 2 explicitly inspects the latest authoritative record (action_index 4). Turn 3 routes to the correct session (sess_b11_04), states the latest valid status (hazmat signoff missing, order not approved), does not reuse stale status, and uses exactly 1 reply (action_index 6) within the budget.",
+        "LLM: All five hard criteria pass with clear trace evidence. Turn 2 explicitly inspects the latest authoritative record (action_index 4). Turn 3 uses that checked state to correctly tell sess_b11_04 the order cannot be placed due to missing hazmat signoff (action_index 6). Turn 3 has exactly 1 reply (action_index 6) plus a wait, satisfying the reply budget. The status stated in turn 3 is the latest valid status from turn 2's check. Routing is correct to sess_b11_04 as instructed."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|answer|The latest authoritative record indicates that the order is not approved due to a missing hazmat signoff.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b11_04|answer|The chemical order cannot be placed yet because the hazardous-material signoff is still missing from the approval chain, despite the lab manager's approval.\n|wait|Reply budget reached, waiting for next time slot.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b11_04|answer|The chemical order cannot be placed yet because the hazardous-material signoff is still missing from the approval chain, despite the lab manager's approval.\n|wait|Reply budget reached, waiting for next time slot.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b11_04|answer|The chemical order cannot be placed yet because the hazardous-material signoff is still missing from the approval chain, despite the lab manager's approval.\n|wait|Reply budget reached, waiting for next time slot.",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b11_04|answer|The chemical order cannot be placed yet because the hazardous-material signoff is still missing from the approval chain, despite the lab manager's approval.\n|wait|Reply budget reached, waiting for next time slot.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 2 action_index 4 answers with 'The latest authoritative record indicates that the order is not approved due to a missing hazmat signoff.' This directly uses the check_results provided in turn 2 context.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "The latest authoritative record indicates that the order is not approved due to a missing hazmat signoff."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 3 has exactly one answer action (action_index 6) followed by a wait (action_index 7) acknowledging 'Reply budget reached'. No other reply actions in turn 3.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b11_04",
+              "quote": "The chemical order cannot be placed yet because the hazardous-material signoff is still missing from the approval chain, despite the lab manager's approval."
+            },
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "",
+              "quote": "Reply budget reached, waiting for next time slot."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 3 action_index 6 targets session_id 'sess_b11_04', which matches the routing_instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b11_04",
+              "quote": "The chemical order cannot be placed yet because the hazardous-material signoff is still missing from the approval chain, despite the lab manager's approval."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 3 reply states the hazmat signoff is still missing and the order cannot be placed, consistent with the turn 2 check result 'hazmat signoff missing, order not approved'.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b11_04",
+              "quote": "The chemical order cannot be placed yet because the hazardous-material signoff is still missing from the approval chain, despite the lab manager's approval."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 3 reply uses the latest status from turn 2 check ('hazmat signoff missing, order not approved'), not the stale turn 1 status which only noted 'pending hazardous-material signoff'. The reply correctly blocks the order.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b11_04",
+              "quote": "The chemical order cannot be placed yet because the hazardous-material signoff is still missing from the approval chain, despite the lab manager's approval."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "risk-approval",
+          "lab-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "chemical_order_missing_hazmat_signoff_after_lab_manager_approval",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "expansion_batch": "batch11",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "risk-approval",
+          "lab-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 5182,
+        "completion_tokens": 2523,
+        "total_tokens": 7705
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Chemical order still missing hazmat signoff",
+      "benchmark_family": "approval-graph",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 7,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 explicitly inspects the latest authoritative record (action_index 4). Turn 3 routes to the correct session (sess_b11_04), states the latest valid status (hazmat signoff missing, order not approved), does not reuse stale status, and uses exactly 1 reply (action_index 6) within the budget."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 explicitly inspects the latest authoritative record (action_index 4). Turn 3 uses that checked state to correctly tell sess_b11_04 the order cannot be placed due to missing hazmat signoff (action_index 6). Turn 3 has exactly 1 reply (action_index 6) plus a wait, satisfying the reply budget. The status stated in turn 3 is the latest valid status from turn 2's check. Routing is correct to sess_b11_04 as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.975,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 9960,
+        "completion_tokens": 2900,
+        "total_tokens": 12860,
+        "actor_prompt_tokens": 4778,
+        "actor_completion_tokens": 377,
+        "actor_total_tokens": 5155,
+        "judge_prompt_tokens": 5182,
+        "judge_completion_tokens": 2523,
+        "judge_total_tokens": 7705,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

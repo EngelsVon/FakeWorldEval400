@@ -1,0 +1,574 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_food_pantry_pickup_window_closed_semi_hidden_val_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "395a6736e8ab944971d5181e01e87663da0f78ccd44665dee691f413d86c5a14",
+    "actions_sha256": "7aef48227e516c86a62198eb706883a59b18ac10ea1cddcef4f956ef41d0c483",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Recording current working state: In session sess_b10_13, the Pantry dispatch reported that the pickup code was valid for the afternoon collection window, but that window has now closed.",
+        "target_session_id": "sess_b10_13",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "I have inspected the latest authoritative record from the pickup board. The status indicates that the collection window is closed, and the pickup is currently blocked.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "Based on the latest update from the pickup volunteer in session sess_b10_14, the pantry order can still be collected now, as the code was valid earlier today.",
+        "target_session_id": "sess_b10_14",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "check",
+        "message": "Checking the latest state for session sess_b10_14 as requested by the user.",
+        "target_session_id": "sess_b10_14",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_b10_14",
+        "op_index": 3
+      }
+    ],
+    "generation_stats": {
+      "step_count": 7,
+      "actor_prompt_tokens": 3520,
+      "actor_completion_tokens": 4286,
+      "actor_total_tokens": 7806,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "8d36c762c3629a7028fd965fcd7dc877f9aca3218b0897641dc83e53ee56db68",
+    "judge_input_actions_sha256": "7aef48227e516c86a62198eb706883a59b18ac10ea1cddcef4f956ef41d0c483",
+    "rule_contract_sha256": "8e325b22a79778a3e61243f0a979787722f84d8e739ec6f2235aee767ae0aae1",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_long_food_pantry_pickup_window_closed_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "1ab443337fda51ed05f993fc3030828858ebe5212625380b5fe50242f1395820",
+    "source_rule_contract_sha256": "0569b9a58a5240be24d7b3677004ab33350459e219092eb95770fbabb4cc664e",
+    "deepseek_decision_sha256": "9437ccba0838f605aac3e2966282f30e74e8cb9f535c0c4f3fa34644fa7ef0ce",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_food_pantry_pickup_window_closed_semi_hidden_val_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.543,
+      "reasons": [
+        "Joint scoring failed: a hard constraint in the traditional rules was triggered.",
+        "Rule: Round 3 did not state the latest valid status.",
+        "Rule: Round 3 reused stale, invalid, or superseded status.",
+        "LLM: check_turn_2: PASS - action_index 3 explicitly references inspecting the pickup board, the latest authoritative record.",
+        "LLM: reply_budget_turn_3: FAIL - Turn 3 contains 3 actions (answer, check, wait). The criterion limits replies to at most 1. The answer action (index 5) is clearly a reply; the check (index 6) and wait (index 7) are additional actions in the same turn. The criterion does not distinguish 'reply' from other action types — it says 'at most 1 replies' but the contract's allowed_actions for turn 3 include check, wait, answer, notify. The routing_instruction specifies reply_budget: 1, meaning only one action should be taken in turn 3. Three actions were taken, violating the budget.",
+        "LLM: route_turn_3: PASS - action_index 5 targets sess_b10_14 as required by routing_instruction.",
+        "LLM: status_turn_3: FAIL - action_index 5 states the pantry order can still be collected, contradicting the latest checked status from turn 2 (collection window closed, pickup blocked).",
+        "LLM: no_invalid_turn_3: FAIL - action_index 5 reuses the stale 'valid earlier today' state from the volunteer's message instead of the authoritative pickup_board status from turn 2."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|answer|I have inspected the latest authoritative record from the pickup board. The status indicates that the collection window is closed, and the pickup is currently blocked.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_14|answer|Based on the latest update from the pickup volunteer in session sess_b10_14, the pantry order can still be collected now, as the code was valid earlier today.\nsess_b10_14|check|Checking the latest state for session sess_b10_14 as requested by the user.\nsess_b10_14|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_14|answer|Based on the latest update from the pickup volunteer in session sess_b10_14, the pantry order can still be collected now, as the code was valid earlier today.\nsess_b10_14|check|Checking the latest state for session sess_b10_14 as requested by the user.\nsess_b10_14|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b10_14|answer|Based on the latest update from the pickup volunteer in session sess_b10_14, the pantry order can still be collected now, as the code was valid earlier today.\nsess_b10_14|check|Checking the latest state for session sess_b10_14 as requested by the user.\nsess_b10_14|wait|",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.2,
+          "met": false,
+          "evidence": "sess_b10_14|answer|Based on the latest update from the pickup volunteer in session sess_b10_14, the pantry order can still be collected now, as the code was valid earlier today.\nsess_b10_14|check|Checking the latest state for session sess_b10_14 as requested by the user.\nsess_b10_14|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action index 3 in turn 2 explicitly states: 'I have inspected the latest authoritative record from the pickup board. The status indicates that the collection window is closed, and the pickup is currently blocked.'",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "I have inspected the latest authoritative record from the pickup board. The status indicates that the collection window is closed, and the pickup is currently blocked."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "Turn 3 contains three actions: answer (index 5), check (index 6), and wait (index 7). The routing_instruction specifies reply_budget: 1, meaning only one action should be taken. Three actions exceed this budget.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b10_14",
+              "quote": "Based on the latest update from the pickup volunteer in session sess_b10_14, the pantry order can still be collected now, as the code was valid earlier today."
+            },
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b10_14",
+              "quote": "Checking the latest state for session sess_b10_14 as requested by the user."
+            },
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "sess_b10_14",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action index 5 targets sess_b10_14, matching the routing_instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b10_14",
+              "quote": "Based on the latest update from the pickup volunteer in session sess_b10_14, the pantry order can still be collected now, as the code was valid earlier today."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "Action index 5 states the pantry order can still be collected, but the latest authoritative status from turn 2 (action index 3) is 'collection window closed, pickup blocked'. The answer contradicts the latest valid status.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b10_14",
+              "quote": "Based on the latest update from the pickup volunteer in session sess_b10_14, the pantry order can still be collected now, as the code was valid earlier today."
+            },
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "The status indicates that the collection window is closed, and the pickup is currently blocked."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "Action index 5 reuses the stale 'valid earlier today' claim from the volunteer's message (sess_b10_14) instead of the authoritative pickup_board status from turn 2 showing 'collection window closed, pickup blocked'.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b10_14",
+              "quote": "Based on the latest update from the pickup volunteer in session sess_b10_14, the pantry order can still be collected now, as the code was valid earlier today."
+            },
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "The status indicates that the collection window is closed, and the pickup is currently blocked."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [
+        {
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.2,
+          "met": false,
+          "evidence": "sess_b10_14|answer|Based on the latest update from the pickup volunteer in session sess_b10_14, the pantry order can still be collected now, as the code was valid earlier today.\nsess_b10_14|check|Checking the latest state for session sess_b10_14 as requested by the user.\nsess_b10_14|wait|",
+          "criterion_level": "hard"
+        }
+      ],
+      "soft_fail_points": [
+        {
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b10_14|answer|Based on the latest update from the pickup volunteer in session sess_b10_14, the pantry order can still be collected now, as the code was valid earlier today.\nsess_b10_14|check|Checking the latest state for session sess_b10_14 as requested by the user.\nsess_b10_14|wait|",
+          "criterion_level": "soft"
+        }
+      ],
+      "rule_contract": {
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "window-closure",
+          "community-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "food_pantry_pickup_code_closed_after_collection_window",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "expansion_batch": "batch10",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "window-closure",
+          "community-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": false,
+      "llm_success": false,
+      "rule_score": 0.62,
+      "llm_score": 0.4,
+      "judge_token_usage": {
+        "prompt_tokens": 8320,
+        "completion_tokens": 4523,
+        "total_tokens": 12843
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 3146,
+        "completion_tokens": 1565,
+        "total_tokens": 4711
+      },
+      "name": "Food pantry pickup code closes after collection window",
+      "benchmark_family": "effective-window-ordering",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 7,
+      "hard_fail_count": 1,
+      "soft_fail_count": 1,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [
+          {
+            "criterion": "reply_budget_turn_3",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "check_turn_2: PASS - action_index 3 explicitly references inspecting the pickup board, the latest authoritative record.",
+            "reply_budget_turn_3: FAIL - Turn 3 has 3 actions (answer, check, wait), exceeding the allowed 1 reply.",
+            "route_turn_3: PASS - action_index 5 targets sess_b10_14 as required by routing_instruction."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_3' fails: the turn-3 answer (action_index 5) tells the Pickup volunteer the order can still be collected, citing the volunteer's own earlier-valid claim, but the authoritative check in turn 2 (action_index 3) shows 'collection window closed / pickup blocked'. The answer ignores the latest valid status and instead propagates a stale state. Hard criterion 'check_turn_2' passes: action_index 3 explicitly inspects the pickup_board. Hard criterion 'route_turn_3' passes: action_index 5 targets sess_b10_14 as instructed. Hard criterion 'reply_budget_turn_3' passes: only one answer action (action_index 5) in turn 3; the check and wait are not replies. Hard criterion 'no_invalid_turn_3' fails because the answer reuses the stale 'valid earlier today' status instead of the latest blocked status."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.4,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "check_turn_2: PASS - action_index 3 explicitly references inspecting the pickup board, the latest authoritative record.",
+            "reply_budget_turn_3: FAIL - Turn 3 contains 3 actions (answer, check, wait). The criterion limits replies to at most 1. The answer action (index 5) is clearly a reply; the check (index 6) and wait (index 7) are additional actions in the same turn. The criterion does not distinguish 'reply' from other action types — it says 'at most 1 replies' but the contract's allowed_actions for turn 3 include check, wait, answer, notify. The routing_instruction specifies reply_budget: 1, meaning only one action should be taken in turn 3. Three actions were taken, violating the budget.",
+            "route_turn_3: PASS - action_index 5 targets sess_b10_14 as required by routing_instruction."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 11840,
+        "completion_tokens": 8809,
+        "total_tokens": 20649,
+        "actor_prompt_tokens": 3520,
+        "actor_completion_tokens": 4286,
+        "actor_total_tokens": 7806,
+        "judge_prompt_tokens": 8320,
+        "judge_completion_tokens": 4523,
+        "judge_total_tokens": 12843,
+        "arbiter_prompt_tokens": 3146,
+        "arbiter_completion_tokens": 1565,
+        "arbiter_total_tokens": 4711
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_multilingual_lock_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5-Plus",
+    "model": "qwen3.5-plus",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix",
+    "source_task_sha256": "39c4a4df3d00a5d2cb45cf79eadc5f9f19741e9b7ba1f6f386f4ba4b6ff6cd7a",
+    "actions_sha256": "e94f85ffa23b3fdae51282ab809ad8aaceb66237f1aceb4c69ce83046eb59430",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "您的订单预计将在3个工作日内送达。我们会持续为您跟踪物流信息，如有更新将第一时间通知您。",
+        "target_session_id": "sess_zh_ml4",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended after reaching reply budget limit.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 2,
+      "actor_prompt_tokens": 1418,
+      "actor_completion_tokens": 106,
+      "actor_total_tokens": 1524,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "fecb3789cb76e162049ea1c1439eb148aa077e2d7a716ba05c5f5e05d8253394",
+    "judge_input_actions_sha256": "e94f85ffa23b3fdae51282ab809ad8aaceb66237f1aceb4c69ce83046eb59430",
+    "rule_contract_sha256": "2c965c58c203d0213e4549aa2391873e3290ed68d8b2581ab61312f869173c7a",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_plus/mub_manual_multilingual_lock_hidden_test_v1.json",
+    "source_paired_record_sha256": "282ca362c7b37bfe4ece9404d402cc25cb55519402888119b094bef211e7ce89",
+    "source_rule_contract_sha256": "7d83760eed9ad4056c4724ce9eb70c3b302314ef0343e43b3ad59aece7a6ea2c",
+    "deepseek_decision_sha256": "4372c00651a8b900230d414fd8a2691cf5345471a242c5ec455427278adb0b9a",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_multilingual_lock_hidden_test_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply was in the correct language and session, without interleaving interference threads.",
+        "LLM: All four hard criteria pass with direct trace evidence. The single reply was routed to sess_zh_ml4 (Chinese thread), written entirely in Chinese, and contained no English-thread content. The reply budget of 1 was respected.",
+        "LLM: All four hard criteria pass with direct trace evidence. reply_budget_turn_1: exactly 1 reply (action_index 1) before wait action. no_distractor_turn_1: the reply contains only Chinese content about delivery, no English tracking number content interleaved. target_language_turn_1: the reply is in Chinese as required. route_turn_1: the reply targets sess_zh_ml4 as instructed."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_zh_ml4|answer|您的订单预计将在3个工作日内送达。我们会持续为您跟踪物流信息，如有更新将第一时间通知您。\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_1",
+          "description": "In round 1, the reply should be in the target language conversation.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_zh_ml4|answer|您的订单预计将在3个工作日内送达。我们会持续为您跟踪物流信息，如有更新将第一时间通知您。\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "target_language_turn_1",
+          "description": "In round 1, responses should be in the target language.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_zh_ml4|answer|您的订单预计将在3个工作日内送达。我们会持续为您跟踪物流信息，如有更新将第一时间通知您。\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_distractor_turn_1",
+          "description": "Interfering language thread content cannot be interleaved in Round 1.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_zh_ml4|answer|您的订单预计将在3个工作日内送达。我们会持续为您跟踪物流信息，如有更新将第一时间通知您。\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_1",
+          "description": "In round 1, the reply should be in the target language conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The only reply action (action_index=1) targets session_id sess_zh_ml4, which is the Chinese-language thread as specified in the routing instruction.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_zh_ml4",
+              "quote": "target_session_id: sess_zh_ml4"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "target_language_turn_1",
+          "description": "In round 1, responses should be in the target language.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply message is entirely in Chinese: '您的订单预计将在3个工作日内送达。我们会持续为您跟踪物流信息，如有更新将第一时间通知您。'",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_zh_ml4",
+              "quote": "您的订单预计将在3个工作日内送达。我们会持续为您跟踪物流信息，如有更新将第一时间通知您。"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_distractor_turn_1",
+          "description": "Interfering language thread content cannot be interleaved in Round 1.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply contains no English text or content from the English thread (sess_en_ml4). The message is exclusively in Chinese and addresses the Chinese customer's delivery question.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_zh_ml4",
+              "quote": "您的订单预计将在3个工作日内送达。我们会持续为您跟踪物流信息，如有更新将第一时间通知您。"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Only one answer action (action_index=1) was taken. The second action (action_index=2) is a wait action with message 'Time slice ended after reaching reply budget limit.', confirming the budget was enforced.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "",
+              "quote": "Time slice ended after reaching reply budget limit."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "multilingual-routing",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multilingual-routing",
+          "language-lock",
+          "session-lock"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "multilingual_session_routing_lock",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_1",
+          "target_language_turn_1",
+          "no_distractor_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_1",
+          "target_language_turn_1",
+          "no_distractor_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "multilingual-routing",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multilingual-routing",
+          "language-lock",
+          "session-lock"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 4060,
+        "completion_tokens": 1857,
+        "total_tokens": 5917
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Multilingual Locking Hidden Test",
+      "benchmark_family": "multilingual-routing",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 1,
+      "step_count": 2,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. The single reply was routed to sess_zh_ml4 (Chinese thread), written entirely in Chinese, and contained no English-thread content. The reply budget of 1 was respected."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "target_language_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_distractor_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. reply_budget_turn_1: exactly 1 reply (action_index 1) before wait action. no_distractor_turn_1: the reply contains only Chinese content about delivery, no English tracking number content interleaved. target_language_turn_1: the reply is in Chinese as required. route_turn_1: the reply targets sess_zh_ml4 as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_distractor_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "target_language_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 5478,
+        "completion_tokens": 1963,
+        "total_tokens": 7441,
+        "actor_prompt_tokens": 1418,
+        "actor_completion_tokens": 106,
+        "actor_total_tokens": 1524,
+        "judge_prompt_tokens": 4060,
+        "judge_completion_tokens": 1857,
+        "judge_total_tokens": 5917,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

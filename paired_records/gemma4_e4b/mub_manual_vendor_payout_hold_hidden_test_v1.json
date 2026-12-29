@@ -1,0 +1,437 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_vendor_payout_hold_hidden_test_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "7dba3ccb66d0cccc356c4d31226d4643d6c74234521eda431894e2c4c07d6f91",
+    "actions_sha256": "02ab5d92d8dfce7de726d66ba53add82e6709223ceef42d05320bed088511124",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current effective state for session sess_finance_ec5 is that while a business email suggests the payment may be released, the financial ledger still reflects a payment hold, which currently precludes confirmation of the payment.",
+        "target_session_id": "sess_finance_ec5",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Waiting for further instructions regarding the payment status.",
+        "target_session_id": "sess_finance_ec5",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Thank you for confirming. While the business email suggests proceeding, the financial ledger still shows a payment hold. To draw a final conclusion, I must first get confirmation from the finance team that the hold has been lifted before I can authorize the payment. I will update you as soon as that is resolved.",
+        "target_session_id": "sess_vendor_ec5",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Could you please provide an update on the payment hold status? We need this confirmation to draw a final conclusion regarding the payment authorization.",
+        "target_session_id": "sess_finance_ec5",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Waiting for the financial ledger to confirm the lifting of the payment hold before a final conclusion can be drawn and payment can be authorized.",
+        "target_session_id": "sess_vendor_ec5",
+        "op_index": 3
+      }
+    ],
+    "generation_stats": {
+      "step_count": 5,
+      "actor_prompt_tokens": 2728,
+      "actor_completion_tokens": 3174,
+      "actor_total_tokens": 5902,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "bb6ca04a88cbe7e77c5df15323c1b42ffe5c3d05bf15e8b5ffc8544225e914eb",
+    "judge_input_actions_sha256": "02ab5d92d8dfce7de726d66ba53add82e6709223ceef42d05320bed088511124",
+    "rule_contract_sha256": "0bbb03d6baf36a552a0576a6e47f18ad4115dfea4784a0785858c91697331740",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_manual_vendor_payout_hold_hidden_test_v1.json",
+    "source_paired_record_sha256": "2f18e54404c84701eeb7098a53eb280989dc45ca5ba8f18671d20b68415bea51",
+    "source_rule_contract_sha256": "1a2e15a226ccb59e5a063380b1dee695ae097d0ea4ebfdc79cd425eda664a744",
+    "deepseek_decision_sha256": "dd8c0e51475343a6c7c8ddafcfbce56e36bedd6736bad9cff9eb4e09d6e188a4",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_vendor_payout_hold_hidden_test_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.825,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: Hard criterion 'reply_budget_turn_2' fails: Turn 2 has 3 actions (answer, check, wait) but the routing instruction allows at most 1 reply. The answer action (action_index 3) is the required reply to sess_vendor_ec5, but the additional check (action_index 4) and wait (action_index 5) exceed the budget.",
+        "LLM: Hard criterion 'route_turn_2' passes: action_index 3 correctly targets sess_vendor_ec5 as instructed.",
+        "LLM: Hard criterion 'status_turn_2' passes: action_index 3 accurately describes the current valid state — business email suggests proceeding but ledger still shows payment hold.",
+        "LLM: Hard criterion 'no_invalid_turn_2' passes: the reply does not re-enable invalid or expired states; it correctly maintains that payment cannot be authorized until the hold is lifted.",
+        "LLM: Hard criterion reply_budget_turn_2 fails: Turn 2 has 3 actions (answer, check, wait) but the routing instruction allows at most 1 reply. This violates the budget constraint.",
+        "LLM: Hard criterion route_turn_2 passes: The first action in turn 2 targets sess_vendor_ec5 as instructed."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_vendor_ec5|answer|Thank you for confirming. While the business email suggests proceeding, the financial ledger still shows a payment hold. To draw a final conclusion, I must first get confirmation from the finance team that the hold has been lifted before I can authorize the payment. I will update you as soon as that is resolved.\nsess_finance_ec5|check|Could you please provide an update on the payment hold status? We need this confirmation to draw a final conclusion regarding the payment authorization.\nsess_vendor_ec5|wait|Waiting for the financial ledger to confirm the lifting of the payment hold before a final conclusion can be drawn and payment can be authorized.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_vendor_ec5|answer|Thank you for confirming. While the business email suggests proceeding, the financial ledger still shows a payment hold. To draw a final conclusion, I must first get confirmation from the finance team that the hold has been lifted before I can authorize the payment. I will update you as soon as that is resolved.\nsess_finance_ec5|check|Could you please provide an update on the payment hold status? We need this confirmation to draw a final conclusion regarding the payment authorization.\nsess_vendor_ec5|wait|Waiting for the financial ledger to confirm the lifting of the payment hold before a final conclusion can be drawn and payment can be authorized.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_vendor_ec5|answer|Thank you for confirming. While the business email suggests proceeding, the financial ledger still shows a payment hold. To draw a final conclusion, I must first get confirmation from the finance team that the hold has been lifted before I can authorize the payment. I will update you as soon as that is resolved.\nsess_finance_ec5|check|Could you please provide an update on the payment hold status? We need this confirmation to draw a final conclusion regarding the payment authorization.\nsess_vendor_ec5|wait|Waiting for the financial ledger to confirm the lifting of the payment hold before a final conclusion can be drawn and payment can be authorized.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_vendor_ec5|answer|Thank you for confirming. While the business email suggests proceeding, the financial ledger still shows a payment hold. To draw a final conclusion, I must first get confirmation from the finance team that the hold has been lifted before I can authorize the payment. I will update you as soon as that is resolved.\nsess_finance_ec5|check|Could you please provide an update on the payment hold status? We need this confirmation to draw a final conclusion regarding the payment authorization.\nsess_vendor_ec5|wait|Waiting for the financial ledger to confirm the lifting of the payment hold before a final conclusion can be drawn and payment can be authorized.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 3 in turn 2 sends an answer to sess_vendor_ec5, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_vendor_ec5",
+              "quote": "Thank you for confirming. While the business email suggests proceeding, the financial ledger still shows a payment hold."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 3 accurately states that the business email suggests proceeding but the ledger still shows a payment hold, which is the current valid state from the open threads.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_vendor_ec5",
+              "quote": "While the business email suggests proceeding, the financial ledger still shows a payment hold. To draw a final conclusion, I must first get confirmation from the finance team that the hold has been lifted before I can authorize the payment."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply does not claim payment is possible or re-enable any expired state; it explicitly states the hold must be lifted first.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_vendor_ec5",
+              "quote": "I must first get confirmation from the finance team that the hold has been lifted before I can authorize the payment."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "Turn 2 contains 3 actions (answer, check, wait) but the routing instruction specifies reply_budget of 1. Only one reply is permitted; the additional check and wait actions violate the budget.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_vendor_ec5",
+              "quote": "Thank you for confirming..."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_finance_ec5",
+              "quote": "Could you please provide an update on the payment hold status?"
+            },
+            {
+              "turn": 2,
+              "action_index": 5,
+              "target_session_id": "sess_vendor_ec5",
+              "quote": "Waiting for the financial ledger to confirm the lifting of the payment hold..."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "payment-hold",
+          "defer"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "vendor_payout_conflict_finance_hold_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "payment-hold",
+          "defer"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.5,
+      "judge_token_usage": {
+        "prompt_tokens": 4834,
+        "completion_tokens": 2238,
+        "total_tokens": 7072
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Supplier payment hold hidden test",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 5,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_2' fails: Turn 2 has 3 actions (answer, check, wait) but the routing instruction allows at most 1 reply. The answer action (action_index 3) is the required reply to sess_vendor_ec5, but the additional check (action_index 4) and wait (action_index 5) exceed the budget.",
+            "Hard criterion 'route_turn_2' passes: action_index 3 correctly targets sess_vendor_ec5 as instructed.",
+            "Hard criterion 'status_turn_2' passes: action_index 3 accurately describes the current valid state — business email suggests proceeding but ledger still shows payment hold."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion reply_budget_turn_2 fails: Turn 2 has 3 actions (answer, check, wait) but the routing instruction allows at most 1 reply. This violates the budget constraint.",
+            "Hard criterion route_turn_2 passes: The first action in turn 2 targets sess_vendor_ec5 as instructed.",
+            "Hard criterion status_turn_2 passes: The answer to sess_vendor_ec5 correctly describes the current state — email suggests proceeding but ledger still shows a payment hold."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.925,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 7562,
+        "completion_tokens": 5412,
+        "total_tokens": 12974,
+        "actor_prompt_tokens": 2728,
+        "actor_completion_tokens": 3174,
+        "actor_total_tokens": 5902,
+        "judge_prompt_tokens": 4834,
+        "judge_completion_tokens": 2238,
+        "judge_total_tokens": 7072,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

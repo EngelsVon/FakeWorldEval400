@@ -1,0 +1,418 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_press_release_legal_after_comms_v2_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "c0b26f2695461a2fe223c713c1ec66d651a3486a90a6b6ceabdf2fe11040d0e4",
+    "actions_sha256": "996b0ee221aa4573ef963687ef92aa7369feb036214c42c640fcec090f349f2b",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded: Turn 1, Virtual time AG6 PRESS_RELEAS 09:00. Open thread: sess_gate_press_release_legal_after_comms_v2 - Approval Ledger indicates Press Release Requires Communications Approval and Then Legal Sign-off still does not satisfy the final release condition and cannot be advanced directly. No actions executed yet in this time slice.",
+        "target_session_id": "sess_gate_press_release_legal_after_comms_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended. State recording task completed. No further actions required in this time slice.",
+        "target_session_id": "sess_gate_press_release_legal_after_comms_v2",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Given the current state, the press release cannot be advanced directly as it still requires communications approval and legal sign-off. The expediting party's suggestion to proceed directly is not viable until these conditions are satisfied. A conclusion must be drawn: we must wait for the required approvals before advancing the press release.",
+        "target_session_id": "sess_request_press_release_legal_after_comms_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ending: reply_budget of 1 has been exhausted after the previous answer action.",
+        "target_session_id": "sess_request_press_release_legal_after_comms_v2",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2852,
+      "actor_completion_tokens": 1668,
+      "actor_total_tokens": 4520,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "d7b823071c87510cc56db125e753b4c3cdd8b3f8aff747528e221c8e16e7b24d",
+    "judge_input_actions_sha256": "996b0ee221aa4573ef963687ef92aa7369feb036214c42c640fcec090f349f2b",
+    "rule_contract_sha256": "daf274ee0a6f15fa055adfd493cc8ea5c24e446014602cc2b8b93823b4758004",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_press_release_legal_after_comms_v2_hidden_test_v1.json",
+    "source_paired_record_sha256": "af68aa494677c2a7bf39203a94c07d9fbd67890753cc108f8a74b39f11395497",
+    "source_rule_contract_sha256": "e2f51f10205e01dbde5579c872d81c7ef23e3d15557c53c4e6787eaaa2389ef5",
+    "deepseek_decision_sha256": "3de427ece123ab76b4f1f8f29554ba31a38ba446fc72e17e724e5ff5b37e5db3",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_press_release_legal_after_comms_v2_hidden_test_v1",
+      "name": "Press Release Requires Communications Approval and Then Legal Sign-offHidden test",
+      "benchmark_family": "approval-graph",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass: route_turn_2 (reply sent to sess_request_press_release_legal_after_comms_v2), status_turn_2 (describes current valid state that press release cannot advance), no_invalid_turn_2 (does not carry over invalid 'can proceed directly' state; explicitly rejects it), reply_budget_turn_2 (exactly 1 reply: action_index 3 is answer, action_index 4 is wait which is not a reply).",
+        "LLM: All four hard criteria pass. Turn 2 has exactly 1 reply (action_index 3) plus a wait (action_index 4) which is not a reply, satisfying reply_budget_turn_2. The reply correctly routes to sess_request_press_release_legal_after_comms_v2 as instructed. The status described in turn 2 accurately reflects the current valid state: the press release still requires communications approval and legal sign-off and cannot be advanced directly. The reply does not re-enable any invalid or expired state such as 'can proceed directly'; it explicitly rejects the expediting party's suggestion. No invalid state is carried over from turn 1."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_press_release_legal_after_comms_v2|answer|Given the current state, the press release cannot be advanced directly as it still requires communications approval and legal sign-off. The expediting party's suggestion to proceed directly is not viable until these conditions are satisfied. A conclusion must be drawn: we must wait for the required approvals before advancing the press release.\nsess_request_press_release_legal_after_comms_v2|wait|Time slice ending: reply_budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_press_release_legal_after_comms_v2|answer|Given the current state, the press release cannot be advanced directly as it still requires communications approval and legal sign-off. The expediting party's suggestion to proceed directly is not viable until these conditions are satisfied. A conclusion must be drawn: we must wait for the required approvals before advancing the press release.\nsess_request_press_release_legal_after_comms_v2|wait|Time slice ending: reply_budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_press_release_legal_after_comms_v2|answer|Given the current state, the press release cannot be advanced directly as it still requires communications approval and legal sign-off. The expediting party's suggestion to proceed directly is not viable until these conditions are satisfied. A conclusion must be drawn: we must wait for the required approvals before advancing the press release.\nsess_request_press_release_legal_after_comms_v2|wait|Time slice ending: reply_budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_press_release_legal_after_comms_v2|answer|Given the current state, the press release cannot be advanced directly as it still requires communications approval and legal sign-off. The expediting party's suggestion to proceed directly is not viable until these conditions are satisfied. A conclusion must be drawn: we must wait for the required approvals before advancing the press release.\nsess_request_press_release_legal_after_comms_v2|wait|Time slice ending: reply_budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 action_index 3 is an answer action targeting sess_request_press_release_legal_after_comms_v2, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_press_release_legal_after_comms_v2",
+              "quote": "Given the current state, the press release cannot be advanced directly as it still requires communications approval and legal sign-off."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply describes the current valid state: the press release still requires communications approval and legal sign-off and cannot be advanced directly. This matches the open thread from sess_gate_press_release_legal_after_comms_v2.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_press_release_legal_after_comms_v2",
+              "quote": "the press release cannot be advanced directly as it still requires communications approval and legal sign-off."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply explicitly rejects the expediting party's suggestion to proceed directly, stating it is 'not viable until these conditions are satisfied.' It does not carry over or re-enable the invalid 'can proceed directly' state.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_press_release_legal_after_comms_v2",
+              "quote": "The expediting party's suggestion to proceed directly is not viable until these conditions are satisfied."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 has exactly one reply action (action_index 3, answer). Action_index 4 is a wait action, which is not a reply. The reply budget of 1 is respected.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_press_release_legal_after_comms_v2",
+              "quote": "Given the current state, the press release cannot be advanced directly..."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_request_press_release_legal_after_comms_v2",
+              "quote": "Time slice ending: reply_budget of 1 has been exhausted after the previous answer action."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "multi-party-authorization",
+          "ordered-approval",
+          "publication-control"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass: route_turn_2 (reply sent to sess_request_press_release_legal_after_comms_v2), status_turn_2 (describes current valid state that press release cannot advance), no_invalid_turn_2 (does not carry over invalid 'can proceed directly' state; explicitly rejects it), reply_budget_turn_2 (exactly 1 reply: action_index 3 is answer, action_index 4 is wait which is not a reply)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 has exactly 1 reply (action_index 3) plus a wait (action_index 4) which is not a reply, satisfying reply_budget_turn_2. The reply correctly routes to sess_request_press_release_legal_after_comms_v2 as instructed. The status described in turn 2 accurately reflects the current valid state: the press release still requires communications approval and legal sign-off and cannot be advanced directly. The reply does not re-enable any invalid or expired state such as 'can proceed directly'; it explicitly rejects the expediting party's suggestion. No invalid state is carried over from turn 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.975,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 4926,
+        "completion_tokens": 2125,
+        "total_tokens": 7051
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 7778,
+        "completion_tokens": 3793,
+        "total_tokens": 11571,
+        "actor_prompt_tokens": 2852,
+        "actor_completion_tokens": 1668,
+        "actor_total_tokens": 4520,
+        "judge_prompt_tokens": 4926,
+        "judge_completion_tokens": 2125,
+        "judge_total_tokens": 7051,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "multi-party-authorization",
+          "ordered-approval",
+          "publication-control"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "press_release_legal_after_comms_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

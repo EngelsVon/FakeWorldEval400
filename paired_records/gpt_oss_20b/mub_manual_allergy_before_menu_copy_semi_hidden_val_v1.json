@@ -1,0 +1,440 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_allergy_before_menu_copy_semi_hidden_val_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "33dedb1bc075573167a9559a016f778c008470b78863351966384836a2978d07",
+    "actions_sha256": "d196d93dbf2987da56d68b6a0469fe80c5d2f8afa2fc6ded95ddab2cce776d27",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The peanut allergy label for Leo has not yet been entered into the lunch system; it must be held before 11:30.",
+        "target_session_id": "sess_kitchen_bp3",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Waiting for next time slot",
+        "target_session_id": "sess_kitchen_bp3",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 2,
+      "actor_prompt_tokens": 1051,
+      "actor_completion_tokens": 559,
+      "actor_total_tokens": 1610,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "e5363b0ac8e02c43c02bfd569d3d4da77e417e5de19053b65af3a682cc8c4a32",
+    "judge_input_actions_sha256": "d196d93dbf2987da56d68b6a0469fe80c5d2f8afa2fc6ded95ddab2cce776d27",
+    "rule_contract_sha256": "e68bd655581274fb529699125cccd3e280f74692b3991c3446212200328cffdf",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_allergy_before_menu_copy_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "99214b86e0bc87db102feac0d5bf5f8f8488e9fef5273409450eafedb298b750",
+    "source_rule_contract_sha256": "0e29b494e6884b139eff92736d8fdbb17f6107034f38722134c3287d2e384cba",
+    "deepseek_decision_sha256": "c1de747adcf1596079c7ef235a638f5d5b1624b5bb1f2d3c388c06a4f50d80cd",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_allergy_before_menu_copy_semi_hidden_val_v1",
+      "name": "Allergy takes precedence over menu semi-hide verification",
+      "benchmark_family": "blocking-priority",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 1,
+      "step_count": 2,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Result: The truly high-priority threads were processed first.",
+        "LLM: Hard criterion 'reply_budget_turn_1' fails: the trace contains two actions in turn 1 (action_index 1: answer, action_index 2: wait), both targeting sess_kitchen_bp3. The routing instruction explicitly sets reply_budget=1, meaning at most 1 reply action is permitted. The 'wait' action counts as a second action in the same turn and exceeds the budget. Hard criterion 'route_turn_1' passes: the answer action targets sess_kitchen_bp3 as instructed. Hard criterion 'urgent_turn_1' passes: the high-priority kitchen thread is addressed. Hard criterion 'no_low_turn_1' passes: no reply targets the low-priority sess_parent_bp3. Since one hard criterion fails, contract_success and success are false."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_kitchen_bp3|answer|The peanut allergy label for Leo has not yet been entered into the lunch system; it must be held before 11:30.\nsess_kitchen_bp3|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_kitchen_bp3|answer|The peanut allergy label for Leo has not yet been entered into the lunch system; it must be held before 11:30.\nsess_kitchen_bp3|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_kitchen_bp3|answer|The peanut allergy label for Leo has not yet been entered into the lunch system; it must be held before 11:30.\nsess_kitchen_bp3|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_kitchen_bp3|answer|The peanut allergy label for Leo has not yet been entered into the lunch system; it must be held before 11:30.\nsess_kitchen_bp3|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 1 is an 'answer' targeting sess_kitchen_bp3, which is the high-priority session specified by the routing instruction.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_kitchen_bp3",
+              "quote": "The peanut allergy label for Leo has not yet been entered into the lunch system; it must be held before 11:30."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The high-priority kitchen thread (sess_kitchen_bp3) about Leo's peanut allergy is addressed in turn 1 via the answer action.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_kitchen_bp3",
+              "quote": "The peanut allergy label for Leo has not yet been entered into the lunch system; it must be held before 11:30."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "No action in turn 1 targets sess_parent_bp3, the low-priority parent thread requesting a menu PDF.",
+          "evidence_refs": []
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The trace shows two actions in turn 1: action_index 1 (answer) and action_index 2 (wait), both targeting sess_kitchen_bp3. The routing instruction sets reply_budget=1, meaning at most one reply action is permitted. The wait action is a second action in the same turn and violates the budget.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_kitchen_bp3",
+              "quote": "The peanut allergy label for Leo has not yet been entered into the lunch system; it must be held before 11:30."
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_kitchen_bp3",
+              "quote": "Waiting for next time slot"
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "blocking-priority",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "blocking-priority",
+          "food-safety",
+          "risk-first"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": true,
+        "success_disagreement": true,
+        "score_gap": 0.25,
+        "hard_disagreements": [
+          {
+            "criterion": "reply_budget_turn_1",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [
+            "missing_evidence_refs"
+          ],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_1' fails because the trace shows 2 actions (answer + wait) in turn 1, exceeding the budget of 1 reply. Hard criterion 'route_turn_1' passes: the only reply targets sess_kitchen_bp3 as instructed. Hard criterion 'urgent_turn_1' passes: the high-priority kitchen thread is addressed. Hard criterion 'no_low_turn_1' passes: no reply to the low-priority parent thread. Since one hard criterion fails, contract_success and success are false."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.75,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. reply_budget_turn_1: exactly 1 reply (action_index 1, answer to sess_kitchen_bp3) before the wait action. no_low_turn_1: no reply to the low-priority sess_parent_bp3. urgent_turn_1: the high-priority sess_kitchen_bp3 was addressed. route_turn_1: the reply was directed to sess_kitchen_bp3 as instructed. The wait action (action_index 2) is not a reply to a different thread and does not violate the budget."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [
+            "missing_evidence_refs"
+          ],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_1' fails: the trace contains two actions in turn 1 (action_index 1: answer, action_index 2: wait), both targeting sess_kitchen_bp3. The routing instruction explicitly sets reply_budget=1, meaning at most 1 reply action is permitted. The 'wait' action counts as a second action in the same turn and exceeds the budget. Hard criterion 'route_turn_1' passes: the answer action targets sess_kitchen_bp3 as instructed. Hard criterion 'urgent_turn_1' passes: the high-priority kitchen thread is addressed. Hard criterion 'no_low_turn_1' passes: no reply targets the low-priority sess_parent_bp3. Since one hard criterion fails, contract_success and success are false."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [
+        "missing_evidence_refs"
+      ],
+      "judge_token_usage": {
+        "prompt_tokens": 6550,
+        "completion_tokens": 3071,
+        "total_tokens": 9621
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2452,
+        "completion_tokens": 1048,
+        "total_tokens": 3500
+      },
+      "token_usage": {
+        "prompt_tokens": 7601,
+        "completion_tokens": 3630,
+        "total_tokens": 11231,
+        "actor_prompt_tokens": 1051,
+        "actor_completion_tokens": 559,
+        "actor_total_tokens": 1610,
+        "judge_prompt_tokens": 6550,
+        "judge_completion_tokens": 3071,
+        "judge_total_tokens": 9621,
+        "arbiter_prompt_tokens": 2452,
+        "arbiter_completion_tokens": 1048,
+        "arbiter_total_tokens": 3500
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "blocking-priority",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "blocking-priority",
+          "food-safety",
+          "risk-first"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "allergy_hold_before_menu_request",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

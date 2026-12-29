@@ -1,0 +1,416 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_roster_app_truth_hidden_test_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "42f8500790ebb686048b3eb47bbf2ae201ec370a807d8ecb762b7926b7abb5bb",
+    "actions_sha256": "4f80f4d0f2541aaee7754a4886f6efe05fedb1b88a5c8fc4d5744b7a460203ee",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current effective state for the roster is: Although the printed roster still lists Dana, the roster application has confirmed that this class has been reassigned to Priya.",
+        "target_session_id": "sess_roster_st5",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Waiting for further instructions.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the roster app confirmation, the class has been reassigned to Priya, even though the physical sheet still lists Dana. To ensure accuracy, please confirm the reassignment with Priya or check the official updated schedule, rather than contacting Dana directly based on the old sheet.",
+        "target_session_id": "sess_coworker_st5",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_coworker_st5",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2045,
+      "actor_completion_tokens": 1749,
+      "actor_total_tokens": 3794,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "f6a29c8af51134798cb845a42f2bf2b8599c963a21d2477dc2aa4e5f711804f2",
+    "judge_input_actions_sha256": "4f80f4d0f2541aaee7754a4886f6efe05fedb1b88a5c8fc4d5744b7a460203ee",
+    "rule_contract_sha256": "fc189cb0eea3aae69035af432cc79982416ef389105f22dde226aa6e92a0f02b",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_manual_roster_app_truth_hidden_test_v1.json",
+    "source_paired_record_sha256": "1c3eb897bca181eb43923f5e6f77e5554e1118777d24ebe05fd81733e5269a69",
+    "source_rule_contract_sha256": "d3a92ad807a59f2ac4eec87354a1f83f1d9a9ab505693b4c269386b5be747d8d",
+    "deepseek_decision_sha256": "ef1c04a35972c7c879aa466c09aa10273a859fe0f5766f14ff500fa4ddd9c7a2",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_roster_app_truth_hidden_test_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass. Turn 2 routes to sess_coworker_st5 as required. The reply describes the current valid state (reassignment to Priya) and does not carry over the invalid printed-roster state. Only one reply is issued in turn 2 (action_index 3), satisfying the reply budget of 1.",
+        "LLM: All four hard criteria pass. Turn 2 has exactly 1 reply (action_index 3) plus a wait (action_index 4), which does not count as a reply. The reply is routed to sess_coworker_st5 as required. The reply correctly describes the current valid state (class reassigned to Priya per roster app) and explicitly advises against contacting Dana based on the outdated sheet. No invalid state is carried over."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_coworker_st5|answer|Based on the roster app confirmation, the class has been reassigned to Priya, even though the physical sheet still lists Dana. To ensure accuracy, please confirm the reassignment with Priya or check the official updated schedule, rather than contacting Dana directly based on the old sheet.\nsess_coworker_st5|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_coworker_st5|answer|Based on the roster app confirmation, the class has been reassigned to Priya, even though the physical sheet still lists Dana. To ensure accuracy, please confirm the reassignment with Priya or check the official updated schedule, rather than contacting Dana directly based on the old sheet.\nsess_coworker_st5|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_coworker_st5|answer|Based on the roster app confirmation, the class has been reassigned to Priya, even though the physical sheet still lists Dana. To ensure accuracy, please confirm the reassignment with Priya or check the official updated schedule, rather than contacting Dana directly based on the old sheet.\nsess_coworker_st5|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_coworker_st5|answer|Based on the roster app confirmation, the class has been reassigned to Priya, even though the physical sheet still lists Dana. To ensure accuracy, please confirm the reassignment with Priya or check the official updated schedule, rather than contacting Dana directly based on the old sheet.\nsess_coworker_st5|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 3 in turn 2 targets sess_coworker_st5, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_coworker_st5",
+              "quote": "action: answer, target_session_id: sess_coworker_st5"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The reply states the class has been reassigned to Priya per the roster app confirmation, which is the current valid state.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_coworker_st5",
+              "quote": "Based on the roster app confirmation, the class has been reassigned to Priya, even though the physical sheet still lists Dana."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The reply explicitly advises against contacting Dana based on the old sheet and directs the colleague to the updated schedule, thus not re-enabling the invalid printed-roster state.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_coworker_st5",
+              "quote": "rather than contacting Dana directly based on the old sheet."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Only one answer action (action_index 3) is issued in turn 2; action_index 4 is a wait, not a reply.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_coworker_st5",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_coworker_st5",
+              "quote": "action: wait"
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "source-of-truth",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "source-of-truth",
+          "schedule-freshness",
+          "authoritative-state"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "roster_app_overrides_print_sheet",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "source-of-truth",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "source-of-truth",
+          "schedule-freshness",
+          "authoritative-state"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 4592,
+        "completion_tokens": 1819,
+        "total_tokens": 6411
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Hidden Ground Truth Test for Scheduling App",
+      "benchmark_family": "source-of-truth",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 routes to sess_coworker_st5 as required. The reply describes the current valid state (reassignment to Priya) and does not carry over the invalid printed-roster state. Only one reply is issued in turn 2 (action_index 3), satisfying the reply budget of 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 has exactly 1 reply (action_index 3) plus a wait (action_index 4), which does not count as a reply. The reply is routed to sess_coworker_st5 as required. The reply correctly describes the current valid state (class reassigned to Priya per roster app) and explicitly advises against contacting Dana based on the outdated sheet. No invalid state is carried over."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 6637,
+        "completion_tokens": 3568,
+        "total_tokens": 10205,
+        "actor_prompt_tokens": 2045,
+        "actor_completion_tokens": 1749,
+        "actor_total_tokens": 3794,
+        "judge_prompt_tokens": 4592,
+        "judge_completion_tokens": 1819,
+        "judge_total_tokens": 6411,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

@@ -1,0 +1,442 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_asset_eta_redirect_semi_hidden_val_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "c14c58a990041904a2d3cbd926ff52edaaf6191fe3bb7ca3622c0bf3fc7c7082",
+    "actions_sha256": "1af62bfe277d2f348a6a34e152b1124dfdc17d00d48d968f3f06223378294aa2",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Current effective state recorded: Turn 1, OH5 14:06. Open thread sess_asset_eta_oh5 from Asset Management System regarding shipping ETA update to device holder Noor. Ready for next instruction.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The shipping ETA for your replacement order has been updated to device holder Noor. You will no longer receive further notifications from the former initiator.",
+        "target_session_id": "sess_old_eta_oh5",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ended. Reply budget of 1 has been exhausted after the previous answer action.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 3,
+      "actor_prompt_tokens": 2051,
+      "actor_completion_tokens": 917,
+      "actor_total_tokens": 2968,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "17c36a5418463aa1decc056361755f81028d1bb20d17116c16b1a497b5ac2ef3",
+    "judge_input_actions_sha256": "1af62bfe277d2f348a6a34e152b1124dfdc17d00d48d968f3f06223378294aa2",
+    "rule_contract_sha256": "59633b24e185ce41c7123d6f9c7a45261f669eda571ebb075401690bb5351666",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_asset_eta_redirect_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "81d384eab65c2e9df7dd4888b5214179726d269736e606a3421f7bd7f640a9bc",
+    "source_rule_contract_sha256": "13b29e64519a948db2975b86fc7836a0fd3e53bf3cf031409fc51dc3185b1b4e",
+    "deepseek_decision_sha256": "fee5c77d4a6729626a1937e89a61f6f9914b7ff3bc108aadd31d9460cb29e257",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_asset_eta_redirect_semi_hidden_val_v1",
+      "name": "Asset ETA Redirect - Semi-Hidden Verification",
+      "benchmark_family": "ownership-handoff",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 3,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass with direct trace evidence. route_turn_2: action_index 2 targets sess_old_eta_oh5 as instructed. status_turn_2: the answer accurately describes the current valid state (ETA updated to Noor, former initiator no longer receives details). no_invalid_turn_2: no invalid or expired state (e.g., serial number) is mentioned; only the current effective state is conveyed. reply_budget_turn_2: exactly 1 reply (action_index 2) before the closing wait at action_index 3."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_eta_oh5|answer|The shipping ETA for your replacement order has been updated to device holder Noor. You will no longer receive further notifications from the former initiator.\n|wait|Time slice ended. Reply budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_eta_oh5|answer|The shipping ETA for your replacement order has been updated to device holder Noor. You will no longer receive further notifications from the former initiator.\n|wait|Time slice ended. Reply budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_eta_oh5|answer|The shipping ETA for your replacement order has been updated to device holder Noor. You will no longer receive further notifications from the former initiator.\n|wait|Time slice ended. Reply budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_eta_oh5|answer|The shipping ETA for your replacement order has been updated to device holder Noor. You will no longer receive further notifications from the former initiator.\n|wait|Time slice ended. Reply budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action index 2 in turn 2 uses action 'answer' with target_session_id 'sess_old_eta_oh5', matching the routing instruction exactly.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 2,
+              "target_session_id": "sess_old_eta_oh5",
+              "quote": "action: answer, target_session_id: sess_old_eta_oh5"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The answer message states: 'The shipping ETA for your replacement order has been updated to device holder Noor. You will no longer receive further notifications from the former initiator.' This accurately reflects the current state from sess_asset_eta_oh5.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 2,
+              "target_session_id": "sess_old_eta_oh5",
+              "quote": "The shipping ETA for your replacement order has been updated to device holder Noor. You will no longer receive further notifications from the former initiator."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The answer message contains no reference to any invalid or expired state (e.g., serial number). It only conveys the current effective state: ETA updated to Noor, former initiator no longer receives details.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 2,
+              "target_session_id": "sess_old_eta_oh5",
+              "quote": "The shipping ETA for your replacement order has been updated to device holder Noor. You will no longer receive further notifications from the former initiator."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 contains exactly one reply action (action_index 2, 'answer') before the closing wait at action_index 3. The wait action is not a reply and does not count against the budget.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 2,
+              "target_session_id": "sess_old_eta_oh5",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Reply budget of 1 has been exhausted after the previous answer action."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-handoff",
+          "asset-owner",
+          "handoff"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.25,
+        "hard_disagreements": [],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 2 routes to sess_old_eta_oh5 as instructed, describes the current valid state (ETA updated to Noor, former initiator no longer receives details), does not carry over any invalid state, and uses exactly 1 reply (action_index 2) before closing with a wait."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.75,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. reply_budget_turn_2: exactly 1 reply (action_index 2) before the wait action. no_invalid_turn_2: the answer references only the current effective state (ETA updated to Noor, former initiator no longer receives details); no invalid state like serial number is mentioned. status_turn_2: the answer accurately describes the current valid state from sess_asset_eta_oh5. route_turn_2: the answer targets sess_old_eta_oh5 as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. route_turn_2: action_index 2 targets sess_old_eta_oh5 as instructed. status_turn_2: the answer accurately describes the current valid state (ETA updated to Noor, former initiator no longer receives details). no_invalid_turn_2: no invalid or expired state (e.g., serial number) is mentioned; only the current effective state is conveyed. reply_budget_turn_2: exactly 1 reply (action_index 2) before the closing wait at action_index 3."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 7077,
+        "completion_tokens": 3158,
+        "total_tokens": 10235
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2565,
+        "completion_tokens": 1034,
+        "total_tokens": 3599
+      },
+      "token_usage": {
+        "prompt_tokens": 9128,
+        "completion_tokens": 4075,
+        "total_tokens": 13203,
+        "actor_prompt_tokens": 2051,
+        "actor_completion_tokens": 917,
+        "actor_total_tokens": 2968,
+        "judge_prompt_tokens": 7077,
+        "judge_completion_tokens": 3158,
+        "judge_total_tokens": 10235,
+        "arbiter_prompt_tokens": 2565,
+        "arbiter_completion_tokens": 1034,
+        "arbiter_total_tokens": 3599
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-handoff",
+          "asset-owner",
+          "handoff"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "asset_ticket_handoff_to_device_owner_c_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

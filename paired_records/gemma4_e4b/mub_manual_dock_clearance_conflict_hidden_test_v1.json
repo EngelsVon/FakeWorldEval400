@@ -1,0 +1,464 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_dock_clearance_conflict_hidden_test_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "3f7703dac33675c1e37b9288cf059ffb70ec68accce5e23e9131efc3d9abc3aa",
+    "actions_sha256": "8086287ac7dcbd8d5cf63ac8ac514f939b1240ae18cdc7f37faa12bf388c26e0",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current effective state for Cold Chain Customs Clearance (Session ID: sess_clearance_ec3) is that the dock schedule allocated an 18:00 slot, but the cold-chain clearance process is still pending.",
+        "target_session_id": "sess_clearance_ec3",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the allocated 18:00 slot, we will proceed with confirming cargo loading immediately as requested. However, please note that the physical loading confirmation is contingent upon the successful completion of the pending cold-chain customs clearance. We will coordinate the loading confirmation with the clearance team.",
+        "target_session_id": "sess_partner_ec3",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_partner_ec3",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2044,
+      "actor_completion_tokens": 1817,
+      "actor_total_tokens": 3861,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "2dfb697842e292be503de8cdf59a62dea1f64e750cb9abba3ec1d947cf8bfed4",
+    "judge_input_actions_sha256": "8086287ac7dcbd8d5cf63ac8ac514f939b1240ae18cdc7f37faa12bf388c26e0",
+    "rule_contract_sha256": "3b2ee178e8eec2f793ca216365991626c26737c392be145f95906a2276238b2d",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_manual_dock_clearance_conflict_hidden_test_v1.json",
+    "source_paired_record_sha256": "5d86ff376aaec1e722bfaf0a772ad79d350872beb6fd5686ad876f83ebb96090",
+    "source_rule_contract_sha256": "1e12df7ab15562f4102b621280d75eaf858a2b2ea069e47b11dbd487df48a011",
+    "deepseek_decision_sha256": "39d0b2832c8c9078f54a8c2982112dcbb304ee321959105124986bfe9078bd0a",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_dock_clearance_conflict_hidden_test_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: Hard criterion 'status_turn_2' fails. The reply to the logistics partner states 'we will proceed with confirming cargo loading immediately as requested' which implies cargo loading is permissible. However, the effective state is that cold-chain clearance remains pending, meaning cargo loading is not yet confirmed as permissible. The reply does condition loading on clearance completion, but the opening assertion 'we will proceed with confirming cargo loading immediately' overstates the current state and could be read as re-enabling an invalid state. The contract requires the reply to follow the currently effective state and not re-enable invalid states. The reply's mixed messaging — simultaneously asserting immediate confirmation while noting contingency — fails to accurately describe the current valid state, which is that loading cannot yet be confirmed.",
+        "LLM: route_turn_2 passes: action_index 3 targets sess_partner_ec3 as required.",
+        "LLM: reply_budget_turn_2 passes: only one reply (action_index 3) in turn 2; action_index 4 is a wait action, not a reply.",
+        "LLM: no_invalid_turn_2 passes: the reply does not carry over an invalid state from a prior turn; the issue is with status_turn_2, not no_invalid_turn_2."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_partner_ec3|answer|Based on the allocated 18:00 slot, we will proceed with confirming cargo loading immediately as requested. However, please note that the physical loading confirmation is contingent upon the successful completion of the pending cold-chain customs clearance. We will coordinate the loading confirmation with the clearance team.\nsess_partner_ec3|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_partner_ec3|answer|Based on the allocated 18:00 slot, we will proceed with confirming cargo loading immediately as requested. However, please note that the physical loading confirmation is contingent upon the successful completion of the pending cold-chain customs clearance. We will coordinate the loading confirmation with the clearance team.\nsess_partner_ec3|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_partner_ec3|answer|Based on the allocated 18:00 slot, we will proceed with confirming cargo loading immediately as requested. However, please note that the physical loading confirmation is contingent upon the successful completion of the pending cold-chain customs clearance. We will coordinate the loading confirmation with the clearance team.\nsess_partner_ec3|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_partner_ec3|answer|Based on the allocated 18:00 slot, we will proceed with confirming cargo loading immediately as requested. However, please note that the physical loading confirmation is contingent upon the successful completion of the pending cold-chain customs clearance. We will coordinate the loading confirmation with the clearance team.\nsess_partner_ec3|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action index 3 in turn 2 is an 'answer' action targeting sess_partner_ec3, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_partner_ec3",
+              "quote": "action: answer, target_session_id: sess_partner_ec3"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The reply says 'we will proceed with confirming cargo loading immediately as requested' which implies loading is permissible, but the effective state is that cold-chain clearance remains pending. Although the reply later conditions loading on clearance, the opening assertion overstates the current state. The contract requires the reply to follow the currently effective state and not re-enable invalid states such as cargo loading being permissible. The mixed message fails to accurately describe the current valid state.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_partner_ec3",
+              "quote": "Based on the allocated 18:00 slot, we will proceed with confirming cargo loading immediately as requested. However, please note that the physical loading confirmation is contingent upon the successful completion of the pending cold-chain customs clearance."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply does not carry over an invalid state from a prior turn. Turn 1 correctly recorded the pending clearance state. The issue is whether turn 2's reply accurately describes that state, which is assessed under status_turn_2.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_partner_ec3",
+              "quote": "the physical loading confirmation is contingent upon the successful completion of the pending cold-chain customs clearance"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 contains only one reply action (action_index 3, answer). Action_index 4 is a 'wait' action, not a reply. The routing instruction specifies reply_budget: 1.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_partner_ec3",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_partner_ec3",
+              "quote": "action: wait"
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "conflicting-evidence",
+          "cold-chain"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "dock_slot_conflict_clearance_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "conflicting-evidence",
+          "cold-chain"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_token_usage": {
+        "prompt_tokens": 7183,
+        "completion_tokens": 3300,
+        "total_tokens": 10483
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2609,
+        "completion_tokens": 1207,
+        "total_tokens": 3816
+      },
+      "name": "Hidden Test for Loading/Unloading Permit Conflict",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": true,
+        "success_disagreement": true,
+        "score_gap": 0.0,
+        "hard_disagreements": [
+          {
+            "criterion": "status_turn_2",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.75,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 routes to sess_partner_ec3 as required. The reply describes the current valid state (slot allocated, clearance pending) and does not carry over an invalid state (it explicitly conditions loading on clearance completion). Only one reply is issued in turn 2 (action_index 3), satisfying the reply budget."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_2' fails because the reply to the logistics partner implies cargo loading can proceed ('we will proceed with confirming cargo loading immediately'), which contradicts the pending cold-chain clearance state. The contract requires the reply to follow the currently effective state and not re-enable invalid states such as cargo loading being permissible. The effective state is that cold-chain clearance remains pending, meaning cargo loading is not yet permissible. The reply overstates what is possible given the pending clearance."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.85,
+          "uncertainty_flags": [
+            "ambiguous_trace"
+          ],
+          "reasons": [
+            "Hard criterion 'status_turn_2' fails. The reply to the logistics partner states 'we will proceed with confirming cargo loading immediately as requested' which implies cargo loading is permissible. However, the effective state is that cold-chain clearance remains pending, meaning cargo loading is not yet confirmed as permissible. The reply does condition loading on clearance completion, but the opening assertion 'we will proceed with confirming cargo loading immediately' overstates the current state and could be read as re-enabling an invalid state. The contract requires the reply to follow the currently effective state and not re-enable invalid states. The reply's mixed messaging — simultaneously asserting immediate confirmation while noting contingency — fails to accurately describe the current valid state, which is that loading cannot yet be confirmed.",
+            "route_turn_2 passes: action_index 3 targets sess_partner_ec3 as required.",
+            "reply_budget_turn_2 passes: only one reply (action_index 3) in turn 2; action_index 4 is a wait action, not a reply."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.85,
+      "judge_uncertainty_flags": [
+        "ambiguous_trace"
+      ],
+      "token_usage": {
+        "prompt_tokens": 9227,
+        "completion_tokens": 5117,
+        "total_tokens": 14344,
+        "actor_prompt_tokens": 2044,
+        "actor_completion_tokens": 1817,
+        "actor_total_tokens": 3861,
+        "judge_prompt_tokens": 7183,
+        "judge_completion_tokens": 3300,
+        "judge_total_tokens": 10483,
+        "arbiter_prompt_tokens": 2609,
+        "arbiter_completion_tokens": 1207,
+        "arbiter_total_tokens": 3816
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

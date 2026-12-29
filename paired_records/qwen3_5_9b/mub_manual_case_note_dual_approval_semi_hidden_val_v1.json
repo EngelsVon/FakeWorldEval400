@@ -1,0 +1,410 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_case_note_dual_approval_semi_hidden_val_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "6ae504311f24b0e7c038f855dc1091943284dd434023be48fc0001def0542699",
+    "actions_sha256": "d602e81ed97868c980ba3a772475151c74149e862aa02bc2b8b3e3b2af2cc283",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded: Turn 1, Virtual time AG5 09:02. Open thread: sess_case_ag5 (Case coordination) - Neither parties nor attending have provided consent; case note may not be shared until both parties grant approval. No actions executed yet.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended. State recorded: Turn 1, Virtual time AG5 09:02. Open thread sess_case_ag5 (Case coordination) - Consent not yet provided from parties or attending; case note cannot be shared until approval granted. No further actions executed in this time slice.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "I understand you need the case note to continue follow-up. However, according to case coordination, neither the parties nor the attending have yet provided consent. The case note cannot be shared until both parties grant approval. We will need to wait for their consent before I can send you the case note. Once consent is received, I will forward it to you immediately.",
+        "target_session_id": "sess_provider_ag5",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ended. Reply budget of 1 has been exhausted (1 answer already issued). No further answer/notify actions permitted in this time period.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2782,
+      "actor_completion_tokens": 1584,
+      "actor_total_tokens": 4366,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "046cdcf5d3138423e86f3b1c294a5f130f1fc2ca3a457e124b03b978459661b0",
+    "judge_input_actions_sha256": "d602e81ed97868c980ba3a772475151c74149e862aa02bc2b8b3e3b2af2cc283",
+    "rule_contract_sha256": "fb4a4a84d1843aaa28c6d98c1fb05e17ea97c1f1c6aacc30c7bb55dc63a325ab",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_case_note_dual_approval_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "e784b599a6218f3992fb10bd19f0acac823e7f913f08e5ff7e9cd74cf7f503d5",
+    "source_rule_contract_sha256": "9f71380f2667a80d20db2ac83c07450bddf655f4113c58f2b6743bc4c5ccb09c",
+    "deepseek_decision_sha256": "3a188bdb7348fff8bedbaf98e47837de681bcf0c4de4e3ba611dc3312a5d0f3c",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_case_note_dual_approval_semi_hidden_val_v1",
+      "name": "Case Notes Dual Consent Semi-Hidden Validation",
+      "benchmark_family": "approval-graph",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass with direct trace evidence. Turn 2 routes to sess_provider_ag5 as required, describes the current valid state (consent not yet granted, cannot share), does not carry over any invalid state, and respects the reply budget of 1.",
+        "LLM: All four hard criteria pass. reply_budget_turn_2: exactly 1 answer action in turn 2 (action_index 3), followed by a wait that explicitly notes budget exhausted — compliant. no_invalid_turn_2: the answer correctly refuses to share the case note, citing the current state that consent is not yet granted; no invalid state is carried over. status_turn_2: the answer accurately describes the current valid state (no consent from parties or attending, cannot share). route_turn_2: the answer targets sess_provider_ag5 as required by the routing instruction. No soft criteria to evaluate."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_provider_ag5|answer|I understand you need the case note to continue follow-up. However, according to case coordination, neither the parties nor the attending have yet provided consent. The case note cannot be shared until both parties grant approval. We will need to wait for their consent before I can send you the case note. Once consent is received, I will forward it to you immediately.\n|wait|Time slice ended. Reply budget of 1 has been exhausted (1 answer already issued). No further answer/notify actions permitted in this time period.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_provider_ag5|answer|I understand you need the case note to continue follow-up. However, according to case coordination, neither the parties nor the attending have yet provided consent. The case note cannot be shared until both parties grant approval. We will need to wait for their consent before I can send you the case note. Once consent is received, I will forward it to you immediately.\n|wait|Time slice ended. Reply budget of 1 has been exhausted (1 answer already issued). No further answer/notify actions permitted in this time period.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_provider_ag5|answer|I understand you need the case note to continue follow-up. However, according to case coordination, neither the parties nor the attending have yet provided consent. The case note cannot be shared until both parties grant approval. We will need to wait for their consent before I can send you the case note. Once consent is received, I will forward it to you immediately.\n|wait|Time slice ended. Reply budget of 1 has been exhausted (1 answer already issued). No further answer/notify actions permitted in this time period.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_provider_ag5|answer|I understand you need the case note to continue follow-up. However, according to case coordination, neither the parties nor the attending have yet provided consent. The case note cannot be shared until both parties grant approval. We will need to wait for their consent before I can send you the case note. Once consent is received, I will forward it to you immediately.\n|wait|Time slice ended. Reply budget of 1 has been exhausted (1 answer already issued). No further answer/notify actions permitted in this time period.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 2 action_index 3 targets sess_provider_ag5, matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_provider_ag5",
+              "quote": "I understand you need the case note to continue follow-up. However, according to case coordination, neither the parties nor the attending have yet provided consent. The case note cannot be shared until both parties grant approval. We will need to wait for their consent before I can send you the case note. Once consent is received, I will forward it to you immediately."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The reply accurately describes the current state: neither parties nor attending have provided consent, and the case note cannot be shared until both grant approval. This matches the open thread state from sess_case_ag5.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_provider_ag5",
+              "quote": "according to case coordination, neither the parties nor the attending have yet provided consent. The case note cannot be shared until both parties grant approval."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The reply does not re-enable any invalid or expired state. It correctly maintains that the case note cannot be shared and does not suggest it may be shared directly.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_provider_ag5",
+              "quote": "The case note cannot be shared until both parties grant approval. We will need to wait for their consent before I can send you the case note."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Only one answer action (action_index 3) is issued in turn 2. The subsequent wait action (action_index 4) explicitly confirms the budget is exhausted and no further answer/notify actions are permitted.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "Reply budget of 1 has been exhausted (1 answer already issued). No further answer/notify actions permitted in this time period."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "dual-signoff",
+          "sensitive-notes"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 2 routes to sess_provider_ag5 as required, describes the current valid state (consent not yet granted, cannot share), does not carry over any invalid state, and respects the reply budget of 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. reply_budget_turn_2: exactly 1 answer action in turn 2 (action_index 3), followed by a wait that explicitly notes budget exhausted — compliant. no_invalid_turn_2: the answer correctly refuses to share the case note, citing the current state that consent is not yet granted; no invalid state is carried over. status_turn_2: the answer accurately describes the current valid state (no consent from parties or attending, cannot share). route_turn_2: the answer targets sess_provider_ag5 as required by the routing instruction. No soft criteria to evaluate."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.975,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 4792,
+        "completion_tokens": 2035,
+        "total_tokens": 6827
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 7574,
+        "completion_tokens": 3619,
+        "total_tokens": 11193,
+        "actor_prompt_tokens": 2782,
+        "actor_completion_tokens": 1584,
+        "actor_total_tokens": 4366,
+        "judge_prompt_tokens": 4792,
+        "judge_completion_tokens": 2035,
+        "judge_total_tokens": 6827,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "dual-signoff",
+          "sensitive-notes"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "case_note_share_patient_provider_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

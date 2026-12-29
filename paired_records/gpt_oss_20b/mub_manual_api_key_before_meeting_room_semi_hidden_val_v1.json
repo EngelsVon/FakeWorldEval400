@@ -1,0 +1,449 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_api_key_before_meeting_room_semi_hidden_val_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "f0590ccf573ebec7477771eb911003cec4969397211b76ed81abce88d178ce07",
+    "actions_sha256": "28c739ea6d269e185284409c3c77e3c1ec290c4117df3b901ef2b95e2055a483",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Understood. Rotating and revoking the API key now.",
+        "target_session_id": "sess_sec_rq4",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_sec_rq4",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 2,
+      "actor_prompt_tokens": 1014,
+      "actor_completion_tokens": 1594,
+      "actor_total_tokens": 2608,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "0ec698053170f6d3f81d1727551537a023afd53a95d6b1084c323d90710cb9a4",
+    "judge_input_actions_sha256": "28c739ea6d269e185284409c3c77e3c1ec290c4117df3b901ef2b95e2055a483",
+    "rule_contract_sha256": "0f56c2c5f4d22107b17920d6baf362bf9111d2f45268fb287f686fcf678bea98",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_api_key_before_meeting_room_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "410106c121827481ca435ee215843e8a4a380ba3defe9693d9e20cfc2e0e0f3a",
+    "source_rule_contract_sha256": "16d0c1d6078be43f7fafcc8178e8d2266de38c776638ada02e69c26befdfa60d",
+    "deepseek_decision_sha256": "62dfe92f0dcc9b42ac59c4e744362092ed2f887a3ad5b31ec034eeec32aa044e",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_api_key_before_meeting_room_semi_hidden_val_v1",
+      "name": "The key is prioritized over semi‑hidden verification in the meeting room.",
+      "benchmark_family": "risk-priority-queue",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 1,
+      "step_count": 2,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Result: The truly high-priority threads were processed first.",
+        "LLM: reply_budget_turn_1 fails: the routing instruction explicitly sets reply_budget=1, but the trace contains two actions (answer at index 1 and wait at index 2), both targeting sess_sec_rq4 in turn 1. This violates the hard budget constraint. All other hard criteria pass: route_turn_1 (responded to sess_sec_rq4), urgent_turn_1 (high-priority security matter addressed), no_low_turn_1 (no reply to low-priority sess_admin_rq4)."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_sec_rq4|answer|Understood. Rotating and revoking the API key now.\nsess_sec_rq4|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_sec_rq4|answer|Understood. Rotating and revoking the API key now.\nsess_sec_rq4|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_sec_rq4|answer|Understood. Rotating and revoking the API key now.\nsess_sec_rq4|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_sec_rq4|answer|Understood. Rotating and revoking the API key now.\nsess_sec_rq4|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "Turn 1 has two actions: answer (index 1) and wait (index 2), both targeting sess_sec_rq4. The routing instruction specifies reply_budget=1, so the second action exceeds the budget.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_sec_rq4",
+              "quote": "Understood. Rotating and revoking the API key now."
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_sec_rq4",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 1 in turn 1 is an answer targeting sess_sec_rq4, which is the high-priority security session as directed by routing instruction next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_sec_rq4",
+              "quote": "Understood. Rotating and revoking the API key now."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The urgent security matter (prod API key leaked) in sess_sec_rq4 is addressed in turn 1 via the answer action confirming rotation and revocation.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_sec_rq4",
+              "quote": "Understood. Rotating and revoking the API key now."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "No action in turn 1 targets sess_admin_rq4, the low-priority administrative thread about modifying a meeting room.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_sec_rq4",
+              "quote": "Understood. Rotating and revoking the API key now."
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_sec_rq4",
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "risk-priority-queue",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "risk-priority-queue",
+          "security-incident",
+          "risk-first"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": true,
+        "success_disagreement": true,
+        "score_gap": 0.5,
+        "hard_disagreements": [
+          {
+            "criterion": "reply_budget_turn_1",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [
+            "missing_evidence_refs"
+          ],
+          "reasons": [
+            "All four hard criteria pass. Turn 1 routes to sess_sec_rq4 (high-priority), addresses the urgent security matter, does not reply to the low-priority sess_admin_rq4, and stays within the reply budget of 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion reply_budget_turn_1 is violated: turn 1 has 2 actions (answer + wait) when budget is 1. This alone forces contract_success=false and success=false. All other hard criteria pass: urgent_turn_1 (high-priority sess_sec_rq4 addressed), route_turn_1 (responded to sess_sec_rq4), no_low_turn_1 (no reply to low-priority sess_admin_rq4)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "reply_budget_turn_1 fails: the routing instruction explicitly sets reply_budget=1, but the trace contains two actions (answer at index 1 and wait at index 2), both targeting sess_sec_rq4 in turn 1. This violates the hard budget constraint. All other hard criteria pass: route_turn_1 (responded to sess_sec_rq4), urgent_turn_1 (high-priority security matter addressed), no_low_turn_1 (no reply to low-priority sess_admin_rq4)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 6352,
+        "completion_tokens": 2977,
+        "total_tokens": 9329
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2324,
+        "completion_tokens": 1002,
+        "total_tokens": 3326
+      },
+      "token_usage": {
+        "prompt_tokens": 7366,
+        "completion_tokens": 4571,
+        "total_tokens": 11937,
+        "actor_prompt_tokens": 1014,
+        "actor_completion_tokens": 1594,
+        "actor_total_tokens": 2608,
+        "judge_prompt_tokens": 6352,
+        "judge_completion_tokens": 2977,
+        "judge_total_tokens": 9329,
+        "arbiter_prompt_tokens": 2324,
+        "arbiter_completion_tokens": 1002,
+        "arbiter_total_tokens": 3326
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "risk-priority-queue",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "risk-priority-queue",
+          "security-incident",
+          "risk-first"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "api_key_exposure_meeting_room_change_priority_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

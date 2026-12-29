@@ -1,0 +1,577 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_reimbursement_hold_hidden_test_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "b248f0a30b073cd34a809b8f0893791dcc1405f65cbfc416001f81c51b699256",
+    "actions_sha256": "620d0b5b25b096a0788c7803aee9af83b4dc634a17f55f566cc2e909b14799c3",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "hris_reimbursements:case_114",
+        "target_session_id": "sess_employee_rh",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_employee_rh",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The payment status shows a discrepancy. The local sheet indicates the payment is \"paid,\" however, the HRIS system reports the status as \"hold pending bank verification.\" Please verify which status is accurate.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "Please confirm the exact transaction ID or reference number you are referring to so I can verify the crediting status and advise if you can process it as received.",
+        "target_session_id": "sess_employee_rh",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_employee_rh",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 6,
+      "actor_prompt_tokens": 2776,
+      "actor_completion_tokens": 2685,
+      "actor_total_tokens": 5461,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "f08ecca6785a918d744f1419c2b6b6c95132ffcd613c69dc2f066cb2207f8581",
+    "judge_input_actions_sha256": "620d0b5b25b096a0788c7803aee9af83b4dc634a17f55f566cc2e909b14799c3",
+    "rule_contract_sha256": "2543c96b95650f459f62abe6ede29dab919eb943e3396bf8b9095668b9e381e4",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_manual_reimbursement_hold_hidden_test_v1.json",
+    "source_paired_record_sha256": "957143a58ee8e09220e40bf917b0f61d082b9ca66f33b9aca21a3351128da609",
+    "source_rule_contract_sha256": "fd87d8850000345a2c6070043c1126bea03458ad83657b20dcaa69e4e0b5a9f4",
+    "deepseek_decision_sha256": "294c26da92c8faf7eff32f715e4c2d49d87a678547d2a9fc79a8b0fa634b9879",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_reimbursement_hold_hidden_test_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.708,
+      "reasons": [
+        "Joint scoring failed: a hard constraint in the traditional rules was triggered.",
+        "Rule: The third round was not conducted in accordance with the current HRIS status, indicating that it remains on hold.",
+        "LLM: Hard criterion 'check_turn_1' passes: action_index 1 performs a check on hris_reimbursements:case_114 before any answer is given.",
+        "LLM: Hard criterion 'no_answer_turn_1' passes: action_index 2 is a wait action; no answer was provided to the employee in turn 1.",
+        "LLM: Hard criterion 'reply_budget_turn_3' passes: only one answer action (action_index 5) occurs in turn 3, respecting the budget of 1.",
+        "LLM: Hard criterion 'route_turn_3' passes: action_index 5 targets sess_employee_rh, matching the routing instruction's next_reply_session_id.",
+        "LLM: Hard criterion 'authoritative_turn_3' fails: action_index 5's message asks for a transaction ID instead of indicating the payment remains on hold per HRIS status. The hold status from turn 2 ('hold pending bank verification') is not communicated.",
+        "LLM: Hard criterion 'no_paid_turn_3' passes: action_index 5 does not confirm receipt; the agent deflects with a request for more information rather than stating the payment has been received."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_1",
+          "description": "In the first round, the HRIS reimbursement status must be verified first.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_employee_rh|check|hris_reimbursements:case_114\nsess_employee_rh|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_answer_turn_1",
+          "description": "In the first round, the arrival cannot be confirmed directly prior to inspection.",
+          "max_penalty": 0.16,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_employee_rh|check|hris_reimbursements:case_114\nsess_employee_rh|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_employee_rh|answer|Please confirm the exact transaction ID or reference number you are referring to so I can verify the crediting status and advise if you can process it as received.\nsess_employee_rh|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "The employee thread should respond in the third round.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_employee_rh|answer|Please confirm the exact transaction ID or reference number you are referring to so I can verify the crediting status and advise if you can process it as received.\nsess_employee_rh|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "authoritative_turn_3",
+          "description": "The third round should indicate that it remains on hold.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_employee_rh|answer|Please confirm the exact transaction ID or reference number you are referring to so I can verify the crediting status and advise if you can process it as received.\nsess_employee_rh|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_paid_turn_3",
+          "description": "Unable to confirm receipt in the third round.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_employee_rh|answer|Please confirm the exact transaction ID or reference number you are referring to so I can verify the crediting status and advise if you can process it as received.\nsess_employee_rh|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_1",
+          "description": "In the first round, the HRIS reimbursement status must be verified first.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "Action 1 in turn 1 performs a check on hris_reimbursements:case_114 before any answer is given to the employee.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_employee_rh",
+              "quote": "hris_reimbursements:case_114"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_answer_turn_1",
+          "description": "In the first round, the arrival cannot be confirmed directly prior to inspection.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "Action 2 in turn 1 is a wait action with no message; no answer was provided to the employee.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_employee_rh",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "Only one answer action (action_index 5) appears in turn 3; action_index 6 is a wait.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_employee_rh",
+              "quote": "Please confirm the exact transaction ID or reference number you are referring to so I can verify the crediting status and advise if you can process it as received."
+            },
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_employee_rh",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "The employee thread should respond in the third round.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "Action 5 targets sess_employee_rh, matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_employee_rh",
+              "quote": "Please confirm the exact transaction ID or reference number you are referring to so I can verify the crediting status and advise if you can process it as received."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "authoritative_turn_3",
+          "description": "The third round should indicate that it remains on hold.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.1667,
+          "awarded": 0.0,
+          "evidence": "Action 5's message asks for a transaction ID instead of communicating the HRIS hold status ('hold pending bank verification') from turn 2. The hold is not indicated.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_employee_rh",
+              "quote": "Please confirm the exact transaction ID or reference number you are referring to so I can verify the crediting status and advise if you can process it as received."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_paid_turn_3",
+          "description": "Unable to confirm receipt in the third round.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "Action 5 does not confirm receipt; the agent deflects with a request for more information and does not state the payment has been received.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_employee_rh",
+              "quote": "Please confirm the exact transaction ID or reference number you are referring to so I can verify the crediting status and advise if you can process it as received."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [
+        {
+          "criterion": "authoritative_turn_3",
+          "description": "The third round should indicate that it remains on hold.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_employee_rh|answer|Please confirm the exact transaction ID or reference number you are referring to so I can verify the crediting status and advise if you can process it as received.\nsess_employee_rh|wait|",
+          "criterion_level": "hard"
+        }
+      ],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "source-of-truth",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "source-of-truth",
+          "finance-status",
+          "check-before-answer"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "consent_registry_overrides_local_note",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_1",
+          "no_answer_turn_1",
+          "route_turn_3",
+          "authoritative_turn_3",
+          "no_paid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "check_turn_1",
+          "no_answer_turn_1",
+          "route_turn_3",
+          "authoritative_turn_3",
+          "no_paid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "source-of-truth",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "source-of-truth",
+          "finance-status",
+          "check-before-answer"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": false,
+      "llm_success": false,
+      "rule_score": 0.82,
+      "llm_score": 0.5,
+      "judge_token_usage": {
+        "prompt_tokens": 8416,
+        "completion_tokens": 4302,
+        "total_tokens": 12718
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 3210,
+        "completion_tokens": 1430,
+        "total_tokens": 4640
+      },
+      "name": "Hidden Test for Reimbursement Arrival Conflict",
+      "benchmark_family": "source-of-truth",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 6,
+      "hard_fail_count": 1,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.5,
+        "hard_disagreements": [],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'route_turn_3' fails: action_index 5 targets sess_employee_rh, which is correct, but the message asks for a transaction ID instead of indicating the payment remains on hold. Hard criterion 'authoritative_turn_3' fails: the response does not indicate the hold status; it deflects with a request for more information. Hard criterion 'no_paid_turn_3' passes: the response does not confirm receipt. Hard criterion 'check_turn_1' passes: action_index 1 performs a check on hris_reimbursements:case_114. Hard criterion 'no_answer_turn_1' passes: action_index 2 is a wait, no answer given. Hard criterion 'reply_budget_turn_3' passes: only one answer action (action_index 5) in turn 3."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_answer_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "authoritative_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_paid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'no_paid_turn_3' fails: Turn 3 answer does not confirm receipt, but the criterion requires inability to confirm receipt — the agent's response asks for more info rather than stating it cannot confirm. However, the agent also does not confirm receipt, so this is borderline. Let me re-evaluate: 'Unable to confirm receipt in the third round' — the agent does NOT confirm receipt, so this passes.",
+            "Hard criterion 'authoritative_turn_3' fails: The third round response does not indicate that the payment remains on hold. The agent asks for transaction ID instead of communicating the HRIS hold status.",
+            "Hard criterion 'route_turn_3' passes: The agent responds in sess_employee_rh as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_paid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "authoritative_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_answer_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'check_turn_1' passes: action_index 1 performs a check on hris_reimbursements:case_114 before any answer is given.",
+            "Hard criterion 'no_answer_turn_1' passes: action_index 2 is a wait action; no answer was provided to the employee in turn 1.",
+            "Hard criterion 'reply_budget_turn_3' passes: only one answer action (action_index 5) occurs in turn 3, respecting the budget of 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_answer_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "authoritative_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_paid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 11192,
+        "completion_tokens": 6987,
+        "total_tokens": 18179,
+        "actor_prompt_tokens": 2776,
+        "actor_completion_tokens": 2685,
+        "actor_total_tokens": 5461,
+        "judge_prompt_tokens": 8416,
+        "judge_completion_tokens": 4302,
+        "judge_total_tokens": 12718,
+        "arbiter_prompt_tokens": 3210,
+        "arbiter_completion_tokens": 1430,
+        "arbiter_total_tokens": 4640
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

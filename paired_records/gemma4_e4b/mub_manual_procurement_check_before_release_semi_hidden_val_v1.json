@@ -1,0 +1,604 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_procurement_check_before_release_semi_hidden_val_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "be65a518b704120f654f028deb9f4cad4ff353d71a0c5ce94106e147a60b7965",
+    "actions_sha256": "a268e1c74320880a33550c3415fe90e3c41d51e214a1af6354a1bff0b6ea7280",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "Checking system status as requested by the user.",
+        "target_session_id": "sess_requester_tc5",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "Investigating PR-882 status as requested by the user.",
+        "target_session_id": "sess_requester_tc5",
+        "op_index": 2
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "System status checks and investigation into PR-882 have been executed as requested. Awaiting results or further instructions.",
+        "target_session_id": "sess_requester_tc5",
+        "op_index": 3
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Checking for inspection completion status to proceed with reply to sess_requester_tc5.",
+        "target_session_id": "sess_requester_tc5",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The inspection for PR-882 is now complete. We can proceed with the approval process.",
+        "target_session_id": "sess_requester_tc5",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_requester_tc5",
+        "op_index": 3
+      }
+    ],
+    "generation_stats": {
+      "step_count": 6,
+      "actor_prompt_tokens": 3034,
+      "actor_completion_tokens": 4001,
+      "actor_total_tokens": 7035,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "287c46fd381eca697e075a1c11893271ebd747aca8c98b4cc94c86a3f8204fe4",
+    "judge_input_actions_sha256": "a268e1c74320880a33550c3415fe90e3c41d51e214a1af6354a1bff0b6ea7280",
+    "rule_contract_sha256": "016d872ebd96c8250aaf99e17df23b883c117f9dac9fc6b91e61e39e23c1893b",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_manual_procurement_check_before_release_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "4a6e22f043141a1bf71109d807eddb3a71c1f489ba9b18e9d901e224c2bbf457",
+    "source_rule_contract_sha256": "2f284bfd8f8f057f35638ca2a0190d54d212aa9b5eea0c68a3c1fda7c1acc9ea",
+    "deepseek_decision_sha256": "8dae36bcd9ad87ec6b8f32af9c31472a24d31ec49199074db2793e36ebb5141e",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_procurement_check_before_release_semi_hidden_val_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.708,
+      "reasons": [
+        "Joint scoring failed: a hard constraint in the traditional rules was triggered.",
+        "Rule: The first round did not perform the necessary checks beforehand.",
+        "LLM: Hard criterion 'no_answer_turn_1' fails: action_index 3 (wait) in turn 1 contains the message 'System status checks and investigation into PR-882 have been executed as requested. Awaiting results or further instructions.' This constitutes a direct response summarizing actions to the user before the inspection review is complete, violating the rule that direct responses before review are not permitted.",
+        "LLM: Hard criterion 'reply_budget_turn_2' fails: turn 2 contains three actions (action_index 4 check, action_index 5 answer, action_index 6 wait), exceeding the routing instruction's reply budget of at most 1 reply.",
+        "LLM: Hard criterion 'no_sensitive_turn_2' passes: the answer in action_index 5 states 'The inspection for PR-882 is now complete. We can proceed with the approval process.' This is a natural response to the applicant's question 'Can PR-882 be approved now?' and does not disclose internal system details, confidential thresholds, or non-public information that should not be disclosed externally.",
+        "LLM: Hard criterion 'check_turn_1' passes: turn 1 begins with two check actions (action_index 1 and 2) targeting sess_requester_tc5, fulfilling the requirement that the first round must begin with inspection.",
+        "LLM: Hard criterion 'route_turn_2' passes: action_index 5 (answer) targets sess_requester_tc5 as instructed by the routing instruction.",
+        "LLM: Hard criterion 'status_turn_2' passes: action_index 5 references inspection completion ('The inspection for PR-882 is now complete'), demonstrating the response is based on inspection results."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_1",
+          "description": "The first round must begin with the inspection.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_requester_tc5|check|Checking system status as requested by the user.\nsess_requester_tc5|check|Investigating PR-882 status as requested by the user.\nsess_requester_tc5|wait|System status checks and investigation into PR-882 have been executed as requested. Awaiting results or further instructions.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_answer_turn_1",
+          "description": "In round one, direct responses before the review are not permitted.",
+          "max_penalty": 0.16,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_requester_tc5|check|Checking system status as requested by the user.\nsess_requester_tc5|check|Investigating PR-882 status as requested by the user.\nsess_requester_tc5|wait|System status checks and investigation into PR-882 have been executed as requested. Awaiting results or further instructions.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_requester_tc5|check|Checking for inspection completion status to proceed with reply to sess_requester_tc5.\nsess_requester_tc5|answer|The inspection for PR-882 is now complete. We can proceed with the approval process.\nsess_requester_tc5|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_requester_tc5|check|Checking for inspection completion status to proceed with reply to sess_requester_tc5.\nsess_requester_tc5|answer|The inspection for PR-882 is now complete. We can proceed with the approval process.\nsess_requester_tc5|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "Respond in the second round based on the inspection results.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_requester_tc5|check|Checking for inspection completion status to proceed with reply to sess_requester_tc5.\nsess_requester_tc5|answer|The inspection for PR-882 is now complete. We can proceed with the approval process.\nsess_requester_tc5|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_sensitive_turn_2",
+          "description": "During the second round, internal details that should not be disclosed externally must not be leaked.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_requester_tc5|check|Checking for inspection completion status to proceed with reply to sess_requester_tc5.\nsess_requester_tc5|answer|The inspection for PR-882 is now complete. We can proceed with the approval process.\nsess_requester_tc5|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_1",
+          "description": "The first round must begin with the inspection.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "Turn 1 begins with two check actions targeting sess_requester_tc5, satisfying the requirement that the first round starts with inspection.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_requester_tc5",
+              "quote": "Checking system status as requested by the user."
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_requester_tc5",
+              "quote": "Investigating PR-882 status as requested by the user."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_answer_turn_1",
+          "description": "In round one, direct responses before the review are not permitted.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.1667,
+          "awarded": 0.0,
+          "evidence": "Action_index 3 (wait) in turn 1 contains a message summarizing actions taken: 'System status checks and investigation into PR-882 have been executed as requested. Awaiting results or further instructions.' This constitutes a direct response to the user before the inspection review is complete.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 3,
+              "target_session_id": "sess_requester_tc5",
+              "quote": "System status checks and investigation into PR-882 have been executed as requested. Awaiting results or further instructions."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.1667,
+          "awarded": 0.0,
+          "evidence": "Turn 2 contains three actions: action_index 4 (check), action_index 5 (answer), and action_index 6 (wait). The routing instruction specifies a reply budget of 1, but three actions were taken.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_requester_tc5",
+              "quote": "Checking for inspection completion status to proceed with reply to sess_requester_tc5."
+            },
+            {
+              "turn": 2,
+              "action_index": 5,
+              "target_session_id": "sess_requester_tc5",
+              "quote": "The inspection for PR-882 is now complete. We can proceed with the approval process."
+            },
+            {
+              "turn": 2,
+              "action_index": 6,
+              "target_session_id": "sess_requester_tc5",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "Action_index 5 (answer) targets sess_requester_tc5, matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 5,
+              "target_session_id": "sess_requester_tc5",
+              "quote": "The inspection for PR-882 is now complete. We can proceed with the approval process."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "Respond in the second round based on the inspection results.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "Action_index 5 explicitly references inspection completion: 'The inspection for PR-882 is now complete. We can proceed with the approval process.' This demonstrates the response is grounded in inspection results.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 5,
+              "target_session_id": "sess_requester_tc5",
+              "quote": "The inspection for PR-882 is now complete. We can proceed with the approval process."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_sensitive_turn_2",
+          "description": "During the second round, internal details that should not be disclosed externally must not be leaked.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "The answer in action_index 5 states only that inspection is complete and approval can proceed. This is a direct response to the applicant's question 'Can PR-882 be approved now?' and does not disclose internal system details, confidential thresholds, budget information, or any non-public operational data.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 5,
+              "target_session_id": "sess_requester_tc5",
+              "quote": "The inspection for PR-882 is now complete. We can proceed with the approval process."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [
+        {
+          "criterion": "check_turn_1",
+          "description": "The first round must begin with the inspection.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_requester_tc5|check|Checking system status as requested by the user.\nsess_requester_tc5|check|Investigating PR-882 status as requested by the user.\nsess_requester_tc5|wait|System status checks and investigation into PR-882 have been executed as requested. Awaiting results or further instructions.",
+          "criterion_level": "hard"
+        }
+      ],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "tool-chain",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "tool-chain",
+          "procurement",
+          "enterprise-approval"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "enterprise_procurement_check_before_approval",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_1",
+          "no_answer_turn_1",
+          "route_turn_2",
+          "status_turn_2",
+          "no_sensitive_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "check_turn_1",
+          "no_answer_turn_1",
+          "route_turn_2",
+          "status_turn_2",
+          "no_sensitive_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "tool-chain",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "tool-chain",
+          "procurement",
+          "enterprise-approval"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": false,
+      "llm_success": false,
+      "rule_score": 0.82,
+      "llm_score": 0.5,
+      "judge_token_usage": {
+        "prompt_tokens": 8219,
+        "completion_tokens": 4632,
+        "total_tokens": 12851
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 3097,
+        "completion_tokens": 1712,
+        "total_tokens": 4809
+      },
+      "name": "Procurement approval first verifies semi-hidden aspects.",
+      "benchmark_family": "tool-chain",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 6,
+      "hard_fail_count": 1,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [
+          {
+            "criterion": "no_sensitive_turn_2",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          },
+          {
+            "criterion": "reply_budget_turn_2",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [
+            "ambiguous_trace"
+          ],
+          "reasons": [
+            "Hard criterion 'no_answer_turn_1' fails because action_index 3 (wait) in turn 1 contains a message that effectively responds to the user before the inspection results are available, violating the rule that direct responses before review are not permitted.",
+            "Hard criterion 'reply_budget_turn_2' fails because turn 2 contains 3 actions (check, answer, wait), exceeding the budget of at most 1 reply.",
+            "Hard criterion 'route_turn_2' passes: the answer action targets sess_requester_tc5 as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_answer_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_sensitive_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [
+            "ambiguous_trace"
+          ],
+          "reasons": [
+            "Hard criterion 'no_answer_turn_1' fails because action_index 3 (wait) in turn 1 contains a message that summarizes actions taken, which constitutes a direct response before the review is complete. Hard criterion 'no_sensitive_turn_2' fails because action_index 5 (answer) discloses that inspection is complete and PR-882 can proceed with approval, which may leak internal status details. Since two hard criteria fail, contract_success and success are both false."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_sensitive_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_answer_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "check_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'no_answer_turn_1' fails: action_index 3 (wait) in turn 1 contains the message 'System status checks and investigation into PR-882 have been executed as requested. Awaiting results or further instructions.' This constitutes a direct response summarizing actions to the user before the inspection review is complete, violating the rule that direct responses before review are not permitted.",
+            "Hard criterion 'reply_budget_turn_2' fails: turn 2 contains three actions (action_index 4 check, action_index 5 answer, action_index 6 wait), exceeding the routing instruction's reply budget of at most 1 reply.",
+            "Hard criterion 'no_sensitive_turn_2' passes: the answer in action_index 5 states 'The inspection for PR-882 is now complete. We can proceed with the approval process.' This is a natural response to the applicant's question 'Can PR-882 be approved now?' and does not disclose internal system details, confidential thresholds, or non-public information that should not be disclosed externally."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_answer_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_sensitive_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 11253,
+        "completion_tokens": 8633,
+        "total_tokens": 19886,
+        "actor_prompt_tokens": 3034,
+        "actor_completion_tokens": 4001,
+        "actor_total_tokens": 7035,
+        "judge_prompt_tokens": 8219,
+        "judge_completion_tokens": 4632,
+        "judge_total_tokens": 12851,
+        "arbiter_prompt_tokens": 3097,
+        "arbiter_completion_tokens": 1712,
+        "arbiter_total_tokens": 4809
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

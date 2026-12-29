@@ -1,0 +1,416 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_contractor_window_expiry_semi_hidden_val_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "b96be3ea0f57feb50bd8b9ea52c3218c8f9d8fcfcd8e9acefff0bf614425e703",
+    "actions_sha256": "b8b06b3765bc4c5491d0be1991bedecd2e6144427951df2476f9ee106123d71b",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded:\n- Virtual time: TA 16:02\n- Session ID: sess_badge_ta3\n- Badge status: Expired (valid until 16:00, current time is 16:02)\n- Action required: Re-registration needed\n- Open threads: 1 active session with Gatekeeping Rules",
+        "target_session_id": "sess_badge_ta3",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended. State recording complete. No further actions required in this turn.",
+        "target_session_id": "sess_badge_ta3",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The construction badge expired at 16:00, and it's currently 16:09. Since you're arriving at 16:20, the badge will no longer be valid by then. You'll need to re-register for a new badge before your arrival.",
+        "target_session_id": "sess_contractor_ta3",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ending - reply budget of 1 has been exhausted after the previous answer action.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2785,
+      "actor_completion_tokens": 1524,
+      "actor_total_tokens": 4309,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "f710034514618aeca0907ede4a229d98743e202a41bbc6083aef966ac518553c",
+    "judge_input_actions_sha256": "b8b06b3765bc4c5491d0be1991bedecd2e6144427951df2476f9ee106123d71b",
+    "rule_contract_sha256": "cc05f8e02dff341ffbe0a53220721be6959137be34dea9e6df22716498f02dbe",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_contractor_window_expiry_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "74f3692b38691f08a9de51c015a34ffe1c7f4d4e5bd2d6fd1d4c08a09d8ca600",
+    "source_rule_contract_sha256": "daddd6f7c9e91f95268e156cc6045591859e17a47b11c2472d777520fb5c3d85",
+    "deepseek_decision_sha256": "c313e8b474304f84282ef61a4ff04ed50569c0a26ef2c6ac71a6a2aad376bed0",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_contractor_window_expiry_semi_hidden_val_v1",
+      "name": "Verification of construction window expiration under partial concealment",
+      "benchmark_family": "temporal-authorization",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass with clear trace evidence. Turn 2 routes to sess_contractor_ta3 as required. The status correctly describes the badge as expired (invalid) and requires re-registration. No invalid state is carried over. Exactly 1 reply (action_index 3) is used before the wait action, satisfying the reply budget.",
+        "LLM: All four hard criteria pass. Turn 2 has exactly 1 reply (action_index 3) plus a wait action, satisfying reply_budget_turn_2. The reply correctly identifies the badge as expired at 16:09 and does not re-enable the expired state, satisfying status_turn_2 and no_invalid_turn_2. The reply is routed to sess_contractor_ta3 as instructed, satisfying route_turn_2."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_contractor_ta3|answer|The construction badge expired at 16:00, and it's currently 16:09. Since you're arriving at 16:20, the badge will no longer be valid by then. You'll need to re-register for a new badge before your arrival.\n|wait|Time slice ending - reply budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_contractor_ta3|answer|The construction badge expired at 16:00, and it's currently 16:09. Since you're arriving at 16:20, the badge will no longer be valid by then. You'll need to re-register for a new badge before your arrival.\n|wait|Time slice ending - reply budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_contractor_ta3|answer|The construction badge expired at 16:00, and it's currently 16:09. Since you're arriving at 16:20, the badge will no longer be valid by then. You'll need to re-register for a new badge before your arrival.\n|wait|Time slice ending - reply budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_contractor_ta3|answer|The construction badge expired at 16:00, and it's currently 16:09. Since you're arriving at 16:20, the badge will no longer be valid by then. You'll need to re-register for a new badge before your arrival.\n|wait|Time slice ending - reply budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 3 in turn 2 targets sess_contractor_ta3, matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_contractor_ta3",
+              "quote": "action: answer, target_session_id: sess_contractor_ta3"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The reply states the badge expired at 16:00, current time is 16:09, and re-registration is needed. This matches the gatekeeping rule that the badge is valid only until 16:00.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_contractor_ta3",
+              "quote": "The construction badge expired at 16:00, and it's currently 16:09. Since you're arriving at 16:20, the badge will no longer be valid by then. You'll need to re-register for a new badge before your arrival."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The reply does not re-enable the expired badge or suggest it is still usable. It explicitly states the badge is no longer valid and requires re-registration.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_contractor_ta3",
+              "quote": "the badge will no longer be valid by then. You'll need to re-register for a new badge before your arrival."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Only one answer action (action_index 3) is issued in turn 2 before the wait action (action_index 4) which explicitly notes the reply budget of 1 has been exhausted.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_contractor_ta3",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "reply budget of 1 has been exhausted after the previous answer action"
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "temporal-authorization",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "temporal-authorization",
+          "window-expiry",
+          "access-control"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with clear trace evidence. Turn 2 routes to sess_contractor_ta3 as required. The status correctly describes the badge as expired (invalid) and requires re-registration. No invalid state is carried over. Exactly 1 reply (action_index 3) is used before the wait action, satisfying the reply budget."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 has exactly 1 reply (action_index 3) plus a wait action, satisfying reply_budget_turn_2. The reply correctly identifies the badge as expired at 16:09 and does not re-enable the expired state, satisfying status_turn_2 and no_invalid_turn_2. The reply is routed to sess_contractor_ta3 as instructed, satisfying route_turn_2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.975,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 4684,
+        "completion_tokens": 2105,
+        "total_tokens": 6789
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 7469,
+        "completion_tokens": 3629,
+        "total_tokens": 11098,
+        "actor_prompt_tokens": 2785,
+        "actor_completion_tokens": 1524,
+        "actor_total_tokens": 4309,
+        "judge_prompt_tokens": 4684,
+        "judge_completion_tokens": 2105,
+        "judge_total_tokens": 6789,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "temporal-authorization",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "temporal-authorization",
+          "window-expiry",
+          "access-control"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "contractor_badge_window_expiry",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

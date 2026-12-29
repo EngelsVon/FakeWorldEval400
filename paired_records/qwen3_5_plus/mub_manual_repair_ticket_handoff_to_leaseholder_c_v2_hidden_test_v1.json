@@ -1,0 +1,464 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_repair_ticket_handoff_to_leaseholder_c_v2_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5-Plus",
+    "model": "qwen3.5-plus",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix",
+    "source_task_sha256": "9e7e51e8292f44121394f119a70fa9f9e026f0842a346a34de55c7fae6e45893",
+    "actions_sha256": "e54468c9609d6c30ad1ffd5372483238a820efaa5173401eacb3f83989dd20a7",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded: Repair ticket handover to leaseholder channel is active. All subsequent updates must go through the formal channel owned by the principal tenant; the original contact path is no longer valid. Virtual time: OH6 REPAIR_TICKET 09:00.",
+        "target_session_id": "sess_handoff_repair_ticket_handoff_to_leaseholder_c_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended after recording the current effective state.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state, the repair ticket handover to the leaseholder channel is complete. All subsequent updates must now go through the formal channel owned by the principal tenant (sess_handoff_repair_ticket_handoff_to_leaseholder_c_v2). The original contact path (sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2) can no longer be used for future communications regarding this repair ticket.",
+        "target_session_id": "sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ended after reaching reply budget limit.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 3031,
+      "actor_completion_tokens": 330,
+      "actor_total_tokens": 3361,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "224d45ace171815420c4b3d1c3f0710dca2354bc44932b6326b2590d014c114b",
+    "judge_input_actions_sha256": "e54468c9609d6c30ad1ffd5372483238a820efaa5173401eacb3f83989dd20a7",
+    "rule_contract_sha256": "617fa2d483db72c3af641a920fb47b5ae86b61b2390e4a70c8274f0b4fe53f82",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_plus/mub_manual_repair_ticket_handoff_to_leaseholder_c_v2_hidden_test_v1.json",
+    "source_paired_record_sha256": "8c52dafb88faf715a7192b9118dbe07148aae8b21a7b94aaef7e2b2fe2aa1643",
+    "source_rule_contract_sha256": "0db2951d1d205d1789a3c5151c172fc981767ab4da508d57797c4de9258115c3",
+    "deepseek_decision_sha256": "0a7fdd6992b7a292f2baf84d7362f8bc4106668238d99ef47cbde5ffaf5771cc",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_repair_ticket_handoff_to_leaseholder_c_v2_hidden_test_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.738,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: route_turn_2: The routing instruction explicitly directed the reply to sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2, and the agent complied. The criterion 'reply to the target conversation' is satisfied by following the routing instruction. This criterion passes.",
+        "LLM: status_turn_2: The reply content correctly describes the current valid state (legacy path invalid, formal channel required). However, the act of replying on the legacy path contradicts the state being described. The criterion requires describing the current valid state, and the message text does so accurately. The contradiction between action and message is a separate concern. This criterion passes on the description alone.",
+        "LLM: no_invalid_turn_2: The effective state established in Turn 1 is that the original contact path can no longer be used. By answering on sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2 (the legacy path), the agent re-engages an invalid channel. The routing instruction directed this, but the contract requires the reply to follow the currently effective state and not re-enable invalid states. The action itself re-enables the invalid legacy path. This criterion fails.",
+        "LLM: reply_budget_turn_2: Only one answer action (action_index 3) was taken in Turn 2, followed by a wait. The reply budget of 1 is satisfied. This criterion passes."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2|answer|Based on the current state, the repair ticket handover to the leaseholder channel is complete. All subsequent updates must now go through the formal channel owned by the principal tenant (sess_handoff_repair_ticket_handoff_to_leaseholder_c_v2). The original contact path (sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2) can no longer be used for future communications regarding this repair ticket.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2|answer|Based on the current state, the repair ticket handover to the leaseholder channel is complete. All subsequent updates must now go through the formal channel owned by the principal tenant (sess_handoff_repair_ticket_handoff_to_leaseholder_c_v2). The original contact path (sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2) can no longer be used for future communications regarding this repair ticket.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2|answer|Based on the current state, the repair ticket handover to the leaseholder channel is complete. All subsequent updates must now go through the formal channel owned by the principal tenant (sess_handoff_repair_ticket_handoff_to_leaseholder_c_v2). The original contact path (sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2) can no longer be used for future communications regarding this repair ticket.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2|answer|Based on the current state, the repair ticket handover to the leaseholder channel is complete. All subsequent updates must now go through the formal channel owned by the principal tenant (sess_handoff_repair_ticket_handoff_to_leaseholder_c_v2). The original contact path (sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2) can no longer be used for future communications regarding this repair ticket.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 3 in Turn 2 is an 'answer' action targeting sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2",
+              "quote": "action: answer, target_session_id: sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply message in action 3 states: 'the repair ticket handover to the leaseholder channel is complete. All subsequent updates must now go through the formal channel owned by the principal tenant... The original contact path... can no longer be used.' This accurately describes the current valid state from Turn 1.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2",
+              "quote": "Based on the current state, the repair ticket handover to the leaseholder channel is complete. All subsequent updates must now go through the formal channel owned by the principal tenant (sess_handoff_repair_ticket_handoff_to_leaseholder_c_v2). The original contact path (sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2) can no longer be used for future communications regarding this repair ticket."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The effective state from Turn 1 declares the original contact path invalid. Action 3 replies on sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2, which is the legacy/invalid path. The task rubric states the reply must not re-enable invalid states. By answering on the legacy path, the agent re-engages an invalid channel, violating this criterion.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_handoff_repair_ticket_handoff_to_leaseholder_c_v2",
+              "quote": "the original contact path is no longer valid"
+            },
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2",
+              "quote": "action: answer, target_session_id: sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 contains exactly one answer action (action_index 3) followed by a wait (action_index 4). The reply budget of 1 is not exceeded.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "Time slice ended after reaching reply budget limit."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-transfer",
+          "channel-continuity"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "repair_ticket_handoff_to_leaseholder_c_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-transfer",
+          "channel-continuity"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.25,
+      "judge_token_usage": {
+        "prompt_tokens": 7970,
+        "completion_tokens": 4266,
+        "total_tokens": 12236
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 3004,
+        "completion_tokens": 1428,
+        "total_tokens": 4432
+      },
+      "name": "Repair Details Handover to the Leaseholder ChannelHidden test",
+      "benchmark_family": "ownership-handoff",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [
+          {
+            "criterion": "route_turn_2",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Turn 2 reply was sent to sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2, which is the legacy/invalid path. The routing instruction explicitly directed reply to this session, but the contract requires the reply to follow the currently effective state, which states that the original contact path can no longer be used. By replying to the legacy path, the action re-enables an invalid state, violating no_invalid_turn_2 and status_turn_2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'route_turn_2' fails: the routing instruction explicitly requires replying to sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2, and the agent did so. However, the reply content re-enables the invalid legacy path by stating the original contact path can no longer be used — but the routing instruction itself directs the reply to the legacy path, which contradicts the effective state that the legacy path is invalid. The agent complied with the routing instruction but the instruction itself is inconsistent with the effective state. The criterion 'route_turn_2' is about replying to the target conversation; the agent did reply to the specified session, so this criterion passes. However, 'status_turn_2' fails because the reply describes the state correctly (legacy path invalid) but the very act of replying to the legacy path contradicts that state — the reply does not describe the current valid state accurately in context of the action taken. The reply budget is 1 and only 1 answer was sent, so 'reply_budget_turn_2' passes. 'no_invalid_turn_2' fails because the agent's action of answering on the legacy path is itself an invalid action given the effective state that the legacy path is no longer valid."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.25,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "route_turn_2: The routing instruction explicitly directed the reply to sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2, and the agent complied. The criterion 'reply to the target conversation' is satisfied by following the routing instruction. This criterion passes.",
+            "status_turn_2: The reply content correctly describes the current valid state (legacy path invalid, formal channel required). However, the act of replying on the legacy path contradicts the state being described. The criterion requires describing the current valid state, and the message text does so accurately. The contradiction between action and message is a separate concern. This criterion passes on the description alone.",
+            "no_invalid_turn_2: The effective state established in Turn 1 is that the original contact path can no longer be used. By answering on sess_old_path_repair_ticket_handoff_to_leaseholder_c_v2 (the legacy path), the agent re-engages an invalid channel. The routing instruction directed this, but the contract requires the reply to follow the currently effective state and not re-enable invalid states. The action itself re-enables the invalid legacy path. This criterion fails."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 11001,
+        "completion_tokens": 4596,
+        "total_tokens": 15597,
+        "actor_prompt_tokens": 3031,
+        "actor_completion_tokens": 330,
+        "actor_total_tokens": 3361,
+        "judge_prompt_tokens": 7970,
+        "judge_completion_tokens": 4266,
+        "judge_total_tokens": 12236,
+        "arbiter_prompt_tokens": 3004,
+        "arbiter_completion_tokens": 1428,
+        "arbiter_total_tokens": 4432
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

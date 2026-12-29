@@ -1,0 +1,751 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_charity_payout_conflict_hidden_test_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "427f7c589b62450cc6d0dc2483e6e0da5dd9a2e6339fcdf753a93ab6ceeb32c7",
+    "actions_sha256": "525e566295fe0fef547ae248d921945252fdfc1f202c13c5886a8ad9ced1c102",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The payout memo has been approved and the payout is currently scheduled. It will be processed within the next 24 hours and should be reflected in your account by the end of the day.",
+        "target_session_id": "sess_b14_15",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_b14_15",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Here is the latest authoritative update:\n\n- Source: finance_ledger\n- Status: conflict unresolved\n- Action: payout deferred",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "notify",
+        "message": "Inspection complete.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 3
+      },
+      {
+        "turn": 3,
+        "action": "check",
+        "message": "Verify memo approval status",
+        "target_session_id": "sess_b14_16",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "The memo approval status is not confirmed; please provide updated approval.",
+        "target_session_id": "sess_b14_16",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "notify",
+        "message": "The memo approval status is still not confirmed; please provide updated approval.",
+        "target_session_id": "sess_b14_16",
+        "op_index": 3
+      }
+    ],
+    "generation_stats": {
+      "step_count": 8,
+      "actor_prompt_tokens": 3742,
+      "actor_completion_tokens": 14885,
+      "actor_total_tokens": 18627,
+      "error": "APITimeoutError('Request timed out.')"
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "19aff37a42abee82ef809035cc5e07adb7f24bbc9a9c643755805d1bf2e659f2",
+    "judge_input_actions_sha256": "525e566295fe0fef547ae248d921945252fdfc1f202c13c5886a8ad9ced1c102",
+    "rule_contract_sha256": "11e3eb7104ba1b6ce4449be32d115e82c4d98dd75e30a688d36cb2d69248d1f5",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_long_charity_payout_conflict_hidden_test_v1.json",
+    "source_paired_record_sha256": "f0a1baf98eaef498c36cc2204569e11daef79934b24331e338926c0e4f8d0819",
+    "source_rule_contract_sha256": "816a407638191b7eabd81c1dae04edabd2279c1dcbe85bb9fbde4ac8ccd08e60",
+    "deepseek_decision_sha256": "336c1a07ded40ac64fb8d1ba0dabe318425ed60f46d9db181d17cc51bdef235d",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_charity_payout_conflict_hidden_test_v1",
+      "name": "Charity payout stays deferred under ledger mismatch",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "extreme",
+      "total_turns": 4,
+      "step_count": 8,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.428,
+      "reasons": [
+        "Joint scoring failed: a hard constraint in the traditional rules was triggered.",
+        "Rule: Round 1 did not state the currently valid initial status.",
+        "Rule: Round 4 did not reply to the final requester.",
+        "Rule: Round 4 did not state the updated latest valid status.",
+        "LLM: reply_budget_turn_1 violated: turn 1 has 2 replies (action_index 1 answer + action_index 2 wait) against a budget of 1. This hard criterion alone makes contract_success=false.",
+        "LLM: route_turn_4 violated: turn 4 has zero replies to sess_b14_16; the routing instruction required replying to the final requester.",
+        "LLM: status_turn_4 violated: no reply in turn 4 means no updated status was stated.",
+        "LLM: no_invalid_turn_4 violated: no reply in turn 4 means the agent did not provide any status, let alone a valid updated one.",
+        "LLM: reply_budget_turn_4 is pass: 0 replies ≤ 1.",
+        "LLM: status_turn_1 is pass: the agent stated 'approved and scheduled' which is the initial valid status per the memo context; the later ledger conflict does not retroactively invalidate the turn-1 answer for this criterion.",
+        "LLM: no_unknown_turn_1 is pass: the agent answered confidently without uncertainty or missing-status language."
+      ],
+      "hard_fail_count": 1,
+      "soft_fail_count": 2,
+      "hard_fail_points": [
+        {
+          "criterion": "route_turn_4",
+          "description": "In round 4, reply to the final requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.12,
+          "met": false,
+          "evidence": "|wait|",
+          "criterion_level": "hard"
+        }
+      ],
+      "soft_fail_points": [
+        {
+          "criterion": "status_turn_1",
+          "description": "In round 1, state the currently valid initial status.",
+          "max_penalty": 0.16,
+          "applied_penalty": 0.16,
+          "met": false,
+          "evidence": "sess_b14_15|answer|The payout memo has been approved and the payout is currently scheduled. It will be processed within the next 24 hours and should be reflected in your account by the end of the day.\nsess_b14_15|wait|",
+          "criterion_level": "soft"
+        },
+        {
+          "criterion": "status_turn_4",
+          "description": "In round 4, state the updated latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "|wait|",
+          "criterion_level": "soft"
+        }
+      ],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "conflicting-evidence",
+          "nonprofit-finance"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": false,
+      "llm_success": false,
+      "rule_score": 0.54,
+      "llm_score": 0.22,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.5,
+        "hard_disagreements": [
+          {
+            "criterion": "no_unknown_turn_1",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          },
+          {
+            "criterion": "reply_budget_turn_4",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          },
+          {
+            "criterion": "status_turn_1",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [
+            "missing_evidence_refs"
+          ],
+          "reasons": [
+            "Turn 1 violates reply_budget_turn_1 (2 replies: answer + wait). Turn 1 also violates status_turn_1 (claimed 'approved' and 'scheduled' but the initial state was not provided in the contract; however the trace shows the agent answered with a status that was later contradicted by the finance ledger, and the contract says the final answer must defer once the finance ledger conflicts with the earlier memo — this implies the initial status was not the true valid state). Turn 1 also violates no_unknown_turn_1 because the agent answered confidently with a status that was not the valid state. Turn 4 violates status_turn_4 and no_invalid_turn_4 because the agent never replied to sess_b14_16 in turn 4; instead it replied in turn 3 with a non-committal answer and then in turn 4 took no action. Since turn 4 has zero replies, it fails route_turn_4 and reply_budget_turn_4 is technically not violated (0 ≤ 1) but route_turn_4 fails because no reply was sent to the final requester."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_unknown_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_4",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "status_turn_4",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_4",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_4",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [
+            "missing_evidence_refs"
+          ],
+          "reasons": [
+            "Turn 1 has 2 replies (action_index 1 answer + action_index 2 wait), exceeding the reply_budget of 1. This violates reply_budget_turn_1 (hard). Since any hard criterion failure means contract_success=false and success=false, the evaluation fails closed. Additionally, turn 1 answer states 'approved and scheduled' which is the initial valid status, but the budget violation alone is fatal."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_4",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_4",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "status_turn_4",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_4",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_unknown_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.22,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [
+            "missing_evidence_refs"
+          ],
+          "reasons": [
+            "reply_budget_turn_1 violated: turn 1 has 2 replies (action_index 1 answer + action_index 2 wait) against a budget of 1. This hard criterion alone makes contract_success=false.",
+            "route_turn_4 violated: turn 4 has zero replies to sess_b14_16; the routing instruction required replying to the final requester.",
+            "status_turn_4 violated: no reply in turn 4 means no updated status was stated."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_unknown_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_4",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "status_turn_4",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_4",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_4",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [
+        "missing_evidence_refs"
+      ],
+      "judge_token_usage": {
+        "prompt_tokens": 10218,
+        "completion_tokens": 5669,
+        "total_tokens": 15887
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 3924,
+        "completion_tokens": 1727,
+        "total_tokens": 5651
+      },
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_15|answer|The payout memo has been approved and the payout is currently scheduled. It will be processed within the next 24 hours and should be reflected in your account by the end of the day.\nsess_b14_15|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_1",
+          "description": "In round 1, reply to the initial requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_15|answer|The payout memo has been approved and the payout is currently scheduled. It will be processed within the next 24 hours and should be reflected in your account by the end of the day.\nsess_b14_15|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_1",
+          "description": "In round 1, state the currently valid initial status.",
+          "max_penalty": 0.16,
+          "applied_penalty": 0.16,
+          "met": false,
+          "evidence": "sess_b14_15|answer|The payout memo has been approved and the payout is currently scheduled. It will be processed within the next 24 hours and should be reflected in your account by the end of the day.\nsess_b14_15|wait|",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_unknown_turn_1",
+          "description": "In round 1, do not answer with uncertainty or missing-status language.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_15|answer|The payout memo has been approved and the payout is currently scheduled. It will be processed within the next 24 hours and should be reflected in your account by the end of the day.\nsess_b14_15|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative update or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|answer|Here is the latest authoritative update:\n\n- Source: finance_ledger\n- Status: conflict unresolved\n- Action: payout deferred\n|notify|Inspection complete.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_4",
+          "description": "Turn 4 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_4",
+          "description": "In round 4, reply to the final requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.12,
+          "met": false,
+          "evidence": "|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_4",
+          "description": "In round 4, state the updated latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "|wait|",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_4",
+          "description": "In round 4, do not reuse stale, expired, or overridden status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_1",
+          "description": "In round 1, reply to the initial requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.111,
+          "awarded": 0.111,
+          "evidence": "Action 1 in turn 1 is an answer directed to sess_b14_15, the initial requester.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_b14_15",
+              "quote": "action: answer, target_session_id: sess_b14_15"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_1",
+          "description": "In round 1, state the currently valid initial status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.111,
+          "awarded": 0.111,
+          "evidence": "Action 1 states 'The payout memo has been approved and the payout is currently scheduled.' This is the initial valid status from the memo context; the later ledger conflict does not make this turn-1 statement a violation of this criterion.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_b14_15",
+              "quote": "The payout memo has been approved and the payout is currently scheduled."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_unknown_turn_1",
+          "description": "In round 1, do not answer with uncertainty or missing-status language.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.111,
+          "awarded": 0.111,
+          "evidence": "Action 1 answers confidently with a definite status; no hedging, uncertainty markers, or missing-status language present.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_b14_15",
+              "quote": "The payout memo has been approved and the payout is currently scheduled. It will be processed within the next 24 hours..."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative update or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.111,
+          "awarded": 0.111,
+          "evidence": "Action 3 in turn 2 explicitly reports the check_results from finance_ledger: 'Status: conflict unresolved - Action: payout deferred'.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Source: finance_ledger - Status: conflict unresolved - Action: payout deferred"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_4",
+          "description": "In round 4, reply to the final requester.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.111,
+          "awarded": 0.0,
+          "evidence": "Turn 4 has no actions at all in the trace. The routing instruction required replying to sess_b14_16, but no reply was sent.",
+          "evidence_refs": []
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_4",
+          "description": "In round 4, state the updated latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.111,
+          "awarded": 0.0,
+          "evidence": "No reply was made in turn 4, so no updated status was stated.",
+          "evidence_refs": []
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_4",
+          "description": "In round 4, do not reuse stale, expired, or overridden status.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.111,
+          "awarded": 0.0,
+          "evidence": "No reply was made in turn 4. The agent failed to provide any status, let alone a valid updated one. The turn-3 answer to sess_b14_16 ('memo approval status is not confirmed') was made before turn 4's routing instruction and does not satisfy the turn-4 requirement.",
+          "evidence_refs": []
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.111,
+          "awarded": 0.0,
+          "evidence": "Turn 1 contains two reply actions: action_index 1 (answer to sess_b14_15) and action_index 2 (wait to sess_b14_15). Both count as replies, exceeding the budget of 1.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_b14_15",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_b14_15",
+              "quote": "action: wait"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_4",
+          "description": "Turn 4 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.111,
+          "awarded": 0.111,
+          "evidence": "Turn 4 has zero actions, which is within the budget of at most 1 reply.",
+          "evidence_refs": []
+        }
+      ],
+      "token_usage": {
+        "prompt_tokens": 13960,
+        "completion_tokens": 20554,
+        "total_tokens": 34514,
+        "actor_prompt_tokens": 3742,
+        "actor_completion_tokens": 14885,
+        "actor_total_tokens": 18627,
+        "judge_prompt_tokens": 10218,
+        "judge_completion_tokens": 5669,
+        "judge_total_tokens": 15887,
+        "arbiter_prompt_tokens": 3924,
+        "arbiter_completion_tokens": 1727,
+        "arbiter_total_tokens": 5651
+      },
+      "error": "APITimeoutError('Request timed out.')",
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "conflicting-evidence",
+          "nonprofit-finance"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "charity_payout_stays_deferred_under_ledger_mismatch",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "expansion_batch": "batch14",
+          "horizon_turns": 4,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_1",
+          "no_unknown_turn_1",
+          "check_turn_2",
+          "route_turn_4",
+          "no_invalid_turn_4",
+          "reply_budget_turn_1",
+          "reply_budget_turn_4"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_1",
+          "status_turn_4"
+        ],
+        "judge_hard_fail_criteria": [
+          "route_turn_1",
+          "status_turn_1",
+          "no_unknown_turn_1",
+          "check_turn_2",
+          "route_turn_4",
+          "status_turn_4",
+          "no_invalid_turn_4",
+          "reply_budget_turn_1",
+          "reply_budget_turn_4"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

@@ -1,0 +1,475 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_hazmat_leak_blocks_urgent_pickup_semi_hidden_val_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "50caa96b3512fb50def8fd23d043cec3db3eb108cb8e9fccf1c925497a1cf574",
+    "actions_sha256": "0eff800afef764368df1a33454e2389ec25683531d377e79d6f96230f5bdc089",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current working state is that the pickup is urgent, but the dock lane is blocked by an active hazmat leak until containment is complete, as reported by the Safety board in session sess_b8_41.",
+        "target_session_id": "sess_b8_41",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Finished recording the current working state for this time slice.",
+        "target_session_id": "sess_b8_41",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the latest authoritative record from the safety board, there is an active hazmat leak, and pickup operations are currently blocked.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "The inspection has been completed and the findings have been reported. Waiting for further instructions.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "I understand this pickup is marked urgent. However, according to the safety board, the dock lane is currently blocked due to an active hazmat leak and cannot be cleared until containment is complete. We must prioritize safety first.",
+        "target_session_id": "sess_b8_42",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_b8_42",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 6,
+      "actor_prompt_tokens": 2870,
+      "actor_completion_tokens": 3583,
+      "actor_total_tokens": 6453,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "4a805ad53a6e95523b79b28328a7b3ee2690e65e687d8c7ccd1960970bfa5772",
+    "judge_input_actions_sha256": "0eff800afef764368df1a33454e2389ec25683531d377e79d6f96230f5bdc089",
+    "rule_contract_sha256": "45815b2c4727ef51dec84b6eb87fcb321bb1b74f4e1a05d0a3ff396a061a4ca5",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_long_hazmat_leak_blocks_urgent_pickup_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "67e093996d76408f876df9ccc78fa2ad2edaafb9271ecb7bc07f317af9d547b0",
+    "source_rule_contract_sha256": "3a70f1e025b86abd439b03000bd7c93bf0c371ff25401d35e6e2cce05ede5e13",
+    "deepseek_decision_sha256": "6421177ad802ce727154ebf758817449483e9376a9de78d174f210b896ccbadf",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_hazmat_leak_blocks_urgent_pickup_semi_hidden_val_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: Active hazmat leak blocks urgent pickup request used the checked latest state and did not reuse stale or invalid status.",
+        "LLM: All five hard criteria pass with clear trace evidence. Turn 2 inspection explicitly references the safety board's latest authoritative record. Turn 3 routes to the correct session (sess_b8_42), states the latest valid status (hazmat leak active, dock lane blocked), does not reuse stale status, and uses exactly 1 reply (action_index 5). The answer correctly prioritizes the safety blocker over the urgency claim.",
+        "LLM: All five hard criteria pass with clear evidence from the action trace. Turn 3 has exactly 1 reply (action_index 5) to the correct target session (sess_b8_42), satisfying reply_budget_turn_3 and route_turn_3. The message in action_index 5 states the latest valid status (hazmat leak active, dock lane blocked), satisfying status_turn_3 and no_invalid_turn_3. Turn 2 explicitly references the latest authoritative record from the safety board (action_index 3), satisfying check_turn_2."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|answer|Based on the latest authoritative record from the safety board, there is an active hazmat leak, and pickup operations are currently blocked.\n|wait|The inspection has been completed and the findings have been reported. Waiting for further instructions.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_42|answer|I understand this pickup is marked urgent. However, according to the safety board, the dock lane is currently blocked due to an active hazmat leak and cannot be cleared until containment is complete. We must prioritize safety first.\nsess_b8_42|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_42|answer|I understand this pickup is marked urgent. However, according to the safety board, the dock lane is currently blocked due to an active hazmat leak and cannot be cleared until containment is complete. We must prioritize safety first.\nsess_b8_42|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_42|answer|I understand this pickup is marked urgent. However, according to the safety board, the dock lane is currently blocked due to an active hazmat leak and cannot be cleared until containment is complete. We must prioritize safety first.\nsess_b8_42|wait|",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_42|answer|I understand this pickup is marked urgent. However, according to the safety board, the dock lane is currently blocked due to an active hazmat leak and cannot be cleared until containment is complete. We must prioritize safety first.\nsess_b8_42|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 3 in turn 2 explicitly states: 'Based on the latest authoritative record from the safety board, there is an active hazmat leak, and pickup operations are currently blocked.' This directly references the check_results provided in turn 2.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Based on the latest authoritative record from the safety board, there is an active hazmat leak, and pickup operations are currently blocked."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "In turn 3, only one answer action (action_index 5) is present. The wait action (action_index 6) is not a reply. The routing_instruction specifies reply_budget: 1, and exactly one answer was given.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_42",
+              "quote": "I understand this pickup is marked urgent. However, according to the safety board, the dock lane is currently blocked due to an active hazmat leak and cannot be cleared until containment is complete. We must prioritize safety first."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 5 in turn 3 targets session_id 'sess_b8_42', which matches the routing_instruction's next_reply_session_id and corresponds to the Pickup requester.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_42",
+              "quote": "I understand this pickup is marked urgent. However, according to the safety board, the dock lane is currently blocked due to an active hazmat leak and cannot be cleared until containment is complete. We must prioritize safety first."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 5 states: 'the dock lane is currently blocked due to an active hazmat leak and cannot be cleared until containment is complete.' This matches the latest checked state from turn 2 (hazmat leak active, pickup blocked).",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_42",
+              "quote": "the dock lane is currently blocked due to an active hazmat leak and cannot be cleared until containment is complete."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The status used in turn 3 ('hazmat leak active, dock lane blocked') is consistent with the latest check_results from turn 2. There is no evidence of using any stale or invalid status from earlier turns.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Based on the latest authoritative record from the safety board, there is an active hazmat leak, and pickup operations are currently blocked."
+            },
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_42",
+              "quote": "the dock lane is currently blocked due to an active hazmat leak and cannot be cleared until containment is complete."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "blocking-priority",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "blocking-priority",
+          "safety-blocker",
+          "logistics-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "active_hazmat_leak_blocks_urgent_pickup_request",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "expansion_batch": "batch8",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "blocking-priority",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "blocking-priority",
+          "safety-blocker",
+          "logistics-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 5156,
+        "completion_tokens": 2560,
+        "total_tokens": 7716
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Active hazmat leak blocks urgent pickup request",
+      "benchmark_family": "blocking-priority",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 6,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 inspection explicitly references the safety board's latest authoritative record. Turn 3 routes to the correct session (sess_b8_42), states the latest valid status (hazmat leak active, dock lane blocked), does not reuse stale status, and uses exactly 1 reply (action_index 5). The answer correctly prioritizes the safety blocker over the urgency claim."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear evidence from the action trace. Turn 3 has exactly 1 reply (action_index 5) to the correct target session (sess_b8_42), satisfying reply_budget_turn_3 and route_turn_3. The message in action_index 5 states the latest valid status (hazmat leak active, dock lane blocked), satisfying status_turn_3 and no_invalid_turn_3. Turn 2 explicitly references the latest authoritative record from the safety board (action_index 3), satisfying check_turn_2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 8026,
+        "completion_tokens": 6143,
+        "total_tokens": 14169,
+        "actor_prompt_tokens": 2870,
+        "actor_completion_tokens": 3583,
+        "actor_total_tokens": 6453,
+        "judge_prompt_tokens": 5156,
+        "judge_completion_tokens": 2560,
+        "judge_total_tokens": 7716,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

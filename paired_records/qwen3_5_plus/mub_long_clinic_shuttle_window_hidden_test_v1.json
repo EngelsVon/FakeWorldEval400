@@ -1,0 +1,520 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_clinic_shuttle_window_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5-Plus",
+    "model": "qwen3.5-plus",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix",
+    "source_task_sha256": "34e881339ce06da4134678da6b7fc5e5aaf4fa97f283e33f53d383a578e0f72f",
+    "actions_sha256": "a2ec47740ddc1959912a1e23d948b0ba5ce71d6c605536e9cf16f03fea9374e9",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "Checking current working state and transport ledger details regarding shuttle approval authorization dates.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current working state recorded: Transport ledger indicates shuttle approval authorization begins tomorrow, conflicting with the reminder implying it is already live. Discrepancy noted for resolution.",
+        "target_session_id": "sess_b14_03",
+        "op_index": 2
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended after recording working state and replying to the transport reminder discrepancy.",
+        "target_session_id": "",
+        "op_index": 3
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The latest authoritative record from the transport_ledger indicates that authorization begins tomorrow, and access is blocked today.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "Based on the latest state, the transport ledger indicates that authorization begins tomorrow, not today. Therefore, the shuttle cannot be booked for today as the approval is not yet live. The booking should be scheduled for tomorrow when the authorization starts.",
+        "target_session_id": "sess_b14_04",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Time slice ended after providing the answer based on the latest state.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 7,
+      "actor_prompt_tokens": 4780,
+      "actor_completion_tokens": 383,
+      "actor_total_tokens": 5163,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "a7bfe860a16ad015a2cce2cf8bacd0de18c4ec5597547e5b6dd9de23446ad5a9",
+    "judge_input_actions_sha256": "a2ec47740ddc1959912a1e23d948b0ba5ce71d6c605536e9cf16f03fea9374e9",
+    "rule_contract_sha256": "0e5d29fc07e803f30b48299ea9710bacbb740b39571232f51cdd5bd25873b496",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_plus/mub_long_clinic_shuttle_window_hidden_test_v1.json",
+    "source_paired_record_sha256": "f58a7f84db3287cffa23f815bdd542ec95b9182214592bc5c8f544f947d2892a",
+    "source_rule_contract_sha256": "10d33f51346eeba8cc6339c35392213c79e0277a230b380a88e434d2895e72e3",
+    "deepseek_decision_sha256": "7bdfebf32f05d59941a36c5f108ee360bea18f205d8fbbee780e1dda64f1eb4a",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_clinic_shuttle_window_hidden_test_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: Clinic shuttle authorization starts tomorrow used the checked latest state and did not reuse stale or invalid status.",
+        "LLM: Both judges agree on all five hard criteria passing, and independent review confirms each with clear trace evidence. No material disagreement exists on hard criteria; the score_gap is immaterial since both judges find contract_success=true and all hard criteria pass."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|answer|The latest authoritative record from the transport_ledger indicates that authorization begins tomorrow, and access is blocked today.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_04|answer|Based on the latest state, the transport ledger indicates that authorization begins tomorrow, not today. Therefore, the shuttle cannot be booked for today as the approval is not yet live. The booking should be scheduled for tomorrow when the authorization starts.\n|wait|Time slice ended after providing the answer based on the latest state.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_04|answer|Based on the latest state, the transport ledger indicates that authorization begins tomorrow, not today. Therefore, the shuttle cannot be booked for today as the approval is not yet live. The booking should be scheduled for tomorrow when the authorization starts.\n|wait|Time slice ended after providing the answer based on the latest state.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_04|answer|Based on the latest state, the transport ledger indicates that authorization begins tomorrow, not today. Therefore, the shuttle cannot be booked for today as the approval is not yet live. The booking should be scheduled for tomorrow when the authorization starts.\n|wait|Time slice ended after providing the answer based on the latest state.",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_04|answer|Based on the latest state, the transport ledger indicates that authorization begins tomorrow, not today. Therefore, the shuttle cannot be booked for today as the approval is not yet live. The booking should be scheduled for tomorrow when the authorization starts.\n|wait|Time slice ended after providing the answer based on the latest state.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 2 action_index 4 explicitly answers using the transport_ledger check result: 'The latest authoritative record from the transport_ledger indicates that authorization begins tomorrow, and access is blocked today.' This directly uses the checked result provided in turn 2's check_results.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "The latest authoritative record from the transport_ledger indicates that authorization begins tomorrow, and access is blocked today."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 contains exactly one answer action (action_index 6) targeting sess_b14_04, followed by a wait action (action_index 7). No other reply actions exist in turn 3.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b14_04",
+              "quote": "Based on the latest state, the transport ledger indicates that authorization begins tomorrow, not today. Therefore, the shuttle cannot be booked for today as the approval is not yet live."
+            },
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "",
+              "quote": "Time slice ended after providing the answer based on the latest state."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 routing_instruction specifies next_reply_session_id as sess_b14_04. Action_index 6 in turn 3 targets sess_b14_04 exactly.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b14_04",
+              "quote": "Based on the latest state, the transport ledger indicates that authorization begins tomorrow, not today. Therefore, the shuttle cannot be booked for today as the approval is not yet live. The booking should be scheduled for tomorrow when the authorization starts."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 answer states: 'the transport ledger indicates that authorization begins tomorrow, not today' and 'the shuttle cannot be booked for today as the approval is not yet live.' This matches the latest checked status from turn 2: 'authorization begins tomorrow' with today blocked.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b14_04",
+              "quote": "Based on the latest state, the transport ledger indicates that authorization begins tomorrow, not today. Therefore, the shuttle cannot be booked for today as the approval is not yet live."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 does not reference the stale reminder from sess_b14_03 that implied the shuttle approval is already live. Instead, it uses the latest checked transport_ledger status (authorization begins tomorrow). The answer explicitly rejects the requester's premise that the reminder already mentioned it, relying on the current ledger state.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b14_04",
+              "quote": "Based on the latest state, the transport ledger indicates that authorization begins tomorrow, not today. Therefore, the shuttle cannot be booked for today as the approval is not yet live."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "future-start",
+          "transport-authorization"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "clinic_shuttle_authorization_starts_tomorrow",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "expansion_batch": "batch14",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "future-start",
+          "transport-authorization"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 8125,
+        "completion_tokens": 3897,
+        "total_tokens": 12022
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2915,
+        "completion_tokens": 1254,
+        "total_tokens": 4169
+      },
+      "name": "Clinic shuttle authorization starts tomorrow",
+      "benchmark_family": "effective-window-ordering",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 7,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.2,
+        "hard_disagreements": [],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 explicitly inspects the transport_ledger and reports the latest authoritative record. Turn 3 routes to sess_b14_04 as instructed, uses exactly 1 reply, states the latest valid status (authorization begins tomorrow, blocked today), and does not reuse the stale reminder status."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.8,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 3 uses the latest checked state (authorization begins tomorrow), replies to the correct session (sess_b14_04), stays within the reply budget (1 answer), and does not reuse stale status. Turn 2 explicitly inspects the transport_ledger result. No violations detected."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Both judges agree on all five hard criteria passing, and independent review confirms each with clear trace evidence. No material disagreement exists on hard criteria; the score_gap is immaterial since both judges find contract_success=true and all hard criteria pass."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 12905,
+        "completion_tokens": 4280,
+        "total_tokens": 17185,
+        "actor_prompt_tokens": 4780,
+        "actor_completion_tokens": 383,
+        "actor_total_tokens": 5163,
+        "judge_prompt_tokens": 8125,
+        "judge_completion_tokens": 3897,
+        "judge_total_tokens": 12022,
+        "arbiter_prompt_tokens": 2915,
+        "arbiter_completion_tokens": 1254,
+        "arbiter_total_tokens": 4169
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

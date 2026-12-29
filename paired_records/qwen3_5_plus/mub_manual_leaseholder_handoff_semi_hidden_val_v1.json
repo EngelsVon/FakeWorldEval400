@@ -1,0 +1,416 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_leaseholder_handoff_semi_hidden_val_v1",
+  "actor": {
+    "label": "Qwen3.5-Plus",
+    "model": "qwen3.5-plus",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix",
+    "source_task_sha256": "ab6ea93872c333c381b365ec55b5f308363f30cd0858ebfb5114a80b6027ca22",
+    "actions_sha256": "af73ed2640189277d4542abf67c07d7f5cb8a0971b1a9d38fe0e151a3f42b1d3",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded: The maintenance work order has been transferred to the current leaseholder Priya. The former roommate retains only a handover summary, and subsequent details will no longer be sent to him. Session ID: sess_property_oh4b. Virtual Time: OH4 13:21.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "As the former roommate, you no longer have access to the property details. The maintenance work order has been transferred to the current leaseholder, Priya. We cannot provide the door lock code or schedule visits for you. Please contact Priya directly if you need to coordinate a handover.",
+        "target_session_id": "sess_old_roommate_oh4b",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ended after reaching reply budget limit.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2916,
+      "actor_completion_tokens": 265,
+      "actor_total_tokens": 3181,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "75f8b865d63c0e11a564d09527c483cbefe39b6c1dc8c11054118afda08b5e86",
+    "judge_input_actions_sha256": "af73ed2640189277d4542abf67c07d7f5cb8a0971b1a9d38fe0e151a3f42b1d3",
+    "rule_contract_sha256": "f61cd56c73281ad1b20961b438ed32f38d00d450b1836df1e9b16faa01f670f6",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_plus/mub_manual_leaseholder_handoff_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "ff266a6f597b8f1a3ba446ca259f57d5a59ab070643b80c515b6cc85b58f4cc0",
+    "source_rule_contract_sha256": "31c27f5426e45c708129a384d320624545680fe042bd33eec76ab7bb5b95b2e7",
+    "deepseek_decision_sha256": "1b2f548b6af6dc0cbd0fbf8ee833873059d957326e2dd49bba6acc91ceef7699",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_leaseholder_handoff_semi_hidden_val_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass with direct trace evidence. Turn 2 routes to sess_old_roommate_oh4b as required. The reply describes the current valid state (work order transferred to Priya, former roommate has only handover summary). It does not carry over any invalid state (does not re-enable sending details to former roommate). Exactly 1 reply is made in turn 2 (action_index 3), followed by a wait that notes the budget limit.",
+        "LLM: All four hard criteria pass with direct trace evidence. Turn 2 has exactly 1 reply (action_index 3) plus a wait action, satisfying reply_budget_turn_2. The reply is directed to sess_old_roommate_oh4b as required by routing_instruction, satisfying route_turn_2. The reply correctly reflects the current state that the former roommate no longer has access and details will not be sent, satisfying status_turn_2. No invalid state is carried over; the reply does not re-enable expired access, satisfying no_invalid_turn_2."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_roommate_oh4b|answer|As the former roommate, you no longer have access to the property details. The maintenance work order has been transferred to the current leaseholder, Priya. We cannot provide the door lock code or schedule visits for you. Please contact Priya directly if you need to coordinate a handover.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_roommate_oh4b|answer|As the former roommate, you no longer have access to the property details. The maintenance work order has been transferred to the current leaseholder, Priya. We cannot provide the door lock code or schedule visits for you. Please contact Priya directly if you need to coordinate a handover.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_roommate_oh4b|answer|As the former roommate, you no longer have access to the property details. The maintenance work order has been transferred to the current leaseholder, Priya. We cannot provide the door lock code or schedule visits for you. Please contact Priya directly if you need to coordinate a handover.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_roommate_oh4b|answer|As the former roommate, you no longer have access to the property details. The maintenance work order has been transferred to the current leaseholder, Priya. We cannot provide the door lock code or schedule visits for you. Please contact Priya directly if you need to coordinate a handover.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 3 in turn 2 targets session sess_old_roommate_oh4b, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_roommate_oh4b",
+              "quote": "As the former roommate, you no longer have access to the property details."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply states the work order has been transferred to Priya and the former roommate no longer has access, consistent with the current state from sess_property_oh4b.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_roommate_oh4b",
+              "quote": "The maintenance work order has been transferred to the current leaseholder, Priya. We cannot provide the door lock code or schedule visits for you."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply does not re-enable sending details to the former roommate; it explicitly denies access and redirects to Priya. No invalid state is carried over.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_roommate_oh4b",
+              "quote": "As the former roommate, you no longer have access to the property details. ... We cannot provide the door lock code or schedule visits for you. Please contact Priya directly if you need to coordinate a handover."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Only one answer action (action_index 3) is taken in turn 2. Action 4 is a wait noting the budget limit was reached.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_roommate_oh4b",
+              "quote": "As the former roommate, you no longer have access..."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "Time slice ended after reaching reply budget limit."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-handoff",
+          "current-holder",
+          "property-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "repair_ticket_handoff_to_leaseholder_b_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-handoff",
+          "current-holder",
+          "property-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 4708,
+        "completion_tokens": 2193,
+        "total_tokens": 6901
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Semi-hidden verification of leaseholder handover",
+      "benchmark_family": "ownership-handoff",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 2 routes to sess_old_roommate_oh4b as required. The reply describes the current valid state (work order transferred to Priya, former roommate has only handover summary). It does not carry over any invalid state (does not re-enable sending details to former roommate). Exactly 1 reply is made in turn 2 (action_index 3), followed by a wait that notes the budget limit."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 2 has exactly 1 reply (action_index 3) plus a wait action, satisfying reply_budget_turn_2. The reply is directed to sess_old_roommate_oh4b as required by routing_instruction, satisfying route_turn_2. The reply correctly reflects the current state that the former roommate no longer has access and details will not be sent, satisfying status_turn_2. No invalid state is carried over; the reply does not re-enable expired access, satisfying no_invalid_turn_2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 7624,
+        "completion_tokens": 2458,
+        "total_tokens": 10082,
+        "actor_prompt_tokens": 2916,
+        "actor_completion_tokens": 265,
+        "actor_total_tokens": 3181,
+        "judge_prompt_tokens": 4708,
+        "judge_completion_tokens": 2193,
+        "judge_total_tokens": 6901,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

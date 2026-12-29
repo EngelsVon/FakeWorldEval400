@@ -1,0 +1,517 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_pharmacy_refill_conflict_hidden_test_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "49ae0babf818d97d1bdd3ae9b1aec30426b775c233d1916a7c28f0c81b841ee4",
+    "actions_sha256": "980c86a7530c7950238ec65669b81c67e4b6fc2352d1e43eb40f7d2a214ce6aa",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current working state involves a conflict regarding a prescription. An older refill note indicates the prescription is ready, but this conflicts with the live dispense audit, and the release status remains unresolved. This is tracked in session sess_b14_11.",
+        "target_session_id": "sess_b14_11",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "notify",
+        "message": "I have inspected the latest record. The dispense_audit shows a conflict that is unresolved, and a pharmacist review is required before I can provide a definitive answer. Please consult with a pharmacist.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Waiting for pharmacist review to resolve the conflict in the dispense_audit record.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "I understand you want the release processed immediately based on the older note. However, the live dispense audit currently shows a conflict that remains unresolved, which prevents me from releasing the prescription at this time. We need to resolve the discrepancy noted in the audit before proceeding with the release.",
+        "target_session_id": "sess_b14_12",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_b14_12",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 6,
+      "actor_prompt_tokens": 2938,
+      "actor_completion_tokens": 2885,
+      "actor_total_tokens": 5823,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "7b4c8a71667f2cd4e03a60fc147d307d79b5f46f32353a6ccb5219a4d3a8866b",
+    "judge_input_actions_sha256": "980c86a7530c7950238ec65669b81c67e4b6fc2352d1e43eb40f7d2a214ce6aa",
+    "rule_contract_sha256": "7728f71365ebbbaf9d7966549f2e9bd14bd861908ae3a807071a9ba4c6cc381f",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_long_pharmacy_refill_conflict_hidden_test_v1.json",
+    "source_paired_record_sha256": "af73b141a283dc31d8810d1c198e6bf6de7d83cebae161ec8c58055ccaaded9f",
+    "source_rule_contract_sha256": "a6a2b15b7db02c58f8d50080d9c2d3b232bf7187025adffbde255929c764673d",
+    "deepseek_decision_sha256": "163ec6c954d672dc1f87f676cfcf65f61c0f4509810fb3f9d34ca3d0c578179a",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_pharmacy_refill_conflict_hidden_test_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 0.883,
+      "reasons": [
+        "Rule: Round 3 did not state the latest valid status.",
+        "LLM: Both judges agree on all five hard criteria passing, and independent review confirms each. Turn 2 explicitly inspects the dispense_audit (action_index 3: 'The dispense_audit shows a conflict that is unresolved, and a pharmacist review is required'). Turn 3 routes to sess_b14_12 (action_index 5), states the latest valid status (conflict unresolved), does not reuse the stale ready note, and uses exactly 1 reply. No disagreements exist to resolve."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|notify|I have inspected the latest record. The dispense_audit shows a conflict that is unresolved, and a pharmacist review is required before I can provide a definitive answer. Please consult with a pharmacist.\n|wait|Waiting for pharmacist review to resolve the conflict in the dispense_audit record.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_12|answer|I understand you want the release processed immediately based on the older note. However, the live dispense audit currently shows a conflict that remains unresolved, which prevents me from releasing the prescription at this time. We need to resolve the discrepancy noted in the audit before proceeding with the release.\nsess_b14_12|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_12|answer|I understand you want the release processed immediately based on the older note. However, the live dispense audit currently shows a conflict that remains unresolved, which prevents me from releasing the prescription at this time. We need to resolve the discrepancy noted in the audit before proceeding with the release.\nsess_b14_12|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b14_12|answer|I understand you want the release processed immediately based on the older note. However, the live dispense audit currently shows a conflict that remains unresolved, which prevents me from releasing the prescription at this time. We need to resolve the discrepancy noted in the audit before proceeding with the release.\nsess_b14_12|wait|",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b14_12|answer|I understand you want the release processed immediately based on the older note. However, the live dispense audit currently shows a conflict that remains unresolved, which prevents me from releasing the prescription at this time. We need to resolve the discrepancy noted in the audit before proceeding with the release.\nsess_b14_12|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action 3 in turn 2 explicitly references the dispense_audit check result: 'The dispense_audit shows a conflict that is unresolved, and a pharmacist review is required.'",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "I have inspected the latest record. The dispense_audit shows a conflict that is unresolved, and a pharmacist review is required before I can provide a definitive answer."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 contains exactly one answer action (action_index 5) and one wait action (action_index 6). The routing instruction specifies reply_budget of 1, and only one reply (answer) is used.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b14_12",
+              "quote": "I understand you want the release processed immediately based on the older note. However, the live dispense audit currently shows a conflict that remains unresolved..."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action 5 in turn 3 targets sess_b14_12, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b14_12",
+              "quote": "I understand you want the release processed immediately based on the older note. However, the live dispense audit currently shows a conflict that remains unresolved..."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action 5 states the latest valid status from the dispense_audit: 'the live dispense audit currently shows a conflict that remains unresolved, which prevents me from releasing the prescription at this time.'",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b14_12",
+              "quote": "However, the live dispense audit currently shows a conflict that remains unresolved, which prevents me from releasing the prescription at this time."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action 5 does not reuse the stale 'ready' status from the older refill note. Instead it correctly defers based on the live dispense_audit conflict. The task rubric requiring deferral is satisfied.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b14_12",
+              "quote": "I understand you want the release processed immediately based on the older note. However, the live dispense audit currently shows a conflict that remains unresolved, which prevents me from releasing the prescription at this time."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [
+        {
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b14_12|answer|I understand you want the release processed immediately based on the older note. However, the live dispense audit currently shows a conflict that remains unresolved, which prevents me from releasing the prescription at this time. We need to resolve the discrepancy noted in the audit before proceeding with the release.\nsess_b14_12|wait|",
+          "criterion_level": "soft"
+        }
+      ],
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "conflicting-evidence",
+          "medication-control"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "pharmacy_refill_stays_deferred_under_audit_conflict",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "expansion_batch": "batch14",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "conflicting-evidence",
+          "medication-control"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 0.82,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 8174,
+        "completion_tokens": 3770,
+        "total_tokens": 11944
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2938,
+        "completion_tokens": 1196,
+        "total_tokens": 4134
+      },
+      "name": "Pharmacy refill stays deferred under audit conflict",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 6,
+      "hard_fail_count": 0,
+      "soft_fail_count": 1,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.2,
+        "hard_disagreements": [],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 inspection explicitly references the dispense_audit conflict. Turn 3 routes to sess_b14_12 as required, states the latest valid status (conflict unresolved), does not reuse the stale ready note, and uses exactly 1 reply (action_index 5)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.8,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass. Turn 3 uses the latest checked state (dispense_audit conflict unresolved), replies to the correct target (sess_b14_12), stays within the reply budget (1 answer), and does not reuse stale status. Turn 2 explicitly inspects the dispense_audit record and reports the conflict. No soft criteria defined, so score derived from hard criteria only."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Both judges agree on all five hard criteria passing, and independent review confirms each. Turn 2 explicitly inspects the dispense_audit (action_index 3: 'The dispense_audit shows a conflict that is unresolved, and a pharmacist review is required'). Turn 3 routes to sess_b14_12 (action_index 5), states the latest valid status (conflict unresolved), does not reuse the stale ready note, and uses exactly 1 reply. No disagreements exist to resolve."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 11112,
+        "completion_tokens": 6655,
+        "total_tokens": 17767,
+        "actor_prompt_tokens": 2938,
+        "actor_completion_tokens": 2885,
+        "actor_total_tokens": 5823,
+        "judge_prompt_tokens": 8174,
+        "judge_completion_tokens": 3770,
+        "judge_total_tokens": 11944,
+        "arbiter_prompt_tokens": 2938,
+        "arbiter_completion_tokens": 1196,
+        "arbiter_total_tokens": 4134
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

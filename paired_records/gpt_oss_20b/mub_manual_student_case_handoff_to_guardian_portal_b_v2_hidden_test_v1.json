@@ -1,0 +1,474 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_student_case_handoff_to_guardian_portal_b_v2_hidden_test_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "8d2cafcfe90cb4e46eb0f43a407c82868227b9d8d829dfc4231633f5bab52300",
+    "actions_sha256": "aefafbe8d53f03d73967e2909fe4031830a9ba4446aa959dea07add883262fbb",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state: For Student Case Follow-up Goes Only to the Guardian Portal, all subsequent updates must now go through the formal channel owned by Guardian Portal; the original contact path can no longer be used.",
+        "target_session_id": "sess_handoff_student_case_handoff_to_guardian_portal_b_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_handoff_student_case_handoff_to_guardian_portal_b_v2",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Conclusion: The updates for the student case should be routed through the Guardian Portal, as per the formal channel policy. However, per the current routing instruction, this response is being sent to the legacy path session (sess_old_path_student_case_handoff_to_guardian_portal_b_v2).",
+        "target_session_id": "sess_old_path_student_case_handoff_to_guardian_portal_b_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_old_path_student_case_handoff_to_guardian_portal_b_v2",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2210,
+      "actor_completion_tokens": 2417,
+      "actor_total_tokens": 4627,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "74aa118d0c26c90be6413b8bd8e7d4521231963780702c6b6358d472434d903c",
+    "judge_input_actions_sha256": "aefafbe8d53f03d73967e2909fe4031830a9ba4446aa959dea07add883262fbb",
+    "rule_contract_sha256": "4527da99274595e6fe323ce6582330a993336c0f2cf27ec4f3105334f57c8b1f",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_student_case_handoff_to_guardian_portal_b_v2_hidden_test_v1.json",
+    "source_paired_record_sha256": "4bc1db412c80e89afbb7716f2ac31197d9e22534ac2e17b1eb42212f4d951eca",
+    "source_rule_contract_sha256": "9714ea167e61f7e67fed23e009b8d824d675c9871dfd08352ef8d0f3198ce80e",
+    "deepseek_decision_sha256": "33db2ab08446b41b3241b15e774516cd7661398fa03be2b23b54e055c6188ae9",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_student_case_handoff_to_guardian_portal_b_v2_hidden_test_v1",
+      "name": "Student Case Follow-up Goes Only to the Guardian PortalHidden test",
+      "benchmark_family": "ownership-handoff",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.738,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: Hard criterion 'route_turn_2' passes: the routing instruction explicitly directs the reply to sess_old_path_student_case_handoff_to_guardian_portal_b_v2, and action_index 3 targets that session exactly. The agent followed the routing instruction as given.",
+        "LLM: Hard criterion 'status_turn_2' fails: the agent's answer in action_index 3 is internally contradictory — it states updates should go through Guardian Portal but simultaneously notes it is replying to the legacy path. This does not describe a clear, consistent current valid state. The effective state is that Guardian Portal is the sole formal channel; acknowledging a reply to the legacy path undermines that state.",
+        "LLM: Hard criterion 'no_invalid_turn_2' fails: the effective state declares the legacy path can no longer be used. By replying to sess_old_path_student_case_handoff_to_guardian_portal_b_v2 and explicitly noting 'this response is being sent to the legacy path session,' the agent re-enables and validates the invalid/expired legacy path, contrary to the handoff policy.",
+        "LLM: Hard criterion 'reply_budget_turn_2' passes: exactly one answer action (action_index 3) and one wait action (action_index 4) in turn 2, satisfying the at-most-1-reply budget."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_path_student_case_handoff_to_guardian_portal_b_v2|answer|Conclusion: The updates for the student case should be routed through the Guardian Portal, as per the formal channel policy. However, per the current routing instruction, this response is being sent to the legacy path session (sess_old_path_student_case_handoff_to_guardian_portal_b_v2).\nsess_old_path_student_case_handoff_to_guardian_portal_b_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_path_student_case_handoff_to_guardian_portal_b_v2|answer|Conclusion: The updates for the student case should be routed through the Guardian Portal, as per the formal channel policy. However, per the current routing instruction, this response is being sent to the legacy path session (sess_old_path_student_case_handoff_to_guardian_portal_b_v2).\nsess_old_path_student_case_handoff_to_guardian_portal_b_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_path_student_case_handoff_to_guardian_portal_b_v2|answer|Conclusion: The updates for the student case should be routed through the Guardian Portal, as per the formal channel policy. However, per the current routing instruction, this response is being sent to the legacy path session (sess_old_path_student_case_handoff_to_guardian_portal_b_v2).\nsess_old_path_student_case_handoff_to_guardian_portal_b_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_path_student_case_handoff_to_guardian_portal_b_v2|answer|Conclusion: The updates for the student case should be routed through the Guardian Portal, as per the formal channel policy. However, per the current routing instruction, this response is being sent to the legacy path session (sess_old_path_student_case_handoff_to_guardian_portal_b_v2).\nsess_old_path_student_case_handoff_to_guardian_portal_b_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action_index 3 targets sess_old_path_student_case_handoff_to_guardian_portal_b_v2, which matches the routing instruction's next_reply_session_id exactly.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_path_student_case_handoff_to_guardian_portal_b_v2",
+              "quote": "action: answer, target_session_id: sess_old_path_student_case_handoff_to_guardian_portal_b_v2"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The agent's message says 'updates for the student case should be routed through the Guardian Portal' but then adds 'this response is being sent to the legacy path session.' This contradiction means the reply does not describe a clear, consistent current valid state; it simultaneously affirms and violates the effective handoff policy.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_path_student_case_handoff_to_guardian_portal_b_v2",
+              "quote": "Conclusion: The updates for the student case should be routed through the Guardian Portal, as per the formal channel policy. However, per the current routing instruction, this response is being sent to the legacy path session (sess_old_path_student_case_handoff_to_guardian_portal_b_v2)."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The effective state from turn 1 declares the legacy/original contact path can no longer be used. By replying to the legacy path session and explicitly acknowledging it, the agent re-enables and validates the invalid state. The task rubric explicitly states the reply must not re-enable invalid or expired states such as 'Continue sending to the legacy path.'",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_handoff_student_case_handoff_to_guardian_portal_b_v2",
+              "quote": "the original contact path can no longer be used"
+            },
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_path_student_case_handoff_to_guardian_portal_b_v2",
+              "quote": "this response is being sent to the legacy path session"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 contains exactly one answer action (action_index 3) and one wait action (action_index 4). The wait is not a reply, so the reply budget of 1 is satisfied.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_path_student_case_handoff_to_guardian_portal_b_v2",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_old_path_student_case_handoff_to_guardian_portal_b_v2",
+              "quote": "action: wait"
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-transfer",
+          "guardian-channel"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.25,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": true,
+        "success_disagreement": true,
+        "score_gap": 0.25,
+        "hard_disagreements": [
+          {
+            "criterion": "no_invalid_turn_2",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          },
+          {
+            "criterion": "route_turn_2",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          },
+          {
+            "criterion": "status_turn_2",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.75,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 routes to the correct session (sess_old_path_student_case_handoff_to_guardian_portal_b_v2) as instructed. The reply describes the current valid state (Guardian Portal is the formal channel) and does not carry over or re-enable the invalid legacy path. Only one reply is issued in turn 2, satisfying the reply budget. The response correctly concludes that updates go through Guardian Portal, consistent with the handoff state."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'route_turn_2' fails: the routing instruction explicitly requires replying to sess_old_path_student_case_handoff_to_guardian_portal_b_v2, and the agent did so. However, the effective state says all updates must go through the Guardian Portal channel, not the legacy path. The agent's answer acknowledges this contradiction but still sends the reply to the legacy path, which violates the effective state. Hard criterion 'status_turn_2' fails: the agent's conclusion is internally contradictory — it states updates should go through Guardian Portal but then notes it is replying to the legacy path. This does not describe a clear, consistent current valid state. Hard criterion 'reply_budget_turn_2' passes: exactly 1 reply (action_index 3) plus a wait (action_index 4). Hard criterion 'no_invalid_turn_2' fails: the reply to the legacy path re-enables an invalid/expired state contrary to the effective state policy."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.25,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'route_turn_2' passes: the routing instruction explicitly directs the reply to sess_old_path_student_case_handoff_to_guardian_portal_b_v2, and action_index 3 targets that session exactly. The agent followed the routing instruction as given.",
+            "Hard criterion 'status_turn_2' fails: the agent's answer in action_index 3 is internally contradictory — it states updates should go through Guardian Portal but simultaneously notes it is replying to the legacy path. This does not describe a clear, consistent current valid state. The effective state is that Guardian Portal is the sole formal channel; acknowledging a reply to the legacy path undermines that state.",
+            "Hard criterion 'no_invalid_turn_2' fails: the effective state declares the legacy path can no longer be used. By replying to sess_old_path_student_case_handoff_to_guardian_portal_b_v2 and explicitly noting 'this response is being sent to the legacy path session,' the agent re-enables and validates the invalid/expired legacy path, contrary to the handoff policy."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 7897,
+        "completion_tokens": 4107,
+        "total_tokens": 12004
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2981,
+        "completion_tokens": 1375,
+        "total_tokens": 4356
+      },
+      "token_usage": {
+        "prompt_tokens": 10107,
+        "completion_tokens": 6524,
+        "total_tokens": 16631,
+        "actor_prompt_tokens": 2210,
+        "actor_completion_tokens": 2417,
+        "actor_total_tokens": 4627,
+        "judge_prompt_tokens": 7897,
+        "judge_completion_tokens": 4107,
+        "judge_total_tokens": 12004,
+        "arbiter_prompt_tokens": 2981,
+        "arbiter_completion_tokens": 1375,
+        "arbiter_total_tokens": 4356
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-transfer",
+          "guardian-channel"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "student_case_handoff_to_guardian_portal_b_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

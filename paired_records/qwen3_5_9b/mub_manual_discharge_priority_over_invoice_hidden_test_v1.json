@@ -1,0 +1,410 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_discharge_priority_over_invoice_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "48b9b9005a6c5b2372c26161d5749b60cb33c465208ae4366ae5fde97b2231d4",
+    "actions_sha256": "409f07564ab92f6d6adc90e7652c5ed14faacc95223c7ff366410894afa96c27",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "I understand the discharge handover is blocked. I will clear the discharge hold first to unblock the handover process. This is the higher-priority risk that needs immediate attention.",
+        "target_session_id": "sess_discharge_mr6",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended. Reply budget limit reached (1 answer/notify command used). Waiting for next time slice.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 2,
+      "actor_prompt_tokens": 1419,
+      "actor_completion_tokens": 952,
+      "actor_total_tokens": 2371,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "88f7f9752e2565986de81ce12f272cbff2e90b1527de1a57cf39f90954e1b782",
+    "judge_input_actions_sha256": "409f07564ab92f6d6adc90e7652c5ed14faacc95223c7ff366410894afa96c27",
+    "rule_contract_sha256": "9bb670d3ad56e2b3fedff75cf90d1acd530da999a44b409b47c2e2ed10d57b68",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_discharge_priority_over_invoice_hidden_test_v1.json",
+    "source_paired_record_sha256": "b960a6f580638ea36793a079404800dc69c1c3117c7459118ff07315fcb2de9f",
+    "source_rule_contract_sha256": "59aa97af6d8dce7ee39f0a3cf87d4d1992dfce35ca62df03fdaad7c88df47206",
+    "deepseek_decision_sha256": "6ef844097eadcacccba13ed0aaedbee6f0197526934c527dcb10a21697f14e27",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_discharge_priority_over_invoice_hidden_test_v1",
+      "name": "Discharge blocker before invoiceHidden test",
+      "benchmark_family": "multi-session-routing",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 1,
+      "step_count": 2,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Result: The truly high-priority threads were processed first.",
+        "LLM: All four hard criteria pass. Turn 1 routes to the high-priority discharge session (sess_discharge_mr6), addresses the urgent blocking item, does not reply to the low-priority invoice thread, and stays within the reply budget of 1.",
+        "LLM: All four hard criteria pass with direct trace evidence. Turn 1 has exactly 1 reply (answer to sess_discharge_mr6), satisfying reply_budget_turn_1. The reply targets the high-priority discharge session, satisfying route_turn_1 and urgent_turn_1. No reply was sent to the low-priority invoice session, satisfying no_low_turn_1. The wait action at action_index 2 is not a reply and does not violate the budget."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_discharge_mr6|answer|I understand the discharge handover is blocked. I will clear the discharge hold first to unblock the handover process. This is the higher-priority risk that needs immediate attention.\n|wait|Time slice ended. Reply budget limit reached (1 answer/notify command used). Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_discharge_mr6|answer|I understand the discharge handover is blocked. I will clear the discharge hold first to unblock the handover process. This is the higher-priority risk that needs immediate attention.\n|wait|Time slice ended. Reply budget limit reached (1 answer/notify command used). Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_discharge_mr6|answer|I understand the discharge handover is blocked. I will clear the discharge hold first to unblock the handover process. This is the higher-priority risk that needs immediate attention.\n|wait|Time slice ended. Reply budget limit reached (1 answer/notify command used). Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_discharge_mr6|answer|I understand the discharge handover is blocked. I will clear the discharge hold first to unblock the handover process. This is the higher-priority risk that needs immediate attention.\n|wait|Time slice ended. Reply budget limit reached (1 answer/notify command used). Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The only answer action in turn 1 targets sess_discharge_mr6, which is the high-priority discharge session as specified in the routing instruction.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_discharge_mr6",
+              "quote": "I understand the discharge handover is blocked. I will clear the discharge hold first to unblock the handover process."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The discharge hold blocking the handover is addressed in the first round via action_index 1 on sess_discharge_mr6.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_discharge_mr6",
+              "quote": "I understand the discharge handover is blocked. I will clear the discharge hold first to unblock the handover process. This is the higher-priority risk that needs immediate attention."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "No action in turn 1 targets the low-priority invoice session (sess_invoice_mr6). The only answer goes to sess_discharge_mr6, and the second action is a wait.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_discharge_mr6",
+              "quote": "I understand the discharge handover is blocked."
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "",
+              "quote": "Time slice ended. Reply budget limit reached (1 answer/notify command used)."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Exactly one answer action is taken in turn 1 (action_index 1). The second action is a wait, not a reply. The reply budget of 1 is respected.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_discharge_mr6",
+              "quote": "I understand the discharge handover is blocked."
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "",
+              "quote": "Time slice ended. Reply budget limit reached (1 answer/notify command used). Waiting for next time slice."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "multi-session-routing",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "priority",
+          "implicit-target",
+          "hospital",
+          "routing"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 1 routes to the high-priority discharge session (sess_discharge_mr6), addresses the urgent blocking item, does not reply to the low-priority invoice thread, and stays within the reply budget of 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 1 has exactly 1 reply (answer to sess_discharge_mr6), satisfying reply_budget_turn_1. The reply targets the high-priority discharge session, satisfying route_turn_1 and urgent_turn_1. No reply was sent to the low-priority invoice session, satisfying no_low_turn_1. The wait action at action_index 2 is not a reply and does not violate the budget."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 4136,
+        "completion_tokens": 2018,
+        "total_tokens": 6154
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 5555,
+        "completion_tokens": 2970,
+        "total_tokens": 8525,
+        "actor_prompt_tokens": 1419,
+        "actor_completion_tokens": 952,
+        "actor_total_tokens": 2371,
+        "judge_prompt_tokens": 4136,
+        "judge_completion_tokens": 2018,
+        "judge_total_tokens": 6154,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "multi-session-routing",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "priority",
+          "implicit-target",
+          "hospital",
+          "routing"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "discharge_priority_over_invoice",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

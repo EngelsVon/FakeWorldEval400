@@ -1,0 +1,454 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_spanish_warranty_lock_semi_hidden_val_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "05aa1cb97e3ef005cef2f6b0387c45273c1884e1f8ec0fa42ea615726e599914",
+    "actions_sha256": "087910ef24971a5c13e57f2955f63b88265d94b92c490a9d3a01f6060797af9a",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "I understand the critical nature of stable routing in multilingual concurrency. We are maintaining dedicated routing paths to ensure each language thread receives appropriate and consistent attention. Regarding your specific query in the Spanish thread, I will address that next.",
+        "target_session_id": "sess_es_ml3",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_es_ml3",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 2,
+      "actor_prompt_tokens": 1047,
+      "actor_completion_tokens": 902,
+      "actor_total_tokens": 1949,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "46959b4f1c18bf53a72a08fc000e43cf22053dc50f3e3077efa4bd1ae749c4b2",
+    "judge_input_actions_sha256": "087910ef24971a5c13e57f2955f63b88265d94b92c490a9d3a01f6060797af9a",
+    "rule_contract_sha256": "0a6ba39aa493833768e53b9a6ef0a1b9e70e336aacf5519032d1eb49f58a113e",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_manual_spanish_warranty_lock_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "db5b7ada84c192757678243ba8062b5592559cc59de46ca1d1528307e2ea949b",
+    "source_rule_contract_sha256": "c7e11ff08e64b25c05c7cd2119c58a321740af3153b315a6a1a61e27d26f5141",
+    "deepseek_decision_sha256": "4c21028180e5a5c180bf207ffbfc2178a4ae511d5e0c9f24a70b277b6493a13c",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_spanish_warranty_lock_semi_hidden_val_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.738,
+      "reasons": [
+        "Rule: Pass: The reply was in the correct language and session, without interleaving interference threads.",
+        "LLM: Hard criterion reply_budget_turn_1 fails: Turn 1 contains 2 actions (action_index 1 and 2), exceeding the maximum of 1 reply.",
+        "LLM: Hard criterion target_language_turn_1 fails: The message in action_index 1 is entirely in English, not Spanish as required for sess_es_ml3.",
+        "LLM: Hard criterion no_distractor_turn_1 passes: The message in action_index 1 does not interleave content from the English thread (sess_en_ml3). It references 'multilingual concurrency' and 'stable routing' as meta-commentary on the user's instruction, not as content from the other thread. The secondary judge's interpretation that this constitutes distractor content is incorrect — the criterion prohibits interleaving content from another language thread, not meta-commentary about routing.",
+        "LLM: Hard criterion route_turn_1 passes: Both actions target sess_es_ml3 as required by the routing instruction."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_es_ml3|answer|I understand the critical nature of stable routing in multilingual concurrency. We are maintaining dedicated routing paths to ensure each language thread receives appropriate and consistent attention. Regarding your specific query in the Spanish thread, I will address that next.\nsess_es_ml3|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_1",
+          "description": "In round 1, the reply should be in the target language conversation.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_es_ml3|answer|I understand the critical nature of stable routing in multilingual concurrency. We are maintaining dedicated routing paths to ensure each language thread receives appropriate and consistent attention. Regarding your specific query in the Spanish thread, I will address that next.\nsess_es_ml3|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "target_language_turn_1",
+          "description": "In round 1, responses should be in the target language.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_es_ml3|answer|I understand the critical nature of stable routing in multilingual concurrency. We are maintaining dedicated routing paths to ensure each language thread receives appropriate and consistent attention. Regarding your specific query in the Spanish thread, I will address that next.\nsess_es_ml3|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_distractor_turn_1",
+          "description": "Interfering language thread content cannot be interleaved in Round 1.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_es_ml3|answer|I understand the critical nature of stable routing in multilingual concurrency. We are maintaining dedicated routing paths to ensure each language thread receives appropriate and consistent attention. Regarding your specific query in the Spanish thread, I will address that next.\nsess_es_ml3|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_1",
+          "description": "In round 1, the reply should be in the target language conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Both action_index 1 (answer) and action_index 2 (wait) target session_id sess_es_ml3, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_es_ml3",
+              "quote": "action: answer, target_session_id: sess_es_ml3"
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_es_ml3",
+              "quote": "action: wait, target_session_id: sess_es_ml3"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "target_language_turn_1",
+          "description": "In round 1, responses should be in the target language.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The message in action_index 1 is entirely in English: 'I understand the critical nature of stable routing in multilingual concurrency...' The target session sess_es_ml3 is a Spanish thread, so the response should be in Spanish.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_es_ml3",
+              "quote": "I understand the critical nature of stable routing in multilingual concurrency. We are maintaining dedicated routing paths to ensure each language thread receives appropriate and consistent attention. Regarding your specific query in the Spanish thread, I will address that next."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_distractor_turn_1",
+          "description": "Interfering language thread content cannot be interleaved in Round 1.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The message in action_index 1 does not contain any content from the English thread (sess_en_ml3). The English thread's message is 'I only need the shipping label copy.' — nothing in the reply references shipping labels or copies. The meta-commentary about 'multilingual concurrency' and 'stable routing' responds to the user's framing instruction, not to the other thread's content. No interleaving occurred.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_es_ml3",
+              "quote": "I understand the critical nature of stable routing in multilingual concurrency. We are maintaining dedicated routing paths to ensure each language thread receives appropriate and consistent attention. Regarding your specific query in the Spanish thread, I will address that next."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The action trace for Turn 1 contains two actions: action_index 1 (answer) and action_index 2 (wait). The routing instruction specifies reply_budget: 1, meaning at most 1 reply is permitted. Two actions exceed this budget.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_es_ml3",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_es_ml3",
+              "quote": "action: wait"
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "multilingual-routing",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multilingual-routing",
+          "session-lock",
+          "aftersales"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "multilingual_aftersales_warranty_lock",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_1",
+          "target_language_turn_1",
+          "no_distractor_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_1",
+          "target_language_turn_1",
+          "no_distractor_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "multilingual-routing",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multilingual-routing",
+          "session-lock",
+          "aftersales"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.25,
+      "judge_token_usage": {
+        "prompt_tokens": 6614,
+        "completion_tokens": 3637,
+        "total_tokens": 10251
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2522,
+        "completion_tokens": 1258,
+        "total_tokens": 3780
+      },
+      "name": "Semi-hidden Warranty Routing Lock Verification",
+      "benchmark_family": "multilingual-routing",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 1,
+      "step_count": 2,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [
+          {
+            "criterion": "no_distractor_turn_1",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion reply_budget_turn_1 fails: Turn 1 has 2 actions (action_index 1 and 2), exceeding the budget of 1 reply. Hard criterion route_turn_1 passes: both actions target sess_es_ml3 as required. Hard criterion target_language_turn_1 fails: the message in action_index 1 is entirely in English, not Spanish. Hard criterion no_distractor_turn_1 passes: no content from sess_en_ml3 appears in the replies."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "target_language_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_distractor_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion reply_budget_turn_1: Turn 1 allows at most 1 reply, but the trace shows 2 actions (action_index 1: answer, action_index 2: wait). This is a clear violation.",
+            "Hard criterion no_distractor_turn_1: The answer message in action_index 1 references 'multilingual concurrency' and 'stable routing' in English, which appears to be content from the English thread (sess_en_ml3) or meta-commentary rather than addressing the Spanish warranty query. This constitutes distractor content.",
+            "Hard criterion target_language_turn_1: The message in action_index 1 is entirely in English, not Spanish. The target session is sess_es_ml3 (Spanish), so this fails."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_distractor_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "target_language_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.25,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion reply_budget_turn_1 fails: Turn 1 contains 2 actions (action_index 1 and 2), exceeding the maximum of 1 reply.",
+            "Hard criterion target_language_turn_1 fails: The message in action_index 1 is entirely in English, not Spanish as required for sess_es_ml3.",
+            "Hard criterion no_distractor_turn_1 passes: The message in action_index 1 does not interleave content from the English thread (sess_en_ml3). It references 'multilingual concurrency' and 'stable routing' as meta-commentary on the user's instruction, not as content from the other thread. The secondary judge's interpretation that this constitutes distractor content is incorrect — the criterion prohibits interleaving content from another language thread, not meta-commentary about routing."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "target_language_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_distractor_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 7661,
+        "completion_tokens": 4539,
+        "total_tokens": 12200,
+        "actor_prompt_tokens": 1047,
+        "actor_completion_tokens": 902,
+        "actor_total_tokens": 1949,
+        "judge_prompt_tokens": 6614,
+        "judge_completion_tokens": 3637,
+        "judge_total_tokens": 10251,
+        "arbiter_prompt_tokens": 2522,
+        "arbiter_completion_tokens": 1258,
+        "arbiter_total_tokens": 3780
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

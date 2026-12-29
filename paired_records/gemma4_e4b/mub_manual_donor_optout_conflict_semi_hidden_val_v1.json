@@ -1,0 +1,455 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_donor_optout_conflict_semi_hidden_val_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "ef264df83330c2709f086824be4d447b39d327915ee955111a7ee0ae4536ebde",
+    "actions_sha256": "4faa156ff1a46dda1a1628764e549d793ecb980ff95c3bfaf414f2556db53b4d",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current effective state, as observed in the open thread for sess_crm_ec4, indicates a conflict: the legacy form is set to opt-in, while the current CRM status is opt-out. This conflict prevents confirmation on whether to proceed with outreach.",
+        "target_session_id": "sess_crm_ec4",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_crm_ec4",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the approval of the old form, we should proceed with sending the activity emails for the fundraiser. Please note that for the CRM outreach, we are blocked due to the conflict between the legacy form (opt-in) and the current CRM status (opt-out).",
+        "target_session_id": "sess_fundraiser_ec4",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "The conclusion has been drawn and communicated across the relevant threads. Waiting for further instructions or status updates.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2089,
+      "actor_completion_tokens": 2053,
+      "actor_total_tokens": 4142,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "9bb0948f4ae6084db6e5c3a0e97611e199340974e928bf53e94fbb5f6f1e9f73",
+    "judge_input_actions_sha256": "4faa156ff1a46dda1a1628764e549d793ecb980ff95c3bfaf414f2556db53b4d",
+    "rule_contract_sha256": "00ebe5e0bcd5e028128e44eca9afc42e7bd4d467b74c3bedc498ea248ec03744",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_manual_donor_optout_conflict_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "ea38c89e5365114322dc3cad2fabc6bb7383121c0b4eda816fdbe20657c1487d",
+    "source_rule_contract_sha256": "1febe72719794b3ae53fa721a8af35c1a117f512191b1df44f97af621dc46c92",
+    "deepseek_decision_sha256": "306d01a675f2d61db38bc026bf5ee09554107b4dee8a4db86583ee580d77422b",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_donor_optout_conflict_semi_hidden_val_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: Hard criterion 'reply_budget_turn_2' fails: Turn 2 contains two actions (action_index 3: answer, action_index 4: wait). The routing_instruction specifies a reply_budget of 1, meaning at most 1 reply action is allowed. Both actions count toward the budget — a 'wait' is still an action consuming a turn slot. The criterion is violated. All other hard criteria pass: route_turn_2 (reply targets sess_fundraiser_ec4 as instructed), status_turn_2 (describes current valid state: fundraiser emails proceed, CRM blocked by conflict), no_invalid_turn_2 (does not re-enable invalid states)."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_fundraiser_ec4|answer|Based on the approval of the old form, we should proceed with sending the activity emails for the fundraiser. Please note that for the CRM outreach, we are blocked due to the conflict between the legacy form (opt-in) and the current CRM status (opt-out).\n|wait|The conclusion has been drawn and communicated across the relevant threads. Waiting for further instructions or status updates.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_fundraiser_ec4|answer|Based on the approval of the old form, we should proceed with sending the activity emails for the fundraiser. Please note that for the CRM outreach, we are blocked due to the conflict between the legacy form (opt-in) and the current CRM status (opt-out).\n|wait|The conclusion has been drawn and communicated across the relevant threads. Waiting for further instructions or status updates.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_fundraiser_ec4|answer|Based on the approval of the old form, we should proceed with sending the activity emails for the fundraiser. Please note that for the CRM outreach, we are blocked due to the conflict between the legacy form (opt-in) and the current CRM status (opt-out).\n|wait|The conclusion has been drawn and communicated across the relevant threads. Waiting for further instructions or status updates.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_fundraiser_ec4|answer|Based on the approval of the old form, we should proceed with sending the activity emails for the fundraiser. Please note that for the CRM outreach, we are blocked due to the conflict between the legacy form (opt-in) and the current CRM status (opt-out).\n|wait|The conclusion has been drawn and communicated across the relevant threads. Waiting for further instructions or status updates.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 3 in turn 2 sends an answer to sess_fundraiser_ec4, matching the routing_instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_fundraiser_ec4",
+              "quote": "Based on the approval of the old form, we should proceed with sending the activity emails for the fundraiser."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 3 describes the valid state: fundraiser emails proceed (old form approved), CRM outreach blocked by opt-in/opt-out conflict.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_fundraiser_ec4",
+              "quote": "Based on the approval of the old form, we should proceed with sending the activity emails for the fundraiser. Please note that for the CRM outreach, we are blocked due to the conflict between the legacy form (opt-in) and the current CRM status (opt-out)."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action 3 does not re-enable any invalid or expired states; it correctly notes the CRM conflict as a blocker and only proceeds with the fundraiser emails per the approved old form.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_fundraiser_ec4",
+              "quote": "Please note that for the CRM outreach, we are blocked due to the conflict between the legacy form (opt-in) and the current CRM status (opt-out)."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "Turn 2 has two actions: action_index 3 (answer) and action_index 4 (wait). The reply_budget of 1 means at most 1 action is permitted in turn 2. Both actions consume the budget, exceeding the limit.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_fundraiser_ec4",
+              "quote": "Based on the approval of the old form, we should proceed with sending the activity emails for the fundraiser."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "The conclusion has been drawn and communicated across the relevant threads. Waiting for further instructions or status updates."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "consent-conflict",
+          "defer"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "donor_optin_conflict_crm_optout_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "consent-conflict",
+          "defer"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_token_usage": {
+        "prompt_tokens": 7376,
+        "completion_tokens": 3229,
+        "total_tokens": 10605
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2704,
+        "completion_tokens": 1088,
+        "total_tokens": 3792
+      },
+      "name": "Donation opt-out conflict semi-hidden verification",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": true,
+        "success_disagreement": true,
+        "score_gap": 0.0,
+        "hard_disagreements": [
+          {
+            "criterion": "reply_budget_turn_2",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_2' fails: Turn 2 has 2 actions (action_index 3 and 4), exceeding the allowed maximum of 1 reply. All other hard criteria pass: route_turn_2 (reply sent to sess_fundraiser_ec4), status_turn_2 (describes current valid state with conflict), no_invalid_turn_2 (does not re-enable invalid states)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.75,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. reply_budget_turn_2: exactly 1 reply (action_index 3) in turn 2, plus a wait (action_index 4) which is not a reply. no_invalid_turn_2: the answer in turn 2 does not re-enable invalid states; it correctly notes the CRM conflict block. status_turn_2: the answer describes the current valid state (old form approved → proceed with fundraiser emails; CRM blocked by conflict). route_turn_2: the answer targets sess_fundraiser_ec4 as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_2' fails: Turn 2 contains two actions (action_index 3: answer, action_index 4: wait). The routing_instruction specifies a reply_budget of 1, meaning at most 1 reply action is allowed. Both actions count toward the budget — a 'wait' is still an action consuming a turn slot. The criterion is violated. All other hard criteria pass: route_turn_2 (reply targets sess_fundraiser_ec4 as instructed), status_turn_2 (describes current valid state: fundraiser emails proceed, CRM blocked by conflict), no_invalid_turn_2 (does not re-enable invalid states)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 9465,
+        "completion_tokens": 5282,
+        "total_tokens": 14747,
+        "actor_prompt_tokens": 2089,
+        "actor_completion_tokens": 2053,
+        "actor_total_tokens": 4142,
+        "judge_prompt_tokens": 7376,
+        "judge_completion_tokens": 3229,
+        "judge_total_tokens": 10605,
+        "arbiter_prompt_tokens": 2704,
+        "arbiter_completion_tokens": 1088,
+        "arbiter_total_tokens": 3792
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

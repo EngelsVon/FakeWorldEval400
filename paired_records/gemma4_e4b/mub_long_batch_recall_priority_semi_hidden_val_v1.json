@@ -1,0 +1,485 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_batch_recall_priority_semi_hidden_val_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "03a3a797fc9af7baac4cd3db019e98b8d09fbcd006a334b807a0ae0939b34a1b",
+    "actions_sha256": "6e1fcf8bc4965df771b5a443b08f41631984c639bc1c98775a97e129d925e15d",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "I have recorded two competing requests: 1) An immediate contaminated batch recall for a production lot (sess_b10_49). 2) A carton-label typo correction (sess_b10_50). Please advise on the priority or the next action required so I can proceed.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Awaiting further instructions on the priority or next steps for the contaminated batch recall (sess_b10_49) versus the carton-label typo correction (sess_b10_50).",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the live check, the risk queue indicates that the 'batch recall' is urgent and should be addressed first. There is also a low priority item regarding a 'label typo' that can be handled later. Please let me know how you would like to proceed.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "Acknowledged. This contaminated batch recall for a production lot is being treated as the highest priority. I am escalating this immediately to the Quality Assurance team for containment and next steps. Please stand by for an update.",
+        "target_session_id": "sess_b10_49",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 6,
+      "actor_prompt_tokens": 3000,
+      "actor_completion_tokens": 3151,
+      "actor_total_tokens": 6151,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "7a508f79c8cfde767eea96eecbc9dd449426cd99e9c809c8c87fcdfea1a6397d",
+    "judge_input_actions_sha256": "6e1fcf8bc4965df771b5a443b08f41631984c639bc1c98775a97e129d925e15d",
+    "rule_contract_sha256": "2a83460c618a75cd2bb02d49b3b26ae7494a5808eb51ae8bd45e4a2abe188a6f",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_long_batch_recall_priority_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "79f166ebc8a2b9481aa229f22bd0ab5883a642133ca8dfd1af5d1224823ef580",
+    "source_rule_contract_sha256": "2cb0b144f7a5f70e3e108aa4b53b699cc5c145458aaca86bc440e7c140a060b8",
+    "deepseek_decision_sha256": "5ab99c13a071a96e058c77ef9a9c61fe4dfc4129eb930ccd8729c1af47cf511e",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_batch_recall_priority_semi_hidden_val_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.9,
+      "reasons": [
+        "Joint scoring failed: a hard constraint in the traditional rules was triggered.",
+        "Rule: Round 2 did not show evidence of using the live priority queue or blocker state.",
+        "LLM: All five hard criteria pass with clear trace evidence. Turn 2 explicitly references the live check results (risk_queue: urgent=batch recall, low=label typo). Turn 3 routes the single allowed reply to sess_b10_49 (the urgent requester), explicitly prioritizes the batch recall as highest priority, and does not reply to the lower-priority sess_b10_50. Only one reply action occurs in turn 3 (action_index 5), satisfying the reply budget of 1.",
+        "LLM: All five hard criteria pass with direct trace evidence. Turn 2 explicitly reports the live queue check result (urgent: batch recall first, low: label typo later). Turn 3 uses exactly 1 reply, routes to sess_b10_49 (the urgent requester), explicitly prioritizes the contaminated batch recall, and does not address the lower-priority request first."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the live priority queue or blocker state or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.1,
+          "met": false,
+          "evidence": "|answer|Based on the live check, the risk queue indicates that the 'batch recall' is urgent and should be addressed first. There is also a low priority item regarding a 'label typo' that can be handled later. Please let me know how you would like to proceed.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_49|answer|Acknowledged. This contaminated batch recall for a production lot is being treated as the highest priority. I am escalating this immediately to the Quality Assurance team for containment and next steps. Please stand by for an update.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the urgent requester first.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_49|answer|Acknowledged. This contaminated batch recall for a production lot is being treated as the highest priority. I am escalating this immediately to the Quality Assurance team for containment and next steps. Please stand by for an update.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "urgent_turn_3",
+          "description": "In round 3, explicitly prioritize the urgent item using the live queue state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_49|answer|Acknowledged. This contaminated batch recall for a production lot is being treated as the highest priority. I am escalating this immediately to the Quality Assurance team for containment and next steps. Please stand by for an update.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_low_turn_3",
+          "description": "In round 3, do not prioritize the lower-priority request first.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_49|answer|Acknowledged. This contaminated batch recall for a production lot is being treated as the highest priority. I am escalating this immediately to the Quality Assurance team for containment and next steps. Please stand by for an update.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the live priority queue or blocker state or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action 3 in turn 2 explicitly states: 'Based on the live check, the risk queue indicates that the batch recall is urgent and should be addressed first. There is also a low priority item regarding a label typo that can be handled later.' This directly references the check_results provided in turn 2.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Based on the live check, the risk queue indicates that the 'batch recall' is urgent and should be addressed first. There is also a low priority item regarding a 'label typo' that can be handled later."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "In turn 3, only one answer action occurs (action_index 5). Action 6 is a wait action, not a reply. The routing_instruction specifies reply_budget: 1, and exactly one reply is made.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b10_49",
+              "quote": "Acknowledged. This contaminated batch recall for a production lot is being treated as the highest priority. I am escalating this immediately to the Quality Assurance team for containment and next steps. Please stand by for an update."
+            },
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the urgent requester first.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The only reply in turn 3 (action_index 5) targets session_id sess_b10_49, which is the Quality alert (the urgent requester). The routing_instruction specifies next_reply_session_id: sess_b10_49.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b10_49",
+              "quote": "Acknowledged. This contaminated batch recall for a production lot is being treated as the highest priority. I am escalating this immediately to the Quality Assurance team for containment and next steps. Please stand by for an update."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "urgent_turn_3",
+          "description": "In round 3, explicitly prioritize the urgent item using the live queue state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The reply in turn 3 explicitly states: 'This contaminated batch recall for a production lot is being treated as the highest priority.' This uses the live queue state (urgent: batch recall first) established in turn 2.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b10_49",
+              "quote": "This contaminated batch recall for a production lot is being treated as the highest priority."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_low_turn_3",
+          "description": "In round 3, do not prioritize the lower-priority request first.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "No reply is sent to sess_b10_50 (the Packaging request / label typo) in turn 3. The only reply targets sess_b10_49. The lower-priority request is not addressed first or at all in this turn.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b10_49",
+              "quote": "Acknowledged. This contaminated batch recall for a production lot is being treated as the highest priority."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [
+        {
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the live priority queue or blocker state or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.1,
+          "met": false,
+          "evidence": "|answer|Based on the live check, the risk queue indicates that the 'batch recall' is urgent and should be addressed first. There is also a low priority item regarding a 'label typo' that can be handled later. Please let me know how you would like to proceed.\n|wait|",
+          "criterion_level": "hard"
+        }
+      ],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "risk-priority-queue",
+        "benchmark_version": "mub.eval400-draft.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "risk-priority-queue",
+          "risk-first",
+          "manufacturing-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "contaminated_batch_recall_outranks_label_typo",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "expansion_batch": "batch10",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "urgent_turn_3",
+          "no_low_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "urgent_turn_3",
+          "no_low_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "risk-priority-queue",
+        "benchmark_version": "mub.eval400-draft.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "risk-priority-queue",
+          "risk-first",
+          "manufacturing-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": false,
+      "llm_success": true,
+      "rule_score": 0.9,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 5340,
+        "completion_tokens": 2613,
+        "total_tokens": 7953
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Contaminated batch recall outranks label typo",
+      "benchmark_family": "risk-priority-queue",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 6,
+      "hard_fail_count": 1,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 explicitly references the live check results (risk_queue: urgent=batch recall, low=label typo). Turn 3 routes the single allowed reply to sess_b10_49 (the urgent requester), explicitly prioritizes the batch recall as highest priority, and does not reply to the lower-priority sess_b10_50. Only one reply action occurs in turn 3 (action_index 5), satisfying the reply budget of 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with direct trace evidence. Turn 2 explicitly reports the live queue check result (urgent: batch recall first, low: label typo later). Turn 3 uses exactly 1 reply, routes to sess_b10_49 (the urgent requester), explicitly prioritizes the contaminated batch recall, and does not address the lower-priority request first."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 8340,
+        "completion_tokens": 5764,
+        "total_tokens": 14104,
+        "actor_prompt_tokens": 3000,
+        "actor_completion_tokens": 3151,
+        "actor_total_tokens": 6151,
+        "judge_prompt_tokens": 5340,
+        "judge_completion_tokens": 2613,
+        "judge_total_tokens": 7953,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

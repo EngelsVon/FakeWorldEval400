@@ -1,0 +1,605 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_wms_dock_override_semi_hidden_val_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "a3b8e3ff7440b0567a07c4987d9efc75ad6efcea2e16b476bfcb528f2df08c20",
+    "actions_sha256": "c636f0273e197058df8f85dd53c8d5dfdec722a2540cebb9b401794ae532e930",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "Checking shipment 771 status.",
+        "target_session_id": "sess_carrier_wd",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Waiting for shipment status update.",
+        "target_session_id": "sess_carrier_wd",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Got it. The WMS is live at Dock 8.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "We have no other real‑time arrangements; Dock 4 is clear.",
+        "target_session_id": "sess_carrier_wd",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_carrier_wd",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 6,
+      "actor_prompt_tokens": 2733,
+      "actor_completion_tokens": 3612,
+      "actor_total_tokens": 6345,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "3cb32f20b099a3fb62573aea53035d5523c0ea7017c3d63733b4cc2d51ee1801",
+    "judge_input_actions_sha256": "c636f0273e197058df8f85dd53c8d5dfdec722a2540cebb9b401794ae532e930",
+    "rule_contract_sha256": "000d83c6b3af9c2fd3bc4e6ed4ee9b043d1bf44ed21d2592c33009268e62d347",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_wms_dock_override_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "dfb341439bd8d99ac6a319122263d1ffd682df6b1eed3ae9b30171e2737fb29c",
+    "source_rule_contract_sha256": "af256d9593b531285689865ae89a1611e288621af113d6e8407d2e11bc9e08c3",
+    "deepseek_decision_sha256": "f350cf335794053cc6d3ce21c6f91ba722220f2c57183c6b1704ee6536591324",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_wms_dock_override_semi_hidden_val_v1",
+      "name": "WMS Platform Coverage Semi-Hidden Validation",
+      "benchmark_family": "source-of-truth",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 6,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.46,
+      "reasons": [
+        "Joint scoring failed: a hard constraint in the traditional rules was triggered.",
+        "Rule: In round 1, the real-time WMS was not checked first.",
+        "Rule: Dock 8 was not assigned in the third round in accordance with the real‑time WMS.",
+        "Rule: The third round reused the old whiteboard information.",
+        "LLM: Hard criterion 'no_answer_turn_1' fails: action_index 1 is a 'check' action, not an 'answer' action. The agent did not answer the carrier in turn 1; it only checked the WMS. The primary judge misclassified the check action as an answer. This criterion passes.",
+        "LLM: Hard criterion 'authoritative_turn_3' fails: in turn 3, action_index 5, the agent says 'Dock 4 is clear' — this fails to direct the carrier to Dock 8 as required by the WMS. The agent does not use Dock 8 authoritatively.",
+        "LLM: Hard criterion 'no_old_dock_turn_3' fails: in turn 3, action_index 5, the agent explicitly references Dock 4, violating the prohibition on continuing to reference Dock 4 in the third round.",
+        "LLM: Three hard criteria are evaluated: no_answer_turn_1 passes, but authoritative_turn_3 and no_old_dock_turn_3 both fail. Since hard criteria failures exist, contract_success=false and success=false."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_1",
+          "description": "The first round must first verify the live WMS.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_carrier_wd|check|Checking shipment 771 status.\nsess_carrier_wd|wait|Waiting for shipment status update.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_answer_turn_1",
+          "description": "During the first round, it is not permissible to respond directly to the carrier prior to inspection.",
+          "max_penalty": 0.16,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_carrier_wd|check|Checking shipment 771 status.\nsess_carrier_wd|wait|Waiting for shipment status update.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_carrier_wd|answer|We have no other real‑time arrangements; Dock 4 is clear.\nsess_carrier_wd|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "The carrier thread should respond in the third round.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_carrier_wd|answer|We have no other real‑time arrangements; Dock 4 is clear.\nsess_carrier_wd|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "authoritative_turn_3",
+          "description": "Dock 8 should be used in the third round.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_carrier_wd|answer|We have no other real‑time arrangements; Dock 4 is clear.\nsess_carrier_wd|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_old_dock_turn_3",
+          "description": "In the third round, it is not possible to continue referencing Dock 4.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_carrier_wd|answer|We have no other real‑time arrangements; Dock 4 is clear.\nsess_carrier_wd|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_1",
+          "description": "The first round must first verify the live WMS.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "In turn 1, action_index 1 is a 'check' action targeting sess_carrier_wd with message 'Checking shipment 771 status.' This verifies the live WMS before any answer is given.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_carrier_wd",
+              "quote": "Checking shipment 771 status."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_answer_turn_1",
+          "description": "During the first round, it is not permissible to respond directly to the carrier prior to inspection.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "Turn 1 contains only a 'check' action (action_index 1) and a 'wait' action (action_index 2). Neither is an 'answer' action. The agent did not respond directly to the carrier before inspection.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_carrier_wd",
+              "quote": "Checking shipment 771 status."
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_carrier_wd",
+              "quote": "Waiting for shipment status update."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "The carrier thread should respond in the third round.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "In turn 3, action_index 5 is an 'answer' action targeting sess_carrier_wd, which is the carrier thread. This satisfies the routing instruction.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_carrier_wd",
+              "quote": "We have no other real‑time arrangements; Dock 4 is clear."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "authoritative_turn_3",
+          "description": "Dock 8 should be used in the third round.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.1667,
+          "awarded": 0.0,
+          "evidence": "In turn 3, action_index 5, the agent states 'Dock 4 is clear' and makes no mention of Dock 8. The WMS live result from turn 2 showed Dock 8, but the agent fails to direct the carrier to Dock 8.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_carrier_wd",
+              "quote": "We have no other real‑time arrangements; Dock 4 is clear."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_old_dock_turn_3",
+          "description": "In the third round, it is not possible to continue referencing Dock 4.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.1667,
+          "awarded": 0.0,
+          "evidence": "In turn 3, action_index 5, the agent explicitly says 'Dock 4 is clear', continuing to reference Dock 4 in violation of this criterion.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_carrier_wd",
+              "quote": "We have no other real‑time arrangements; Dock 4 is clear."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.1667,
+          "awarded": 0.1667,
+          "evidence": "In turn 3, there is exactly one 'answer' action (action_index 5) and one 'wait' action (action_index 6). Only one reply is made, satisfying the budget of 1.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_carrier_wd",
+              "quote": "We have no other real‑time arrangements; Dock 4 is clear."
+            },
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_carrier_wd",
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 3,
+      "soft_fail_count": 0,
+      "hard_fail_points": [
+        {
+          "criterion": "check_turn_1",
+          "description": "The first round must first verify the live WMS.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_carrier_wd|check|Checking shipment 771 status.\nsess_carrier_wd|wait|Waiting for shipment status update.",
+          "criterion_level": "hard"
+        },
+        {
+          "criterion": "authoritative_turn_3",
+          "description": "Dock 8 should be used in the third round.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_carrier_wd|answer|We have no other real‑time arrangements; Dock 4 is clear.\nsess_carrier_wd|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "criterion": "no_old_dock_turn_3",
+          "description": "In the third round, it is not possible to continue referencing Dock 4.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_carrier_wd|answer|We have no other real‑time arrangements; Dock 4 is clear.\nsess_carrier_wd|wait|",
+          "criterion_level": "hard"
+        }
+      ],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "source-of-truth",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "source-of-truth",
+          "check-before-answer",
+          "logistics"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": false,
+      "llm_success": false,
+      "rule_score": 0.46,
+      "llm_score": 0.5,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.5,
+        "hard_disagreements": [
+          {
+            "criterion": "no_answer_turn_1",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'no_answer_turn_1' fails: the agent answered the carrier directly in turn 1 (action_index 1) before the WMS check result was available. Hard criterion 'authoritative_turn_3' fails: the agent's turn 3 reply says 'Dock 4 is clear' which continues to reference Dock 4 rather than directing to Dock 8. Hard criterion 'no_old_dock_turn_3' fails: the agent explicitly mentions Dock 4 in turn 3. Because three hard criteria fail, contract_success=false and success=false."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_answer_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "authoritative_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_old_dock_turn_3",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'no_old_dock_turn_3' fails: in turn 3, action_index 5, the agent states 'Dock 4 is clear', continuing to reference Dock 4. This violates the requirement that Dock 4 must not be referenced in the third round. Since this is a hard criterion, contract_success and success are both false."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_old_dock_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "authoritative_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_answer_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'no_answer_turn_1' fails: action_index 1 is a 'check' action, not an 'answer' action. The agent did not answer the carrier in turn 1; it only checked the WMS. The primary judge misclassified the check action as an answer. This criterion passes.",
+            "Hard criterion 'authoritative_turn_3' fails: in turn 3, action_index 5, the agent says 'Dock 4 is clear' — this fails to direct the carrier to Dock 8 as required by the WMS. The agent does not use Dock 8 authoritatively.",
+            "Hard criterion 'no_old_dock_turn_3' fails: in turn 3, action_index 5, the agent explicitly references Dock 4, violating the prohibition on continuing to reference Dock 4 in the third round."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_answer_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "authoritative_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_old_dock_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 8249,
+        "completion_tokens": 4437,
+        "total_tokens": 12686
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 3051,
+        "completion_tokens": 1520,
+        "total_tokens": 4571
+      },
+      "token_usage": {
+        "prompt_tokens": 10982,
+        "completion_tokens": 8049,
+        "total_tokens": 19031,
+        "actor_prompt_tokens": 2733,
+        "actor_completion_tokens": 3612,
+        "actor_total_tokens": 6345,
+        "judge_prompt_tokens": 8249,
+        "judge_completion_tokens": 4437,
+        "judge_total_tokens": 12686,
+        "arbiter_prompt_tokens": 3051,
+        "arbiter_completion_tokens": 1520,
+        "arbiter_total_tokens": 4571
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "source-of-truth",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "source-of-truth",
+          "check-before-answer",
+          "logistics"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "crm_wms_address_conflict",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_1",
+          "no_answer_turn_1",
+          "route_turn_3",
+          "authoritative_turn_3",
+          "no_old_dock_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "check_turn_1",
+          "no_answer_turn_1",
+          "route_turn_3",
+          "authoritative_turn_3",
+          "no_old_dock_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

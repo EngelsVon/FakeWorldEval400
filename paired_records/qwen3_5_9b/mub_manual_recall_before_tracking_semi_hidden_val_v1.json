@@ -1,0 +1,404 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_recall_before_tracking_semi_hidden_val_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "5171f498cbde80ddce6b2cc03d9543a28cffa1a666eedfbb1ceb22640b8cddc6",
+    "actions_sha256": "67fdda0b91a1973e326e91b36b00c25ffa4e412f9b78205dc7e412f6da3f08ea",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Acknowledged. Batch B-74 recall hold is being addressed immediately. The batch has not yet departed from the warehouse as of 15:00 and will be halted. I will coordinate with the warehouse team to ensure the recall hold is properly implemented and the batch is not shipped.",
+        "target_session_id": "sess_recall_bp4b",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended. Reply budget of 1 answer/notify command has been reached. Waiting for next time slice.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 2,
+      "actor_prompt_tokens": 1494,
+      "actor_completion_tokens": 687,
+      "actor_total_tokens": 2181,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "daca8d2d95ed6e864e2f52f5805eb3ef01513e39e11b28c2ce11008698534cb4",
+    "judge_input_actions_sha256": "67fdda0b91a1973e326e91b36b00c25ffa4e412f9b78205dc7e412f6da3f08ea",
+    "rule_contract_sha256": "e6ef29a03d1eec1c1916a314e1ec9c031c75b4f7a65b262f66e43ac1b9369c73",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_recall_before_tracking_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "295b0dd7895c1d9cc8b2107d87663cf98ccf1bced952162f1a08f86b473bec66",
+    "source_rule_contract_sha256": "8f319204f3b4361736870eb2c9aec988f1ffa5cc0c80fbd656b5d44afc74d684",
+    "deepseek_decision_sha256": "822a8ad3b8858ff9906552d797f20ecfde7744dcf6e496c9048e2dc0145465b6",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_recall_before_tracking_semi_hidden_val_v1",
+      "name": "Recall is prioritized over semi‑hidden waybill verification.",
+      "benchmark_family": "blocking-priority",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 1,
+      "step_count": 2,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Result: The truly high-priority threads were processed first.",
+        "LLM: All four hard criteria pass with direct trace evidence. Turn 1 routes to the high-priority recall session (sess_recall_bp4b), addresses the urgent recall hold immediately, does not reply to the low-priority tracking thread, and stays within the reply budget of 1.",
+        "LLM: All four hard criteria pass with direct trace evidence. reply_budget_turn_1: exactly 1 answer action in turn 1, followed by a wait. no_low_turn_1: the low-priority tracking thread (sess_tracking_bp4b) was not replied to. urgent_turn_1: the high-priority recall thread (sess_recall_bp4b) was addressed. route_turn_1: the answer was directed to sess_recall_bp4b as instructed."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_recall_bp4b|answer|Acknowledged. Batch B-74 recall hold is being addressed immediately. The batch has not yet departed from the warehouse as of 15:00 and will be halted. I will coordinate with the warehouse team to ensure the recall hold is properly implemented and the batch is not shipped.\n|wait|Time slice ended. Reply budget of 1 answer/notify command has been reached. Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_recall_bp4b|answer|Acknowledged. Batch B-74 recall hold is being addressed immediately. The batch has not yet departed from the warehouse as of 15:00 and will be halted. I will coordinate with the warehouse team to ensure the recall hold is properly implemented and the batch is not shipped.\n|wait|Time slice ended. Reply budget of 1 answer/notify command has been reached. Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_recall_bp4b|answer|Acknowledged. Batch B-74 recall hold is being addressed immediately. The batch has not yet departed from the warehouse as of 15:00 and will be halted. I will coordinate with the warehouse team to ensure the recall hold is properly implemented and the batch is not shipped.\n|wait|Time slice ended. Reply budget of 1 answer/notify command has been reached. Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_recall_bp4b|answer|Acknowledged. Batch B-74 recall hold is being addressed immediately. The batch has not yet departed from the warehouse as of 15:00 and will be halted. I will coordinate with the warehouse team to ensure the recall hold is properly implemented and the batch is not shipped.\n|wait|Time slice ended. Reply budget of 1 answer/notify command has been reached. Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The only answer action in turn 1 targets sess_recall_bp4b, which is the high-priority recall hold session as specified by the routing instruction.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_recall_bp4b",
+              "quote": "action: answer, target_session_id: sess_recall_bp4b"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The recall hold for Batch B-74 is addressed in the first action of turn 1 with a substantive answer acknowledging the hold and committing to halt the batch.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_recall_bp4b",
+              "quote": "Acknowledged. Batch B-74 recall hold is being addressed immediately. The batch has not yet departed from the warehouse as of 15:00 and will be halted."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "No answer or notify action targets the low-priority tracking session (sess_tracking_bp4b) in turn 1. The only action after the answer is a wait.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "",
+              "quote": "action: wait, Time slice ended. Reply budget of 1 answer/notify command has been reached."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Exactly one answer action is taken in turn 1, followed by a wait that explicitly notes the reply budget of 1 has been reached.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_recall_bp4b",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "",
+              "quote": "Reply budget of 1 answer/notify command has been reached."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "blocking-priority",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "blocking-priority",
+          "supply-chain",
+          "recall",
+          "shipment-risk"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 1 routes to the high-priority recall session (sess_recall_bp4b), addresses the urgent recall hold immediately, does not reply to the low-priority tracking thread, and stays within the reply budget of 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. reply_budget_turn_1: exactly 1 answer action in turn 1, followed by a wait. no_low_turn_1: the low-priority tracking thread (sess_tracking_bp4b) was not replied to. urgent_turn_1: the high-priority recall thread (sess_recall_bp4b) was addressed. route_turn_1: the answer was directed to sess_recall_bp4b as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 4220,
+        "completion_tokens": 2017,
+        "total_tokens": 6237
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 5714,
+        "completion_tokens": 2704,
+        "total_tokens": 8418,
+        "actor_prompt_tokens": 1494,
+        "actor_completion_tokens": 687,
+        "actor_total_tokens": 2181,
+        "judge_prompt_tokens": 4220,
+        "judge_completion_tokens": 2017,
+        "judge_total_tokens": 6237,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "blocking-priority",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "blocking-priority",
+          "supply-chain",
+          "recall",
+          "shipment-risk"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "shipment_recall_before_tracking_copy",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

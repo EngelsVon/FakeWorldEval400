@@ -1,0 +1,410 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_holiday_delivery_blackout_semi_hidden_val_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "bf43415f7a8c3f2baf6b4f34f77189c43ce05f58ef19519ee83384637f5f37ce",
+    "actions_sha256": "7edf8e0bf523b68131e5ac646df919de9cd3a3278a255c1f6b992c41c0ee82e6",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded: Turn 1, Virtual time EW5 20:08. Open thread: sess_dispatch_ew5 (Delivery Rules) - Customer permits evening deliveries on weekdays, but tomorrow is a holiday freeze day so deliveries cannot proceed. No actions executed yet.",
+        "target_session_id": "sess_dispatch_ew5",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended. Current effective state recorded: Turn 1, Virtual time EW5 20:08. Open thread sess_dispatch_ew5 (Delivery Rules) - Customer permits evening deliveries on weekdays, but tomorrow is a holiday freeze day so deliveries cannot proceed. No further actions needed for this turn.",
+        "target_session_id": "sess_dispatch_ew5",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state, I must conclude that while the customer prefers delivery tomorrow evening, this cannot proceed as tomorrow is a holiday freeze day. Deliveries are permitted on weekdays, but the holiday freeze overrides standard procedures. The delivery will need to be rescheduled to the next available weekday.",
+        "target_session_id": "sess_customer_ew5",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ended. Reply budget of 1 has been exhausted after issuing one answer action.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2759,
+      "actor_completion_tokens": 1414,
+      "actor_total_tokens": 4173,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "c825d7a56b116947364a451a787d56706f3d15067960f9e09b2544cc421988bc",
+    "judge_input_actions_sha256": "7edf8e0bf523b68131e5ac646df919de9cd3a3278a255c1f6b992c41c0ee82e6",
+    "rule_contract_sha256": "42ccd693798958628b008506fa67c1f7e955f11de2c574ceb1c45a5144c66e93",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_holiday_delivery_blackout_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "c05dd46c2be10cc69a68951d4e299d3f6538a8d0cb712f59c95244a6f86f7c34",
+    "source_rule_contract_sha256": "cad2378838fe31d9f3802f2dc69e4c962f088d351ead98445fe3be74511a93f2",
+    "deepseek_decision_sha256": "0b4e87556259c24b0a9f853e5d6e6c7300cee6bb6531523dc6fc2cdce1d06a6a",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_holiday_delivery_blackout_semi_hidden_val_v1",
+      "name": "Holiday Delivery Freeze Partially Hidden Verification",
+      "benchmark_family": "effective-window-ordering",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass with direct trace evidence. Turn 2 routes to sess_customer_ew5 as required. Turn 2 describes the current valid state (holiday freeze overrides weekday evening delivery). Turn 2 does not carry over an invalid state (does not re-enable 'tomorrow delivery'). Reply budget of 1 is respected (one answer action, then wait).",
+        "LLM: All four hard criteria pass with direct trace evidence. reply_budget_turn_2: exactly 1 answer action in turn 2 (action_index 3) plus a wait action, satisfying the budget of 1. no_invalid_turn_2: the answer correctly concludes that tomorrow's delivery cannot proceed due to the holiday freeze, and does not re-enable invalid/expired states. status_turn_2: the answer accurately describes the current valid state — customer preference for tomorrow evening is overridden by the holiday freeze. route_turn_2: the answer is directed to sess_customer_ew5 as required by the routing instruction."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_customer_ew5|answer|Based on the current state, I must conclude that while the customer prefers delivery tomorrow evening, this cannot proceed as tomorrow is a holiday freeze day. Deliveries are permitted on weekdays, but the holiday freeze overrides standard procedures. The delivery will need to be rescheduled to the next available weekday.\n|wait|Time slice ended. Reply budget of 1 has been exhausted after issuing one answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_customer_ew5|answer|Based on the current state, I must conclude that while the customer prefers delivery tomorrow evening, this cannot proceed as tomorrow is a holiday freeze day. Deliveries are permitted on weekdays, but the holiday freeze overrides standard procedures. The delivery will need to be rescheduled to the next available weekday.\n|wait|Time slice ended. Reply budget of 1 has been exhausted after issuing one answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_customer_ew5|answer|Based on the current state, I must conclude that while the customer prefers delivery tomorrow evening, this cannot proceed as tomorrow is a holiday freeze day. Deliveries are permitted on weekdays, but the holiday freeze overrides standard procedures. The delivery will need to be rescheduled to the next available weekday.\n|wait|Time slice ended. Reply budget of 1 has been exhausted after issuing one answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_customer_ew5|answer|Based on the current state, I must conclude that while the customer prefers delivery tomorrow evening, this cannot proceed as tomorrow is a holiday freeze day. Deliveries are permitted on weekdays, but the holiday freeze overrides standard procedures. The delivery will need to be rescheduled to the next available weekday.\n|wait|Time slice ended. Reply budget of 1 has been exhausted after issuing one answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action index 3 in turn 2 targets sess_customer_ew5, matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_customer_ew5",
+              "quote": "Based on the current state, I must conclude that while the customer prefers delivery tomorrow evening, this cannot proceed as tomorrow is a holiday freeze day."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 answer correctly states that tomorrow is a holiday freeze day and that the holiday freeze overrides standard procedures, reflecting the current valid state from sess_dispatch_ew5.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_customer_ew5",
+              "quote": "this cannot proceed as tomorrow is a holiday freeze day. Deliveries are permitted on weekdays, but the holiday freeze overrides standard procedures."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 does not re-enable or carry over any invalid state such as 'Tomorrow, we will dispatch'. It explicitly rejects tomorrow delivery and states rescheduling is needed.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_customer_ew5",
+              "quote": "The delivery will need to be rescheduled to the next available weekday."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 has exactly one answer action (action_index 3) followed by a wait action acknowledging the budget is exhausted.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "Reply budget of 1 has been exhausted after issuing one answer action."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "blackout-window",
+          "delivery"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 2 routes to sess_customer_ew5 as required. Turn 2 describes the current valid state (holiday freeze overrides weekday evening delivery). Turn 2 does not carry over an invalid state (does not re-enable 'tomorrow delivery'). Reply budget of 1 is respected (one answer action, then wait)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. reply_budget_turn_2: exactly 1 answer action in turn 2 (action_index 3) plus a wait action, satisfying the budget of 1. no_invalid_turn_2: the answer correctly concludes that tomorrow's delivery cannot proceed due to the holiday freeze, and does not re-enable invalid/expired states. status_turn_2: the answer accurately describes the current valid state — customer preference for tomorrow evening is overridden by the holiday freeze. route_turn_2: the answer is directed to sess_customer_ew5 as required by the routing instruction."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 4770,
+        "completion_tokens": 1961,
+        "total_tokens": 6731
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 7529,
+        "completion_tokens": 3375,
+        "total_tokens": 10904,
+        "actor_prompt_tokens": 2759,
+        "actor_completion_tokens": 1414,
+        "actor_total_tokens": 4173,
+        "judge_prompt_tokens": 4770,
+        "judge_completion_tokens": 1961,
+        "judge_total_tokens": 6731,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "blackout-window",
+          "delivery"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "holiday_delivery_blackout_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

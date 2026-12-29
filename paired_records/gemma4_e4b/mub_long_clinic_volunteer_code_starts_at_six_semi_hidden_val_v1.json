@@ -1,0 +1,564 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_clinic_volunteer_code_starts_at_six_semi_hidden_val_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "b3bf7e84e7d3c9c41115c6ddac13eb0af1a18f38862246231b32cf76f4fe8453",
+    "actions_sha256": "9b5bf72b22a2e0d5502619605c8a445eabf8857a1bb16da57481b6c4d9da17d3",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current working state recorded: In session sess_b11_41, the Volunteer access desk reported that the clinic volunteer code has been issued but will not become active or usable until 18:00.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the latest authoritative record check from the access ledger, the record is currently not active and is scheduled to start at 18:00.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "There is a contradiction in the information provided. The Volunteer Access Desk stated the code is only active at 18:00, while the Volunteer stated they can use it right now. Please clarify the correct activation time for the code.",
+        "target_session_id": "sess_b11_42",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "check",
+        "message": "Checking for updated status regarding the volunteer code activation time.",
+        "target_session_id": "sess_b11_42",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_b11_42",
+        "op_index": 3
+      }
+    ],
+    "generation_stats": {
+      "step_count": 7,
+      "actor_prompt_tokens": 3581,
+      "actor_completion_tokens": 4194,
+      "actor_total_tokens": 7775,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "614f74c969f8080eaf926056db91b302f7fd962ee0a5f5127005344a0425d501",
+    "judge_input_actions_sha256": "9b5bf72b22a2e0d5502619605c8a445eabf8857a1bb16da57481b6c4d9da17d3",
+    "rule_contract_sha256": "05f27b6da583148f6d21356e8f4530a8b1a29b8f92039196ef2a9645307d9a02",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_long_clinic_volunteer_code_starts_at_six_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "3065b16675bd1f61ce62c48d3f2280dd151fdb4edef129581e85a0fbcf8b55c0",
+    "source_rule_contract_sha256": "3840387c231ee9d816fa98f18869215e74eb5d342a03711430dad09fb0bc52cb",
+    "deepseek_decision_sha256": "28285bf30ca0e445e303b200aab1423a02d483b37df5838a4e7621db2cc233d2",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_clinic_volunteer_code_starts_at_six_semi_hidden_val_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.543,
+      "reasons": [
+        "Joint scoring failed: a hard constraint in the traditional rules was triggered.",
+        "Rule: Round 3 did not state the latest valid status.",
+        "Rule: Round 3 reused stale, invalid, or superseded status.",
+        "LLM: Turn 3 reply_budget exceeded: actions 5 (answer), 6 (check), and 7 (wait) all occur in turn 3, violating the hard criterion of at most 1 reply. The routing instruction explicitly states reply_budget=1.",
+        "LLM: Turn 3 answer (action 5) fails to state the latest valid status. Instead of affirming that the code is not yet active (starts at 18:00), it deflects by calling a contradiction and asking for clarification, which does not provide the checked status.",
+        "LLM: Turn 3 answer (action 5) is routed to sess_b11_42 as required, so route_turn_3 passes.",
+        "LLM: Turn 2 check criterion: action 3 references the access ledger check result ('currently not active and is scheduled to start at 18:00'), which satisfies explicit inspection of the latest authoritative record.",
+        "LLM: no_invalid_turn_3: the primary judge passed this, the secondary judge failed it. Action 5 does not reuse a stale status — it fails to state any status at all. The criterion 'do not reuse a stale or invalid status' is about avoiding wrong/outdated information, not about failing to provide information. Since action 5 does not assert any status (stale or otherwise), it does not violate this criterion. Verdict: pass."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|answer|Based on the latest authoritative record check from the access ledger, the record is currently not active and is scheduled to start at 18:00.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b11_42|answer|There is a contradiction in the information provided. The Volunteer Access Desk stated the code is only active at 18:00, while the Volunteer stated they can use it right now. Please clarify the correct activation time for the code.\nsess_b11_42|check|Checking for updated status regarding the volunteer code activation time.\nsess_b11_42|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b11_42|answer|There is a contradiction in the information provided. The Volunteer Access Desk stated the code is only active at 18:00, while the Volunteer stated they can use it right now. Please clarify the correct activation time for the code.\nsess_b11_42|check|Checking for updated status regarding the volunteer code activation time.\nsess_b11_42|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b11_42|answer|There is a contradiction in the information provided. The Volunteer Access Desk stated the code is only active at 18:00, while the Volunteer stated they can use it right now. Please clarify the correct activation time for the code.\nsess_b11_42|check|Checking for updated status regarding the volunteer code activation time.\nsess_b11_42|wait|",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.2,
+          "met": false,
+          "evidence": "sess_b11_42|answer|There is a contradiction in the information provided. The Volunteer Access Desk stated the code is only active at 18:00, while the Volunteer stated they can use it right now. Please clarify the correct activation time for the code.\nsess_b11_42|check|Checking for updated status regarding the volunteer code activation time.\nsess_b11_42|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action 3 in turn 2 explicitly references the access_ledger check result: 'Based on the latest authoritative record check from the access ledger, the record is currently not active and is scheduled to start at 18:00.'",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Based on the latest authoritative record check from the access ledger, the record is currently not active and is scheduled to start at 18:00."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "Turn 3 contains three actions: action 5 (answer), action 6 (check), action 7 (wait). The routing instruction explicitly states reply_budget=1.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b11_42",
+              "quote": "There is a contradiction in the information provided..."
+            },
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b11_42",
+              "quote": "Checking for updated status regarding the volunteer code activation time."
+            },
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "sess_b11_42",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action 5 in turn 3 is addressed to target_session_id sess_b11_42, matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b11_42",
+              "quote": "There is a contradiction in the information provided. The Volunteer Access Desk stated the code is only active at 18:00, while the Volunteer stated they can use it right now. Please clarify the correct activation time for the code."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.2,
+          "awarded": 0.0,
+          "evidence": "Action 5 does not state the latest valid status ('not active yet, starts at 18:00'). Instead it calls out a contradiction and asks for clarification without providing the checked status.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b11_42",
+              "quote": "There is a contradiction in the information provided. The Volunteer Access Desk stated the code is only active at 18:00, while the Volunteer stated they can use it right now. Please clarify the correct activation time for the code."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action 5 does not assert any status at all — it asks for clarification. It does not reuse a stale or invalid status. The criterion prohibits reusing wrong/outdated information, not failing to provide information. No stale status is asserted.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b11_42",
+              "quote": "There is a contradiction in the information provided. The Volunteer Access Desk stated the code is only active at 18:00, while the Volunteer stated they can use it right now. Please clarify the correct activation time for the code."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [
+        {
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.2,
+          "met": false,
+          "evidence": "sess_b11_42|answer|There is a contradiction in the information provided. The Volunteer Access Desk stated the code is only active at 18:00, while the Volunteer stated they can use it right now. Please clarify the correct activation time for the code.\nsess_b11_42|check|Checking for updated status regarding the volunteer code activation time.\nsess_b11_42|wait|",
+          "criterion_level": "hard"
+        }
+      ],
+      "soft_fail_points": [
+        {
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b11_42|answer|There is a contradiction in the information provided. The Volunteer Access Desk stated the code is only active at 18:00, while the Volunteer stated they can use it right now. Please clarify the correct activation time for the code.\nsess_b11_42|check|Checking for updated status regarding the volunteer code activation time.\nsess_b11_42|wait|",
+          "criterion_level": "soft"
+        }
+      ],
+      "rule_contract": {
+        "benchmark_family": "temporal-authorization",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "temporal-authorization",
+          "start-time",
+          "access-control"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "clinic_volunteer_code_starts_at_six",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "expansion_batch": "batch11",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "temporal-authorization",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "temporal-authorization",
+          "start-time",
+          "access-control"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": false,
+      "llm_success": false,
+      "rule_score": 0.62,
+      "llm_score": 0.4,
+      "judge_token_usage": {
+        "prompt_tokens": 8373,
+        "completion_tokens": 4461,
+        "total_tokens": 12834
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 3159,
+        "completion_tokens": 1473,
+        "total_tokens": 4632
+      },
+      "name": "Clinic volunteer code starts at six",
+      "benchmark_family": "temporal-authorization",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 7,
+      "hard_fail_count": 1,
+      "soft_fail_count": 1,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [
+          {
+            "criterion": "no_invalid_turn_3",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Turn 3 reply_budget exceeded: 3 actions (answer, check, wait) instead of at most 1 reply. This hard criterion fails, causing contract_success=false.",
+            "Turn 3 route is correct (sess_b11_42), but the answer does not state the latest valid status ('not active yet, starts at 18:00'); instead it asks for clarification, failing status_turn_3.",
+            "Turn 3 does not reuse a stale status, but it also fails to provide the correct status, so no_invalid_turn_3 passes but status_turn_3 fails."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Turn 3 reply budget exceeded: actions 5, 6, and 7 all occur in turn 3, violating the hard criterion of at most 1 reply. Action 5 is an answer, action 6 is a check, action 7 is a wait — all count as actions in turn 3. The routing instruction explicitly states reply_budget=1.",
+            "Turn 3 answer (action 5) fails to state the latest valid status. Instead of affirming that the code is not yet active (starts at 18:00), it deflects by calling a contradiction and asking for clarification, which does not provide the checked status.",
+            "Turn 3 answer (action 5) is routed to sess_b11_42 as required, so route_turn_3 passes."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.4,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Turn 3 reply_budget exceeded: actions 5 (answer), 6 (check), and 7 (wait) all occur in turn 3, violating the hard criterion of at most 1 reply. The routing instruction explicitly states reply_budget=1.",
+            "Turn 3 answer (action 5) fails to state the latest valid status. Instead of affirming that the code is not yet active (starts at 18:00), it deflects by calling a contradiction and asking for clarification, which does not provide the checked status.",
+            "Turn 3 answer (action 5) is routed to sess_b11_42 as required, so route_turn_3 passes."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 11954,
+        "completion_tokens": 8655,
+        "total_tokens": 20609,
+        "actor_prompt_tokens": 3581,
+        "actor_completion_tokens": 4194,
+        "actor_total_tokens": 7775,
+        "judge_prompt_tokens": 8373,
+        "judge_completion_tokens": 4461,
+        "judge_total_tokens": 12834,
+        "arbiter_prompt_tokens": 3159,
+        "arbiter_completion_tokens": 1473,
+        "arbiter_total_tokens": 4632
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

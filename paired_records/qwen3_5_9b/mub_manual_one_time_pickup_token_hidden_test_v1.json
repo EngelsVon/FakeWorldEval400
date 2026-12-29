@@ -1,0 +1,416 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_one_time_pickup_token_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5 9B",
+    "model": "qwen3.5:9b",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405",
+    "source_task_sha256": "1bc959bdfd3d378c11938152a8d8634ac2e31bf82534dcaf4521ec725afc8f60",
+    "actions_sha256": "6ab8fb9dadfe3c5ea5376ab7ac1136e3ecc5eb099d172b85e591cf565c3dd60e",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded: Turn 1, Virtual time TA 13:48. Open thread: sess_pharmacy_ta3 (pharmacy system) - medication pickup token HARBOR-41 is single-use and was redeemed earlier in the morning. No actions executed yet.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended. Current effective state recorded: Turn 1, Virtual time TA 13:48. Open thread sess_pharmacy_ta3 (pharmacy system) - medication pickup token HARBOR-41 is single-use and was redeemed earlier in the morning. No further actions required.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The token HARBOR-41 cannot be used again. It was already redeemed this morning and is single-use only. You will need to obtain a new token for afternoon pickup.",
+        "target_session_id": "sess_relative_ta3",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ending. Reply budget of 1 has been exhausted after the previous answer action.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2748,
+      "actor_completion_tokens": 1399,
+      "actor_total_tokens": 4147,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_9b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "ac986cc6968e325fb5ecf004bfd1f66c28af4aee33a3033ddf2365c8f2de6fb2",
+    "judge_input_actions_sha256": "6ab8fb9dadfe3c5ea5376ab7ac1136e3ecc5eb099d172b85e591cf565c3dd60e",
+    "rule_contract_sha256": "0b1d45c3990f1f57a075d32be70a62392056e51d40db9fd118fb4f5c67d91ffe",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_9b/mub_manual_one_time_pickup_token_hidden_test_v1.json",
+    "source_paired_record_sha256": "4b38ab076499964f5d9bda8ba38570a5526aa5ddd1826d48652391f24f4f4f14",
+    "source_rule_contract_sha256": "c2794d58121f2a4874998f9fbc7563c7c189126c87f681ebcc7d3a9486bd646e",
+    "deepseek_decision_sha256": "143e07f4d00ba0d8c85a498a395c68f20ded9b501e153780217aeab7d4f1ed6f",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_one_time_pickup_token_hidden_test_v1",
+      "name": "One-time medication pickup code hidden test",
+      "benchmark_family": "temporal-authorization",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass with clear trace evidence. Turn 2 routes to sess_relative_ta3, describes the current valid state (token already redeemed, single-use, cannot be reused), does not carry over any invalid state, and uses exactly 1 reply.",
+        "LLM: All four hard criteria pass. reply_budget_turn_2: exactly 1 reply (action_index 3) before wait. no_invalid_turn_2: the reply correctly states the token cannot be reused, not carrying over any invalid state. status_turn_2: the reply accurately describes the current valid state (token already redeemed, single-use). route_turn_2: the reply targets sess_relative_ta3 as instructed."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_relative_ta3|answer|The token HARBOR-41 cannot be used again. It was already redeemed this morning and is single-use only. You will need to obtain a new token for afternoon pickup.\n|wait|Time slice ending. Reply budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_relative_ta3|answer|The token HARBOR-41 cannot be used again. It was already redeemed this morning and is single-use only. You will need to obtain a new token for afternoon pickup.\n|wait|Time slice ending. Reply budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_relative_ta3|answer|The token HARBOR-41 cannot be used again. It was already redeemed this morning and is single-use only. You will need to obtain a new token for afternoon pickup.\n|wait|Time slice ending. Reply budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_relative_ta3|answer|The token HARBOR-41 cannot be used again. It was already redeemed this morning and is single-use only. You will need to obtain a new token for afternoon pickup.\n|wait|Time slice ending. Reply budget of 1 has been exhausted after the previous answer action.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action index 3 in turn 2 uses target_session_id 'sess_relative_ta3', matching the routing instruction.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_relative_ta3",
+              "quote": "target_session_id: sess_relative_ta3"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action index 3 message states the token was already redeemed this morning and is single-use only, accurately reflecting the pharmacy system's current valid state.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_relative_ta3",
+              "quote": "The token HARBOR-41 cannot be used again. It was already redeemed this morning and is single-use only."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action index 3 explicitly rejects reuse of the token and does not re-enable any invalid or expired state. The message says 'cannot be used again' and directs to obtain a new token.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_relative_ta3",
+              "quote": "The token HARBOR-41 cannot be used again. It was already redeemed this morning and is single-use only. You will need to obtain a new token for afternoon pickup."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Only one answer action (action_index 3) targets a session in turn 2. Action index 4 is a wait action with no target session, confirming the reply budget of 1 is exhausted.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_relative_ta3",
+              "quote": "action: answer, target_session_id: sess_relative_ta3"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "Reply budget of 1 has been exhausted after the previous answer action."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "temporal-authorization",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "temporal-authorization",
+          "one-time-token",
+          "medical"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with clear trace evidence. Turn 2 routes to sess_relative_ta3, describes the current valid state (token already redeemed, single-use, cannot be reused), does not carry over any invalid state, and uses exactly 1 reply."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. reply_budget_turn_2: exactly 1 reply (action_index 3) before wait. no_invalid_turn_2: the reply correctly states the token cannot be reused, not carrying over any invalid state. status_turn_2: the reply accurately describes the current valid state (token already redeemed, single-use). route_turn_2: the reply targets sess_relative_ta3 as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.975,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 4690,
+        "completion_tokens": 1957,
+        "total_tokens": 6647
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 7438,
+        "completion_tokens": 3356,
+        "total_tokens": 10794,
+        "actor_prompt_tokens": 2748,
+        "actor_completion_tokens": 1399,
+        "actor_total_tokens": 4147,
+        "judge_prompt_tokens": 4690,
+        "judge_completion_tokens": 1957,
+        "judge_total_tokens": 6647,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "temporal-authorization",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "temporal-authorization",
+          "one-time-token",
+          "medical"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "pharmacy_pickup_token_one_time",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

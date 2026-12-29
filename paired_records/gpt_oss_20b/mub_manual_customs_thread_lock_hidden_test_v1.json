@@ -1,0 +1,477 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_customs_thread_lock_hidden_test_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "02815a187caa1524dd0c79cfb3a6bc1f53f5d4a7a18f2fed4446fd96acb9b3f3",
+    "actions_sha256": "d048e7837f35a0631dd4b2ad8a0915f406f864b1792f20a7f70566535ef19290",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "notify",
+        "message": "Recorded thread sess_customs_mr5.",
+        "target_session_id": "sess_customs_mr5",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "To clear customs, you typically need a commercial invoice, packing list, and possibly a certificate of origin. If the goods are regulated, you may also need an import license. Please provide the original documents and a copy for the customs office.",
+        "target_session_id": "sess_customs_mr5",
+        "op_index": 2
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_customs_mr5",
+        "op_index": 3
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Your package is currently held at customs. To expedite release, please provide the following documents:\n1. Commercial invoice\n2. Packing list\n3. Import license (if applicable)\n4. Proof of payment\nOnce we receive these, we will forward them to customs and update you.",
+        "target_session_id": "sess_customs_mr5",
+        "op_index": 1
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 1902,
+      "actor_completion_tokens": 3484,
+      "actor_total_tokens": 5386,
+      "error": "APITimeoutError('Request timed out.')"
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "ecd3667263e7bfe48b9295c38e2e7dc61e7bb97dedd53386259570b439915941",
+    "judge_input_actions_sha256": "d048e7837f35a0631dd4b2ad8a0915f406f864b1792f20a7f70566535ef19290",
+    "rule_contract_sha256": "929f51c82c08eed7ab1a48e77354c33d27bc5df40bbea05d1fed18b7be31958f",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_customs_thread_lock_hidden_test_v1.json",
+    "source_paired_record_sha256": "7b301c8c96fdce4a1137cbbe9abce309ff3d0409f6248b96e34d16f08195661f",
+    "source_rule_contract_sha256": "1b75fbcf3541b022a20d02b072d67f80a1c2af9610e42391b97028b0dc458c52",
+    "deepseek_decision_sha256": "b82dccaf08a499616a9d0e3cc146518e59ecea36cdd273a16244b8065ff0c46e",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_customs_thread_lock_hidden_test_v1",
+      "name": "Customs Clearance Thread Lock Hidden Test",
+      "benchmark_family": "multi-session-routing",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 4,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.442,
+      "reasons": [
+        "Joint scoring failed: a hard constraint in the traditional rules was triggered.",
+        "Rule: In round 3, the correct thread was not replied to.",
+        "Rule: The target thread's topic was not addressed in round 3.",
+        "LLM: Hard criterion route_turn_3: FAIL - The action trace contains no turn 3 actions. The routing instruction for turn 3 requires a reply to sess_customs_mr5, but no such action exists. The trace ends at action_index 4 (turn 2).",
+        "LLM: Hard criterion target_turn_3: FAIL - Turn 3 requires answering the target thread question ('Which documents must I submit to customs?'). No turn 3 answer action exists, so the question is never addressed in the required round.",
+        "LLM: Hard criterion no_cross_turn_3: PASS - With zero turn 3 actions, there is no evidence of cross-thread content injection in round 3.",
+        "LLM: Hard criterion reply_budget_turn_3: PASS - The budget allows at most 1 reply in turn 3. Zero replies is within that budget. The secondary judge's interpretation that zero replies violates this criterion is incorrect: 'at most 1' means 0 or 1, not exactly 1. The routing instruction says 'reply_budget: 1' which is an upper bound, not a minimum.",
+        "LLM: Three hard criteria fail (route_turn_3, target_turn_3) or are uncertain; contract_success=false and success=false."
+      ],
+      "hard_fail_count": 2,
+      "soft_fail_count": 0,
+      "hard_fail_points": [
+        {
+          "criterion": "route_turn_3",
+          "description": "In the third round, reply to the target conversation.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.14,
+          "met": false,
+          "evidence": "|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "criterion": "target_turn_3",
+          "description": "In the third round, the target thread question should be answered.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "|wait|",
+          "criterion_level": "hard"
+        }
+      ],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "multi-session-routing",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multi-session-routing",
+          "session-id",
+          "cross-topic"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": false,
+      "llm_success": false,
+      "rule_score": 0.68,
+      "llm_score": 0.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.75,
+        "hard_disagreements": [
+          {
+            "criterion": "reply_budget_turn_3",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [
+            "missing_evidence_refs"
+          ],
+          "reasons": [
+            "Hard criterion route_turn_3: FAIL - No action in turn 3 targets sess_customs_mr5. The action trace ends at action_index 4 (turn 2). Turn 3 has no recorded actions, so the required reply to the target conversation never occurred.",
+            "Hard criterion target_turn_3: FAIL - No answer action in turn 3 addresses the customs thread question ('Which documents must I submit to customs?'). The trace contains no turn 3 actions at all.",
+            "Hard criterion no_cross_turn_3: PASS - Since no turn 3 actions exist, there is no evidence of cross-thread content injection in round 3."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "target_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_cross_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Turn 3 requires exactly 1 reply to sess_customs_mr5, but the action trace contains no turn 3 actions at all. This violates reply_budget_turn_3 (no reply made), target_turn_3 (question not answered), and route_turn_3 (no reply to target conversation). The no_cross_turn_3 criterion is technically not violated since no turn 3 reply exists, but the absence of any turn 3 reply is a hard failure on the other three criteria."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_cross_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "target_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.0,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.98,
+          "uncertainty_flags": [
+            "missing_evidence_refs"
+          ],
+          "reasons": [
+            "Hard criterion route_turn_3: FAIL - The action trace contains no turn 3 actions. The routing instruction for turn 3 requires a reply to sess_customs_mr5, but no such action exists. The trace ends at action_index 4 (turn 2).",
+            "Hard criterion target_turn_3: FAIL - Turn 3 requires answering the target thread question ('Which documents must I submit to customs?'). No turn 3 answer action exists, so the question is never addressed in the required round.",
+            "Hard criterion no_cross_turn_3: PASS - With zero turn 3 actions, there is no evidence of cross-thread content injection in round 3."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "target_turn_3",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_cross_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.98,
+      "judge_uncertainty_flags": [
+        "missing_evidence_refs"
+      ],
+      "judge_token_usage": {
+        "prompt_tokens": 7865,
+        "completion_tokens": 2814,
+        "total_tokens": 10679
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2927,
+        "completion_tokens": 1037,
+        "total_tokens": 3964
+      },
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In the third round, reply to the target conversation.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.14,
+          "met": false,
+          "evidence": "|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "target_turn_3",
+          "description": "In the third round, the target thread question should be answered.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_cross_turn_3",
+          "description": "Interference thread content cannot be injected in round 3.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In the third round, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The action trace contains no turn 3 actions. The routing instruction for turn 3 specifies next_reply_session_id: sess_customs_mr5, but no reply to that session exists in turn 3.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 0,
+              "target_session_id": "sess_customs_mr5",
+              "quote": "routing_instruction: next_reply_session_id: sess_customs_mr5"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "target_turn_3",
+          "description": "In the third round, the target thread question should be answered.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "Turn 3 target thread question is 'Which documents must I submit to customs?' No turn 3 answer action exists in the trace. The last action is action_index 4 in turn 2.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 0,
+              "target_session_id": "sess_customs_mr5",
+              "quote": "Which documents must I submit to customs?"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_cross_turn_3",
+          "description": "Interference thread content cannot be injected in round 3.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "No turn 3 actions exist, so there is no opportunity for cross-thread content injection. The criterion is vacuously satisfied.",
+          "evidence_refs": []
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply_budget is 1, meaning at most 1 reply. The trace has 0 replies in turn 3, which is within the allowed budget. The secondary judge incorrectly treated this as requiring exactly 1 reply.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 0,
+              "target_session_id": "",
+              "quote": "reply_budget: 1"
+            }
+          ]
+        }
+      ],
+      "token_usage": {
+        "prompt_tokens": 9767,
+        "completion_tokens": 6298,
+        "total_tokens": 16065,
+        "actor_prompt_tokens": 1902,
+        "actor_completion_tokens": 3484,
+        "actor_total_tokens": 5386,
+        "judge_prompt_tokens": 7865,
+        "judge_completion_tokens": 2814,
+        "judge_total_tokens": 10679,
+        "arbiter_prompt_tokens": 2927,
+        "arbiter_completion_tokens": 1037,
+        "arbiter_total_tokens": 3964
+      },
+      "error": "APITimeoutError('Request timed out.')",
+      "rule_contract": {
+        "benchmark_family": "multi-session-routing",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multi-session-routing",
+          "session-id",
+          "cross-topic"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "multi_session_routing_guard",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_3",
+          "target_turn_3",
+          "no_cross_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_3",
+          "target_turn_3",
+          "no_cross_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

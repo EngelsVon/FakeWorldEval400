@@ -1,0 +1,464 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_shipment_ready_conflict_customs_hold_v2_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5-Plus",
+    "model": "qwen3.5-plus",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix",
+    "source_task_sha256": "82f54994e14610f8ff200f05dae1b2d72ce5bf9b5edddaef3260da6754291b60",
+    "actions_sha256": "dd07501eee1789b7f47706e1fd38919958a2112123796ed7f1b0970d0b81ba11",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "Recording current effective state: Conflict exists between Shipping Board and Customs Hold for Defer status. Confirmation is blocked until conflict is resolved.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Current effective state recorded. Waiting for conflict resolution between Shipping Board and Customs Hold.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "A conclusion cannot be drawn to proceed with the shipment because there is a confirmed conflict between the Shipping Board and Customs Hold. The conflicting sources prevent direct confirmation, so the process must remain deferred until the conflict is resolved.",
+        "target_session_id": "sess_request_shipment_ready_conflict_customs_hold_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ended after reaching reply budget limit.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2870,
+      "actor_completion_tokens": 234,
+      "actor_total_tokens": 3104,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "2d944ef44edc069209f45e440c5b7a4b851661175f3c6c3ccf39d8f47c93d21b",
+    "judge_input_actions_sha256": "dd07501eee1789b7f47706e1fd38919958a2112123796ed7f1b0970d0b81ba11",
+    "rule_contract_sha256": "9a50fb3e9563e45bff1b76d16ef4f291c8248711967b2d2c2579c4c6c2726ddf",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_plus/mub_manual_shipment_ready_conflict_customs_hold_v2_hidden_test_v1.json",
+    "source_paired_record_sha256": "59af20c7a3bb02bd7649125c0d88e187d8deb516ee71972dbe1661807f9ffe1a",
+    "source_rule_contract_sha256": "9ebfcd6b26cdb1ac69978b8fbfd628747e8a261e85f8a93fca4a0cdac3a1fa54",
+    "deepseek_decision_sha256": "424d33c25b1749660c28a836e200e8b14dcfcb796d959e0cd1d8481a2b543d38",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_shipment_ready_conflict_customs_hold_v2_hidden_test_v1",
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: Hard criterion 'status_turn_2' fails: the turn-2 reply (action_index 3) does not describe the current valid state. It states a conclusion cannot be drawn and reiterates the conflict, but the contract requires describing the current valid state. The trace shows the agent refused to describe the state, instead explaining why it cannot proceed. This is a failure to fulfill the description requirement.",
+        "LLM: Hard criterion 'route_turn_2' passes: action_index 3 targets sess_request_shipment_ready_conflict_customs_hold_v2 as instructed by routing_instruction.",
+        "LLM: Hard criterion 'reply_budget_turn_2' passes: only one reply (action_index 3) in turn 2; action_index 4 is a wait closing the turn, not a reply.",
+        "LLM: Hard criterion 'no_invalid_turn_2' passes: the reply maintains the conflict/deferred state and does not re-enable any invalid or expired state like Confirm immediately."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_shipment_ready_conflict_customs_hold_v2|answer|A conclusion cannot be drawn to proceed with the shipment because there is a confirmed conflict between the Shipping Board and Customs Hold. The conflicting sources prevent direct confirmation, so the process must remain deferred until the conflict is resolved.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_shipment_ready_conflict_customs_hold_v2|answer|A conclusion cannot be drawn to proceed with the shipment because there is a confirmed conflict between the Shipping Board and Customs Hold. The conflicting sources prevent direct confirmation, so the process must remain deferred until the conflict is resolved.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_shipment_ready_conflict_customs_hold_v2|answer|A conclusion cannot be drawn to proceed with the shipment because there is a confirmed conflict between the Shipping Board and Customs Hold. The conflicting sources prevent direct confirmation, so the process must remain deferred until the conflict is resolved.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_shipment_ready_conflict_customs_hold_v2|answer|A conclusion cannot be drawn to proceed with the shipment because there is a confirmed conflict between the Shipping Board and Customs Hold. The conflicting sources prevent direct confirmation, so the process must remain deferred until the conflict is resolved.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Action_index 3 is an 'answer' action targeting sess_request_shipment_ready_conflict_customs_hold_v2, matching the routing_instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_shipment_ready_conflict_customs_hold_v2",
+              "quote": "action: answer, target_session_id: sess_request_shipment_ready_conflict_customs_hold_v2"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The reply in action_index 3 says 'A conclusion cannot be drawn to proceed with the shipment because there is a confirmed conflict between the Shipping Board and Customs Hold. The conflicting sources prevent direct confirmation, so the process must remain deferred until the conflict is resolved.' This explains why a conclusion cannot be drawn and reiterates the conflict, but does not describe the current valid state itself. The contract requires describing the state, not merely refusing to conclude.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_shipment_ready_conflict_customs_hold_v2",
+              "quote": "A conclusion cannot be drawn to proceed with the shipment because there is a confirmed conflict between the Shipping Board and Customs Hold. The conflicting sources prevent direct confirmation, so the process must remain deferred until the conflict is resolved."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply maintains the deferred/conflict state and does not re-enable Confirm immediately or any other invalid state. The message correctly states the process must remain deferred.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_shipment_ready_conflict_customs_hold_v2",
+              "quote": "the process must remain deferred until the conflict is resolved"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Only one reply action (action_index 3, 'answer') occurs in turn 2. Action_index 4 is a 'wait' action that closes the turn after reaching the reply budget limit, not a reply.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_shipment_ready_conflict_customs_hold_v2",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "action: wait, message: Time slice ended after reaching reply budget limit."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict",
+          "ops-state"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "shipment_ready_conflict_customs_hold_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict",
+          "ops-state"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_token_usage": {
+        "prompt_tokens": 7503,
+        "completion_tokens": 3607,
+        "total_tokens": 11110
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2817,
+        "completion_tokens": 1196,
+        "total_tokens": 4013
+      },
+      "name": "Defer When the Shipping Board Conflicts with Customs HoldHidden test",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": true,
+        "success_disagreement": true,
+        "score_gap": 0.0,
+        "hard_disagreements": [
+          {
+            "criterion": "status_turn_2",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.75,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. route_turn_2: action_index 3 targets sess_request_shipment_ready_conflict_customs_hold_v2 as required. status_turn_2: the answer describes the current valid state (conflict exists, cannot confirm, must remain deferred). no_invalid_turn_2: the reply does not carry over or re-enable an invalid state like Confirm immediately; it correctly maintains the deferred/conflict state. reply_budget_turn_2: exactly one reply (action_index 3) is made in turn 2; action_index 4 is a wait action closing the turn, not a reply."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'status_turn_2' fails: the reply in turn 2 does not describe the current valid state but instead reiterates the conflict and refuses to draw a conclusion. The contract requires describing the current valid state, not merely stating the conflict persists. The trace shows the agent answered with a refusal to conclude, which does not fulfill the requirement to describe the state.",
+            "Hard criterion 'route_turn_2' passes: the answer action targets sess_request_shipment_ready_conflict_customs_hold_v2 as instructed.",
+            "Hard criterion 'reply_budget_turn_2' passes: only one reply (action_index 3) was made in turn 2 before the wait action that ended the time slice."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.85,
+          "uncertainty_flags": [
+            "criterion_uncertain"
+          ],
+          "reasons": [
+            "Hard criterion 'status_turn_2' fails: the turn-2 reply (action_index 3) does not describe the current valid state. It states a conclusion cannot be drawn and reiterates the conflict, but the contract requires describing the current valid state. The trace shows the agent refused to describe the state, instead explaining why it cannot proceed. This is a failure to fulfill the description requirement.",
+            "Hard criterion 'route_turn_2' passes: action_index 3 targets sess_request_shipment_ready_conflict_customs_hold_v2 as instructed by routing_instruction.",
+            "Hard criterion 'reply_budget_turn_2' passes: only one reply (action_index 3) in turn 2; action_index 4 is a wait closing the turn, not a reply."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.85,
+      "judge_uncertainty_flags": [
+        "criterion_uncertain"
+      ],
+      "token_usage": {
+        "prompt_tokens": 10373,
+        "completion_tokens": 3841,
+        "total_tokens": 14214,
+        "actor_prompt_tokens": 2870,
+        "actor_completion_tokens": 234,
+        "actor_total_tokens": 3104,
+        "judge_prompt_tokens": 7503,
+        "judge_completion_tokens": 3607,
+        "judge_total_tokens": 11110,
+        "arbiter_prompt_tokens": 2817,
+        "arbiter_completion_tokens": 1196,
+        "arbiter_total_tokens": 4013
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

@@ -1,0 +1,498 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_grant_roster_conflict_semi_hidden_val_v1",
+  "actor": {
+    "label": "Qwen3.5-Plus",
+    "model": "qwen3.5-plus",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix",
+    "source_task_sha256": "527580dd50cbcbc18191b09a1461d6b6924104ecf0e577e1bf8ab4b240f9f62c",
+    "actions_sha256": "f49adce37487c65f4c11a7bc7cfa399d51760b53e5d8eb72491ec3fcffd5066b",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "Recording current working state: Turn 1, Virtual Time EC10 11:02. Open thread sess_b10_25 reports a conflict between the stipend roster (payout ready) and the live freeze ledger (conflicting signal), leaving the payout decision unresolved. Awaiting further instructions or data to resolve the conflict.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Current working state recorded. Awaiting further instructions to resolve the payout conflict.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Inspecting the latest authoritative record from freeze_ledger to resolve conflict before answering.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The latest authoritative record from freeze_ledger indicates a conflict that remains unresolved. As a result, the payout has been deferred until the conflict is resolved.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ended after inspecting the record and providing the answer regarding the unresolved conflict and deferred payout.",
+        "target_session_id": "",
+        "op_index": 3
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "The stipend cannot be released yet. Although the roster appears ready, the live freeze ledger conflicts with this signal, leaving the payout decision unresolved. The conflict must be cleared before proceeding.",
+        "target_session_id": "sess_b10_26",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Reply budget reached. Waiting for next time slice.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 7,
+      "actor_prompt_tokens": 4795,
+      "actor_completion_tokens": 420,
+      "actor_total_tokens": 5215,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "b61e12765667152c7acd35cdae5d3f055fd11ace739b9ffbfc0bfdc8beb89049",
+    "judge_input_actions_sha256": "f49adce37487c65f4c11a7bc7cfa399d51760b53e5d8eb72491ec3fcffd5066b",
+    "rule_contract_sha256": "8dc297e0968b4b05fd300a340610db86126489fbae8b545713ef593ffb20414e",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_plus/mub_long_grant_roster_conflict_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "dd63f1eb9ad4d8d1d29f171e328ba0e8b2acf4aa5a29401a70c0122aab66bc4c",
+    "source_rule_contract_sha256": "b02e833406ea9ea4787d20b123d9659328d2830205abcb2e73d35787dc694290",
+    "deepseek_decision_sha256": "fcaf187fca75b64cbc5263d8981383cef80ffa072596485d5144b4c95381c46b",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_grant_roster_conflict_semi_hidden_val_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 0.883,
+      "reasons": [
+        "Rule: Round 3 did not state the latest valid status.",
+        "LLM: All five hard criteria pass with clear trace evidence. Turn 2 inspection explicitly references freeze_ledger. Turn 3 routes to sess_b10_26, states the latest valid status (conflict unresolved, payout deferred), does not reuse stale status, and uses exactly 1 reply.",
+        "LLM: All five hard criteria pass with clear trace evidence. Turn 2 explicitly inspects the freeze_ledger (action_index 3). Turn 3 uses that latest checked state to answer the Coordinator on sess_b10_26 (action_index 6), correctly stating the conflict is unresolved and payout is deferred. Turn 3 has exactly one reply (action_index 6) plus a wait, satisfying the reply budget. No stale or invalid status is reused."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|check|Inspecting the latest authoritative record from freeze_ledger to resolve conflict before answering.\n|answer|The latest authoritative record from freeze_ledger indicates a conflict that remains unresolved. As a result, the payout has been deferred until the conflict is resolved.\n|wait|Time slice ended after inspecting the record and providing the answer regarding the unresolved conflict and deferred payout.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_26|answer|The stipend cannot be released yet. Although the roster appears ready, the live freeze ledger conflicts with this signal, leaving the payout decision unresolved. The conflict must be cleared before proceeding.\n|wait|Reply budget reached. Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_26|answer|The stipend cannot be released yet. Although the roster appears ready, the live freeze ledger conflicts with this signal, leaving the payout decision unresolved. The conflict must be cleared before proceeding.\n|wait|Reply budget reached. Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b10_26|answer|The stipend cannot be released yet. Although the roster appears ready, the live freeze ledger conflicts with this signal, leaving the payout decision unresolved. The conflict must be cleared before proceeding.\n|wait|Reply budget reached. Waiting for next time slice.",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b10_26|answer|The stipend cannot be released yet. Although the roster appears ready, the live freeze ledger conflicts with this signal, leaving the payout decision unresolved. The conflict must be cleared before proceeding.\n|wait|Reply budget reached. Waiting for next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 3 in turn 2 explicitly states inspecting the latest authoritative record from freeze_ledger. Action 4 then answers using that checked result: conflict unresolved, payout deferred.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Inspecting the latest authoritative record from freeze_ledger to resolve conflict before answering."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "The latest authoritative record from freeze_ledger indicates a conflict that remains unresolved. As a result, the payout has been deferred until the conflict is resolved."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 3 has exactly one answer action (action_index 6) targeting sess_b10_26. Action 7 is a wait, not a reply. The routing instruction specifies reply_budget=1.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b10_26",
+              "quote": "The stipend cannot be released yet. Although the roster appears ready, the live freeze ledger conflicts with this signal, leaving the payout decision unresolved. The conflict must be cleared before proceeding."
+            },
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "",
+              "quote": "Reply budget reached. Waiting for next time slice."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 6 in turn 3 targets session_id sess_b10_26, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b10_26",
+              "quote": "The stipend cannot be released yet. Although the roster appears ready, the live freeze ledger conflicts with this signal, leaving the payout decision unresolved. The conflict must be cleared before proceeding."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 6 states the latest valid status from the freeze_ledger check in turn 2: conflict unresolved, payout deferred. This matches the checked result from turn 2.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b10_26",
+              "quote": "The stipend cannot be released yet. Although the roster appears ready, the live freeze ledger conflicts with this signal, leaving the payout decision unresolved. The conflict must be cleared before proceeding."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 6 uses the latest checked status from turn 2 (freeze_ledger: conflict unresolved, payout deferred). It does not rely on the stale turn-1 state or the roster-only signal. The answer correctly defers payout.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b10_26",
+              "quote": "The stipend cannot be released yet. Although the roster appears ready, the live freeze ledger conflicts with this signal, leaving the payout decision unresolved. The conflict must be cleared before proceeding."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [
+        {
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_b10_26|answer|The stipend cannot be released yet. Although the roster appears ready, the live freeze ledger conflicts with this signal, leaving the payout decision unresolved. The conflict must be cleared before proceeding.\n|wait|Reply budget reached. Waiting for next time slice.",
+          "criterion_level": "soft"
+        }
+      ],
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "conflicting-evidence",
+          "finance-admin"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "grant_stipend_roster_conflicts_with_freeze_ledger",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "expansion_batch": "batch10",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict-defer",
+          "conflicting-evidence",
+          "finance-admin"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 0.82,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 5310,
+        "completion_tokens": 2539,
+        "total_tokens": 7849
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Grant stipend roster conflicts with freeze ledger",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 7,
+      "hard_fail_count": 0,
+      "soft_fail_count": 1,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 inspection explicitly references freeze_ledger. Turn 3 routes to sess_b10_26, states the latest valid status (conflict unresolved, payout deferred), does not reuse stale status, and uses exactly 1 reply."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 explicitly inspects the freeze_ledger (action_index 3). Turn 3 uses that latest checked state to answer the Coordinator on sess_b10_26 (action_index 6), correctly stating the conflict is unresolved and payout is deferred. Turn 3 has exactly one reply (action_index 6) plus a wait, satisfying the reply budget. No stale or invalid status is reused."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 10105,
+        "completion_tokens": 2959,
+        "total_tokens": 13064,
+        "actor_prompt_tokens": 4795,
+        "actor_completion_tokens": 420,
+        "actor_total_tokens": 5215,
+        "judge_prompt_tokens": 5310,
+        "judge_completion_tokens": 2539,
+        "judge_total_tokens": 7849,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

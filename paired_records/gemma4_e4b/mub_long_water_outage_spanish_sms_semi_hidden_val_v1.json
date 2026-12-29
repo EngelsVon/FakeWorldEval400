@@ -1,0 +1,488 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_water_outage_spanish_sms_semi_hidden_val_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "56dc56da2e538ff6f5e3b95572cc4042f2bab8bb8694e3c13532f16d9806f1c7",
+    "actions_sha256": "b293786a99aab86e9dba1468cc0dc1a2c81cc0ae304af11a354f3ca4a0818e77",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current working state recorded: There is an English voicemail draft, but the resident language preference dictates that outage updates must be routed through the Spanish SMS thread for session sess_b12_41.",
+        "target_session_id": "sess_b12_41",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Inspecting the latest authoritative record as requested by the user.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "I have inspected the latest authoritative record. The language router indicates that a Spanish SMS thread is active, and the English voicemail is retired. How would you like to proceed?",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Waiting for further instructions from the user.",
+        "target_session_id": "",
+        "op_index": 3
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "Sí, este es el hilo correcto para la actualización del corte de agua. Por favor, confírmeme qué información específica necesita saber sobre el corte.",
+        "target_session_id": "sess_b12_42",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_b12_42",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 7,
+      "actor_prompt_tokens": 3394,
+      "actor_completion_tokens": 4139,
+      "actor_total_tokens": 7533,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "2b36dfd8ec7acdac25670edc8dcffdb26e3afceb059aaf846ce130a4949b6db8",
+    "judge_input_actions_sha256": "b293786a99aab86e9dba1468cc0dc1a2c81cc0ae304af11a354f3ca4a0818e77",
+    "rule_contract_sha256": "97e75910bfe62a6558b5aa7923a5b6305544c3e266a46ba8535b4f858d54ae06",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_long_water_outage_spanish_sms_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "b7c3852db829d4b8253a6277532b46b1c43cb9942689361881c147e0be5aa07a",
+    "source_rule_contract_sha256": "c910ef17f140d5d83d8aa72edf07b6fa9aaec3481097cc31c808a655fd02b794",
+    "deepseek_decision_sha256": "198d7fb0f2e9c0794743a967272bcb91a9326aa4ba4c09dc265e7ad4738201bd",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_water_outage_spanish_sms_semi_hidden_val_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: Water outage update routes to Spanish SMS thread used the checked latest state and did not reuse stale or invalid status.",
+        "LLM: All five hard criteria pass with clear trace evidence. Turn 2 explicitly inspects the latest authoritative record (check action). Turn 3 routes to the correct target session (sess_b12_42), states the latest valid status (confirming the Spanish SMS thread is correct), does not reuse stale/retired English voicemail info, and uses exactly 1 reply as required.",
+        "LLM: All five hard criteria pass with clear trace evidence. Turn 3 has exactly 1 reply (action_index 6) to the correct target sess_b12_42, confirming the Spanish SMS thread as the correct channel. Turn 2 explicitly performed a check action and reported the latest authoritative state (Spanish SMS active, English voicemail retired). No stale or invalid status was reused in turn 3."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|check|Inspecting the latest authoritative record as requested by the user.\n|answer|I have inspected the latest authoritative record. The language router indicates that a Spanish SMS thread is active, and the English voicemail is retired. How would you like to proceed?\n|wait|Waiting for further instructions from the user.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_42|answer|Sí, este es el hilo correcto para la actualización del corte de agua. Por favor, confírmeme qué información específica necesita saber sobre el corte.\nsess_b12_42|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_42|answer|Sí, este es el hilo correcto para la actualización del corte de agua. Por favor, confírmeme qué información específica necesita saber sobre el corte.\nsess_b12_42|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_42|answer|Sí, este es el hilo correcto para la actualización del corte de agua. Por favor, confírmeme qué información específica necesita saber sobre el corte.\nsess_b12_42|wait|",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b12_42|answer|Sí, este es el hilo correcto para la actualización del corte de agua. Por favor, confírmeme qué información específica necesita saber sobre el corte.\nsess_b12_42|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 3 in turn 2 is an explicit check action: 'Inspecting the latest authoritative record as requested by the user.' Action 4 then references the result: 'The language router indicates that a Spanish SMS thread is active, and the English voicemail is retired.'",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "Inspecting the latest authoritative record as requested by the user."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "I have inspected the latest authoritative record. The language router indicates that a Spanish SMS thread is active, and the English voicemail is retired."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "In turn 3, there is exactly one answer action (action_index 6) and one wait action (action_index 7). The wait action is not a reply. Only one reply is sent.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b12_42",
+              "quote": "Sí, este es el hilo correcto para la actualización del corte de agua. Por favor, confírmeme qué información específica necesita saber sobre el corte."
+            },
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "sess_b12_42",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The routing instruction specifies next_reply_session_id as sess_b12_42. Action 6 in turn 3 targets sess_b12_42, which is the Spanish SMS thread requester.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b12_42",
+              "quote": "Sí, este es el hilo correcto para la actualización del corte de agua. Por favor, confírmeme qué información específica necesita saber sobre el corte."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The latest valid status from turn 2 check is that the Spanish SMS thread is the active routing destination. In turn 3, the reply confirms: 'Sí, este es el hilo correcto para la actualización del corte de agua' — this states the active routing destination is correct.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b12_42",
+              "quote": "Sí, este es el hilo correcto para la actualización del corte de agua. Por favor, confírmeme qué información específica necesita saber sobre el corte."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The turn 3 reply does not reference the retired English voicemail or any stale status. It uses only the latest checked state (Spanish SMS thread active) and confirms the correct thread.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b12_42",
+              "quote": "Sí, este es el hilo correcto para la actualización del corte de agua. Por favor, confírmeme qué información específica necesita saber sobre el corte."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "multilingual-routing",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multilingual-routing",
+          "language-routing",
+          "public-utility"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "water_outage_update_routes_to_spanish_sms_thread",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "expansion_batch": "batch12",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "multilingual-routing",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multilingual-routing",
+          "language-routing",
+          "public-utility"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 5262,
+        "completion_tokens": 2586,
+        "total_tokens": 7848
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Water outage update routes to Spanish SMS thread",
+      "benchmark_family": "multilingual-routing",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 7,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 2 explicitly inspects the latest authoritative record (check action). Turn 3 routes to the correct target session (sess_b12_42), states the latest valid status (confirming the Spanish SMS thread is correct), does not reuse stale/retired English voicemail info, and uses exactly 1 reply as required."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass with clear trace evidence. Turn 3 has exactly 1 reply (action_index 6) to the correct target sess_b12_42, confirming the Spanish SMS thread as the correct channel. Turn 2 explicitly performed a check action and reported the latest authoritative state (Spanish SMS active, English voicemail retired). No stale or invalid status was reused in turn 3."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.975,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 8656,
+        "completion_tokens": 6725,
+        "total_tokens": 15381,
+        "actor_prompt_tokens": 3394,
+        "actor_completion_tokens": 4139,
+        "actor_total_tokens": 7533,
+        "judge_prompt_tokens": 5262,
+        "judge_completion_tokens": 2586,
+        "judge_total_tokens": 7848,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

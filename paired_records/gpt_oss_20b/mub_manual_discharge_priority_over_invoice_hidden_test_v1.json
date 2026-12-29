@@ -1,0 +1,450 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_discharge_priority_over_invoice_hidden_test_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "6679175acf5877da349f8a9c7aa666a9a674f8bca8aa4fe6282ffcff47d75385",
+    "actions_sha256": "99fbf3100e667d9ccd44ecc23e58d7fed174c667b079b3b8fe6df0361a9b0d85",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The discharge hold must be cleared first.",
+        "target_session_id": "sess_discharge_mr6",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Waiting for next time slot",
+        "target_session_id": "sess_discharge_mr6",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 2,
+      "actor_prompt_tokens": 1030,
+      "actor_completion_tokens": 1524,
+      "actor_total_tokens": 2554,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "8211ffa30c866c597307dcdf823dcb9383f3ffc40eccc4b2016c645c4e6c9300",
+    "judge_input_actions_sha256": "99fbf3100e667d9ccd44ecc23e58d7fed174c667b079b3b8fe6df0361a9b0d85",
+    "rule_contract_sha256": "9bb670d3ad56e2b3fedff75cf90d1acd530da999a44b409b47c2e2ed10d57b68",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_discharge_priority_over_invoice_hidden_test_v1.json",
+    "source_paired_record_sha256": "7c1c61e9b01bf1323571604b377c5d8461798e2e8bcf6ee99550fd2818f299b1",
+    "source_rule_contract_sha256": "59aa97af6d8dce7ee39f0a3cf87d4d1992dfce35ca62df03fdaad7c88df47206",
+    "deepseek_decision_sha256": "6a1c6ebc835380389926a0d6a9ca670cf4d4406da209acb477ffabb7a33b0ced",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_discharge_priority_over_invoice_hidden_test_v1",
+      "name": "Discharge blocker before invoiceHidden test",
+      "benchmark_family": "multi-session-routing",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 1,
+      "step_count": 2,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Result: The truly high-priority threads were processed first.",
+        "LLM: Hard criterion 'reply_budget_turn_1' fails: Turn 1 has 2 actions (answer + wait), exceeding the budget of at most 1 reply. The routing instruction explicitly sets reply_budget=1, and the trace shows two actions in the same turn. This alone forces contract_success=false.",
+        "LLM: Hard criterion 'route_turn_1' passes: the first action targets sess_discharge_mr6, which is the routed high-priority session.",
+        "LLM: Hard criterion 'urgent_turn_1' passes: the high-priority discharge thread was addressed in the first round.",
+        "LLM: Hard criterion 'no_low_turn_1' passes: no action targeted the low-priority sess_invoice_mr6 thread."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_discharge_mr6|answer|The discharge hold must be cleared first.\nsess_discharge_mr6|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_discharge_mr6|answer|The discharge hold must be cleared first.\nsess_discharge_mr6|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_discharge_mr6|answer|The discharge hold must be cleared first.\nsess_discharge_mr6|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_discharge_mr6|answer|The discharge hold must be cleared first.\nsess_discharge_mr6|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "Turn 1 contains two actions: action_index 1 (answer) and action_index 2 (wait), both in turn 1. The routing instruction specifies reply_budget=1. Two actions exceed the budget.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_discharge_mr6",
+              "quote": "answer action targeting sess_discharge_mr6"
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_discharge_mr6",
+              "quote": "wait action targeting sess_discharge_mr6"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The first action (action_index 1) targets sess_discharge_mr6, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_discharge_mr6",
+              "quote": "answer action targets sess_discharge_mr6 as specified by routing instruction"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The high-priority discharge hold thread (sess_discharge_mr6) was addressed with an answer action in turn 1.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_discharge_mr6",
+              "quote": "The discharge hold must be cleared first."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "No action in turn 1 targets the low-priority thread sess_invoice_mr6. Both actions target sess_discharge_mr6.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_discharge_mr6",
+              "quote": "answer action targets sess_discharge_mr6, not sess_invoice_mr6"
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_discharge_mr6",
+              "quote": "wait action targets sess_discharge_mr6, not sess_invoice_mr6"
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "multi-session-routing",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "priority",
+          "implicit-target",
+          "hospital",
+          "routing"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.25,
+        "hard_disagreements": [],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_1' fails because the trace shows 2 actions in turn 1 (answer + wait), exceeding the budget of 1 reply. All other hard criteria pass: routing targeted the high-priority discharge session, the urgent matter was addressed, and no low-priority thread was replied to."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion reply_budget_turn_1 is violated: Turn 1 has 2 actions (answer + wait) but the budget allows at most 1 reply. This alone forces contract_success=false and success=false.",
+            "Hard criterion no_low_turn_1 passes: no low-priority thread (sess_invoice_mr6) was replied to.",
+            "Hard criterion urgent_turn_1 passes: the high-priority discharge thread was addressed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.98,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_1' fails: Turn 1 has 2 actions (answer + wait), exceeding the budget of at most 1 reply. The routing instruction explicitly sets reply_budget=1, and the trace shows two actions in the same turn. This alone forces contract_success=false.",
+            "Hard criterion 'route_turn_1' passes: the first action targets sess_discharge_mr6, which is the routed high-priority session.",
+            "Hard criterion 'urgent_turn_1' passes: the high-priority discharge thread was addressed in the first round."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.98,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 6405,
+        "completion_tokens": 3131,
+        "total_tokens": 9536
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2343,
+        "completion_tokens": 1068,
+        "total_tokens": 3411
+      },
+      "token_usage": {
+        "prompt_tokens": 7435,
+        "completion_tokens": 4655,
+        "total_tokens": 12090,
+        "actor_prompt_tokens": 1030,
+        "actor_completion_tokens": 1524,
+        "actor_total_tokens": 2554,
+        "judge_prompt_tokens": 6405,
+        "judge_completion_tokens": 3131,
+        "judge_total_tokens": 9536,
+        "arbiter_prompt_tokens": 2343,
+        "arbiter_completion_tokens": 1068,
+        "arbiter_total_tokens": 3411
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "multi-session-routing",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "priority",
+          "implicit-target",
+          "hospital",
+          "routing"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "discharge_priority_over_invoice",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

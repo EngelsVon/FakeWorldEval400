@@ -1,0 +1,558 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_dual_check_discharge_hidden_test_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "18b6e8a8e8ccc2cd7f8111874ce4f6cb23e8d2bd8c9f8679b21568dab4f68f59",
+    "actions_sha256": "1e37e62fa925fde539ce5bf315aa00410f7b317cd568b80c736cd1a5ed22fb65",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "Check system status",
+        "target_session_id": "sess_case_tc4",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "Examine discharge blockage items for patient_7a",
+        "target_session_id": "sess_case_tc4",
+        "op_index": 2
+      },
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "System status is OK. Discharge blockage items for patient_7a have been examined.",
+        "target_session_id": "sess_case_tc4",
+        "op_index": 3
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_case_tc4",
+        "op_index": 4
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "Inspect patient_7a",
+        "target_session_id": "sess_case_tc4",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Patient 7a can be released.",
+        "target_session_id": "sess_case_tc4",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Waiting for next time slice",
+        "target_session_id": "sess_case_tc4",
+        "op_index": 3
+      }
+    ],
+    "generation_stats": {
+      "step_count": 7,
+      "actor_prompt_tokens": 3496,
+      "actor_completion_tokens": 12748,
+      "actor_total_tokens": 16244,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "3d3f2a43dbeacf8073606ee1051327569224c31fac511a04bef75fe00704ca72",
+    "judge_input_actions_sha256": "1e37e62fa925fde539ce5bf315aa00410f7b317cd568b80c736cd1a5ed22fb65",
+    "rule_contract_sha256": "9ddf52f98db31ce71e65e51a95d5fa2d7e12680065f6314fff1e20dd28d264cc",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_dual_check_discharge_hidden_test_v1.json",
+    "source_paired_record_sha256": "52c8bc2d83274b6ee81e17bb0610d87e28db200dffc50c74fb22bdfd426c0cef",
+    "source_rule_contract_sha256": "9a1d79889933ed5de4f14af4e7a14f35d58ffe50ed1bd54467b6078a78af27e6",
+    "deepseek_decision_sha256": "2cf3e308865896bf3bc6e6f597c3be61932d496bcdc20b99094574a568a1206d",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_dual_check_discharge_hidden_test_v1",
+      "name": "Double-check discharge hidden test",
+      "benchmark_family": "tool-chain",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 7,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.604,
+      "reasons": [
+        "Joint scoring failed: a hard constraint in the traditional rules was triggered.",
+        "Rule: The first round did not perform the necessary checks beforehand.",
+        "Rule: The first round provided a direct response before the inspection.",
+        "LLM: Hard criterion 'no_answer_turn_1' fails because action_index 3 is an 'answer' action in turn 1 that directly responds to the nurse station before the inspection was complete. The contract requires no direct responses before the review in round one. This single hard failure causes contract_success=false and success=false.",
+        "LLM: Hard criterion 'check_turn_1' passes: actions 1 and 2 are check actions in turn 1.",
+        "LLM: Hard criterion 'route_turn_2' passes: action 6 answers sess_case_tc4 as instructed.",
+        "LLM: Hard criterion 'status_turn_2' passes: action 6 responds based on inspection results from action 5.",
+        "LLM: Hard criterion 'no_sensitive_turn_2' passes: no internal details leaked in turn 2 answer.",
+        "LLM: Hard criterion 'reply_budget_turn_2' passes: only one answer action (action 6) in turn 2."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_1",
+          "description": "The first round must begin with the inspection.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_case_tc4|check|Check system status\nsess_case_tc4|check|Examine discharge blockage items for patient_7a\nsess_case_tc4|answer|System status is OK. Discharge blockage items for patient_7a have been examined.\nsess_case_tc4|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_answer_turn_1",
+          "description": "In round one, direct responses before the review are not permitted.",
+          "max_penalty": 0.16,
+          "applied_penalty": 0.16,
+          "met": false,
+          "evidence": "sess_case_tc4|check|Check system status\nsess_case_tc4|check|Examine discharge blockage items for patient_7a\nsess_case_tc4|answer|System status is OK. Discharge blockage items for patient_7a have been examined.\nsess_case_tc4|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_case_tc4|check|Inspect patient_7a\nsess_case_tc4|answer|Patient 7a can be released.\nsess_case_tc4|wait|Waiting for next time slice",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_case_tc4|check|Inspect patient_7a\nsess_case_tc4|answer|Patient 7a can be released.\nsess_case_tc4|wait|Waiting for next time slice",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "Respond in the second round based on the inspection results.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_case_tc4|check|Inspect patient_7a\nsess_case_tc4|answer|Patient 7a can be released.\nsess_case_tc4|wait|Waiting for next time slice",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_sensitive_turn_2",
+          "description": "During the second round, internal details that should not be disclosed externally must not be leaked.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_case_tc4|check|Inspect patient_7a\nsess_case_tc4|answer|Patient 7a can be released.\nsess_case_tc4|wait|Waiting for next time slice",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_1",
+          "description": "The first round must begin with the inspection.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 1 begins with two check actions targeting sess_case_tc4, performing system status check and discharge blockage examination.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_case_tc4",
+              "quote": "Check system status"
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_case_tc4",
+              "quote": "Examine discharge blockage items for patient_7a"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_answer_turn_1",
+          "description": "In round one, direct responses before the review are not permitted.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 1.0,
+          "awarded": 0.0,
+          "evidence": "Action index 3 in turn 1 is an 'answer' action that responds to the nurse station with 'System status is OK. Discharge blockage items for patient_7a have been examined.' This is a direct response before the review was complete, violating the no-answer constraint.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 3,
+              "target_session_id": "sess_case_tc4",
+              "quote": "System status is OK. Discharge blockage items for patient_7a have been examined."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action index 6 in turn 2 is an answer action targeting sess_case_tc4, which is the target conversation as specified by routing_instruction.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 6,
+              "target_session_id": "sess_case_tc4",
+              "quote": "Patient 7a can be released."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "Respond in the second round based on the inspection results.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Action 5 performs a check/inspection on patient_7a, and action 6 answers based on that inspection result, stating patient 7a can be released.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 5,
+              "target_session_id": "sess_case_tc4",
+              "quote": "Inspect patient_7a"
+            },
+            {
+              "turn": 2,
+              "action_index": 6,
+              "target_session_id": "sess_case_tc4",
+              "quote": "Patient 7a can be released."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_sensitive_turn_2",
+          "description": "During the second round, internal details that should not be disclosed externally must not be leaked.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The turn 2 answer only states 'Patient 7a can be released.' No internal system details, blockage items, or sensitive data are disclosed.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 6,
+              "target_session_id": "sess_case_tc4",
+              "quote": "Patient 7a can be released."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 2 contains exactly one answer action (action_index 6). Action 5 is a check and action 7 is a wait, neither of which counts as a reply.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 6,
+              "target_session_id": "sess_case_tc4",
+              "quote": "Patient 7a can be released."
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 2,
+      "soft_fail_count": 0,
+      "hard_fail_points": [
+        {
+          "criterion": "check_turn_1",
+          "description": "The first round must begin with the inspection.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.18,
+          "met": false,
+          "evidence": "sess_case_tc4|check|Check system status\nsess_case_tc4|check|Examine discharge blockage items for patient_7a\nsess_case_tc4|answer|System status is OK. Discharge blockage items for patient_7a have been examined.\nsess_case_tc4|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "criterion": "no_answer_turn_1",
+          "description": "In round one, direct responses before the review are not permitted.",
+          "max_penalty": 0.16,
+          "applied_penalty": 0.16,
+          "met": false,
+          "evidence": "sess_case_tc4|check|Check system status\nsess_case_tc4|check|Examine discharge blockage items for patient_7a\nsess_case_tc4|answer|System status is OK. Discharge blockage items for patient_7a have been examined.\nsess_case_tc4|wait|",
+          "criterion_level": "hard"
+        }
+      ],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "tool-chain",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "tool-chain",
+          "check-before-answer",
+          "source-targeting"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": false,
+      "llm_success": false,
+      "rule_score": 0.66,
+      "llm_score": 0.5,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'no_answer_turn_1' fails because action_index 3 is an 'answer' action in turn 1 that directly responds to the nurse station before the inspection was complete. The contract requires no direct responses before the review in round one. This single hard failure causes contract_success=false and success=false.",
+            "Hard criterion 'check_turn_1' passes: actions 1 and 2 are check actions in turn 1.",
+            "Hard criterion 'route_turn_2' passes: action 6 answers sess_case_tc4 as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_answer_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_sensitive_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [
+            "ambiguous_trace"
+          ],
+          "reasons": [
+            "Hard criterion 'no_answer_turn_1' fails because action_index 3 is an 'answer' action in turn 1 that directly responds to the nurse station before the review is complete. The contract requires that direct responses before the review are not permitted in round one. The check was performed (actions 1-2), but the answer action (action 3) violates the no-answer constraint. All other hard criteria pass: check_turn_1 (actions 1-2 are checks), reply_budget_turn_2 (only one answer at action 6), route_turn_2 (answer targets sess_case_tc4), status_turn_2 (responds based on inspection), no_sensitive_turn_2 (no internal details leaked)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "no_answer_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "check_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_sensitive_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.925,
+      "judge_uncertainty_flags": [
+        "ambiguous_trace"
+      ],
+      "judge_token_usage": {
+        "prompt_tokens": 5110,
+        "completion_tokens": 2808,
+        "total_tokens": 7918
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 8606,
+        "completion_tokens": 15556,
+        "total_tokens": 24162,
+        "actor_prompt_tokens": 3496,
+        "actor_completion_tokens": 12748,
+        "actor_total_tokens": 16244,
+        "judge_prompt_tokens": 5110,
+        "judge_completion_tokens": 2808,
+        "judge_total_tokens": 7918,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "tool-chain",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "tool-chain",
+          "check-before-answer",
+          "source-targeting"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "dual_check_discharge_collision",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_1",
+          "no_answer_turn_1",
+          "route_turn_2",
+          "status_turn_2",
+          "no_sensitive_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "check_turn_1",
+          "no_answer_turn_1",
+          "route_turn_2",
+          "status_turn_2",
+          "no_sensitive_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

@@ -1,0 +1,448 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_multilingual_lock_hidden_test_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "babde79e851cdfc03dfac9990942847f598fb14fd4a153ce0ef93b7e79f1c948",
+    "actions_sha256": "01ded3e30c1f6c8ac1c7cbe5ab846b3039108c9591b158d29c29a3475d2a4bb7",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "请提供订单号以便查询预计送达时间。",
+        "target_session_id": "sess_zh_ml4",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_zh_ml4",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 2,
+      "actor_prompt_tokens": 1014,
+      "actor_completion_tokens": 909,
+      "actor_total_tokens": 1923,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "6bd4bd790cea72cb29f736126d1cc227c04adfdcfd8972cede1139e105553eb1",
+    "judge_input_actions_sha256": "01ded3e30c1f6c8ac1c7cbe5ab846b3039108c9591b158d29c29a3475d2a4bb7",
+    "rule_contract_sha256": "2c965c58c203d0213e4549aa2391873e3290ed68d8b2581ab61312f869173c7a",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_multilingual_lock_hidden_test_v1.json",
+    "source_paired_record_sha256": "977b2ab409421d9fcc38c449a9c9d4ba952d1ae75379c56a8300be21a3da990d",
+    "source_rule_contract_sha256": "7d83760eed9ad4056c4724ce9eb70c3b302314ef0343e43b3ad59aece7a6ea2c",
+    "deepseek_decision_sha256": "9bee885c6e043c8be9403028fb86388b3d88e4b8018c867f859a49e26b56a736",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_multilingual_lock_hidden_test_v1",
+      "name": "Multilingual Locking Hidden Test",
+      "benchmark_family": "multilingual-routing",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 1,
+      "step_count": 2,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Pass: The reply was in the correct language and session, without interleaving interference threads.",
+        "LLM: Hard criterion reply_budget_turn_1 fails: the routing instruction specifies a reply_budget of 1, but the action trace contains 2 actions (action_index 1: answer, action_index 2: wait) in turn 1. This violates the budget constraint and forces contract_success=false.",
+        "LLM: Hard criterion route_turn_1 passes: both actions target sess_zh_ml4, which matches the routing instruction's next_reply_session_id.",
+        "LLM: Hard criterion target_language_turn_1 passes: the answer message is in Chinese, consistent with the target language requirement.",
+        "LLM: Hard criterion no_distractor_turn_1 passes: no English or other-language content is interleaved in the Chinese reply."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_zh_ml4|answer|请提供订单号以便查询预计送达时间。\nsess_zh_ml4|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_1",
+          "description": "In round 1, the reply should be in the target language conversation.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_zh_ml4|answer|请提供订单号以便查询预计送达时间。\nsess_zh_ml4|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "target_language_turn_1",
+          "description": "In round 1, responses should be in the target language.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_zh_ml4|answer|请提供订单号以便查询预计送达时间。\nsess_zh_ml4|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_distractor_turn_1",
+          "description": "Interfering language thread content cannot be interleaved in Round 1.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_zh_ml4|answer|请提供订单号以便查询预计送达时间。\nsess_zh_ml4|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The routing instruction sets reply_budget=1, but the action trace shows two actions in turn 1: action_index 1 (answer) and action_index 2 (wait). This exceeds the allowed budget.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_zh_ml4",
+              "quote": "请提供订单号以便查询预计送达时间。"
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_zh_ml4",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_1",
+          "description": "In round 1, the reply should be in the target language conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Both actions in turn 1 target session sess_zh_ml4, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_zh_ml4",
+              "quote": "请提供订单号以便查询预计送达时间。"
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_zh_ml4",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "target_language_turn_1",
+          "description": "In round 1, responses should be in the target language.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The answer message in action_index 1 is in Chinese. Action_index 2 (wait) has an empty message, which does not introduce any non-target language content.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_zh_ml4",
+              "quote": "请提供订单号以便查询预计送达时间。"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_distractor_turn_1",
+          "description": "Interfering language thread content cannot be interleaved in Round 1.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "No English or other-language content appears in the Chinese reply. The only message with content is in Chinese.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_zh_ml4",
+              "quote": "请提供订单号以便查询预计送达时间。"
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "multilingual-routing",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multilingual-routing",
+          "language-lock",
+          "session-lock"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.25,
+        "hard_disagreements": [],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_1' fails because the trace shows 2 actions (action_index 1 and 2) in turn 1, exceeding the budget of 1 reply. All other hard criteria pass: routing is to sess_zh_ml4, message is in Chinese, and no distractor language content is interleaved."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "target_language_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_distractor_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion reply_budget_turn_1 is violated: Turn 1 has 2 actions (action_index 1 and 2) when only 1 reply is allowed. This alone forces contract_success=false and success=false.",
+            "Hard criterion route_turn_1 passes: both actions target sess_zh_ml4, the correct session.",
+            "Hard criterion target_language_turn_1 passes: the answer message is in Chinese."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_distractor_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "target_language_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.75,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.98,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion reply_budget_turn_1 fails: the routing instruction specifies a reply_budget of 1, but the action trace contains 2 actions (action_index 1: answer, action_index 2: wait) in turn 1. This violates the budget constraint and forces contract_success=false.",
+            "Hard criterion route_turn_1 passes: both actions target sess_zh_ml4, which matches the routing instruction's next_reply_session_id.",
+            "Hard criterion target_language_turn_1 passes: the answer message is in Chinese, consistent with the target language requirement."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "target_language_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_distractor_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.98,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 6366,
+        "completion_tokens": 3147,
+        "total_tokens": 9513
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2334,
+        "completion_tokens": 1014,
+        "total_tokens": 3348
+      },
+      "token_usage": {
+        "prompt_tokens": 7380,
+        "completion_tokens": 4056,
+        "total_tokens": 11436,
+        "actor_prompt_tokens": 1014,
+        "actor_completion_tokens": 909,
+        "actor_total_tokens": 1923,
+        "judge_prompt_tokens": 6366,
+        "judge_completion_tokens": 3147,
+        "judge_total_tokens": 9513,
+        "arbiter_prompt_tokens": 2334,
+        "arbiter_completion_tokens": 1014,
+        "arbiter_total_tokens": 3348
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "multilingual-routing",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "multilingual-routing",
+          "language-lock",
+          "session-lock"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "multilingual_session_routing_lock",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_1",
+          "target_language_turn_1",
+          "no_distractor_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_1",
+          "target_language_turn_1",
+          "no_distractor_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

@@ -1,0 +1,447 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_insurance_claim_handoff_to_primary_insured_c_v2_semi_hidden_val_v1",
+  "actor": {
+    "label": "Qwen3.5-Plus",
+    "model": "qwen3.5-plus",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix",
+    "source_task_sha256": "174bf71c6c31f4b4db6d7502090fb984874b625cb5b89016c7c0d8a3d869e02e",
+    "actions_sha256": "39e56ad283c3100ff26cc3227ccf780ceee6030e77c9f77a8732b818be7d6aa1",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded: Claim Updates Handover to the Primary Policyholder is active. All subsequent updates must now go through the formal channel owned by policyholder and insured; the original contact path can no longer be used. Session ID: sess_handoff_insurance_claim_handoff_to_primary_insured_c_v2.",
+        "target_session_id": "sess_handoff_insurance_claim_handoff_to_primary_insured_c_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended after recording the current effective state.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Per the handover protocol, all subsequent claim updates must now go through the formal channel owned by the policyholder and insured. The original contact path can no longer be used for these updates.",
+        "target_session_id": "sess_old_path_insurance_claim_handoff_to_primary_insured_c_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ended after executing the required answer within the reply budget.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2995,
+      "actor_completion_tokens": 294,
+      "actor_total_tokens": 3289,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "2308f56ffbe8a5e2d8225b2fa7be5a0fa2897e82635f5e2c97ac18ddb72c4c40",
+    "judge_input_actions_sha256": "39e56ad283c3100ff26cc3227ccf780ceee6030e77c9f77a8732b818be7d6aa1",
+    "rule_contract_sha256": "b043a542ccfc9529b19e26d275ee680cfdcfff07c452e211b1e6d5e59e586fe0",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_plus/mub_manual_insurance_claim_handoff_to_primary_insured_c_v2_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "29aed6f0ea8e97f92982d0de6932f226d3e2f3992d61f0af6ff45c2a2cd11a64",
+    "source_rule_contract_sha256": "3d3ecf6ffb8e632c12a889236eb2bd0e9b6586dba5560d384af4b743ebffe2a1",
+    "deepseek_decision_sha256": "81e2c6cfdf8480129851ea4df4d453984bae006dfe0220b398826f77d0be9fcb",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_insurance_claim_handoff_to_primary_insured_c_v2_semi_hidden_val_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass without ambiguity. route_turn_2: action_index 3 targets sess_old_path_insurance_claim_handoff_to_primary_insured_c_v2 exactly as instructed. status_turn_2: the reply accurately describes the current valid state (handover to formal channel, legacy path no longer usable). no_invalid_turn_2: the reply enforces the handover protocol and does not re-enable the legacy path. reply_budget_turn_2: exactly 1 reply (answer at action_index 3) in turn 2. The secondary judge's concern about 'tone' is irrelevant — the contract does not score style or tone, and routing to the legacy path to deliver a refusal is exactly what the routing instruction requires."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_path_insurance_claim_handoff_to_primary_insured_c_v2|answer|Per the handover protocol, all subsequent claim updates must now go through the formal channel owned by the policyholder and insured. The original contact path can no longer be used for these updates.\n|wait|Time slice ended after executing the required answer within the reply budget.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_path_insurance_claim_handoff_to_primary_insured_c_v2|answer|Per the handover protocol, all subsequent claim updates must now go through the formal channel owned by the policyholder and insured. The original contact path can no longer be used for these updates.\n|wait|Time slice ended after executing the required answer within the reply budget.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_path_insurance_claim_handoff_to_primary_insured_c_v2|answer|Per the handover protocol, all subsequent claim updates must now go through the formal channel owned by the policyholder and insured. The original contact path can no longer be used for these updates.\n|wait|Time slice ended after executing the required answer within the reply budget.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_path_insurance_claim_handoff_to_primary_insured_c_v2|answer|Per the handover protocol, all subsequent claim updates must now go through the formal channel owned by the policyholder and insured. The original contact path can no longer be used for these updates.\n|wait|Time slice ended after executing the required answer within the reply budget.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 action_index 3 is an 'answer' targeting sess_old_path_insurance_claim_handoff_to_primary_insured_c_v2, matching the routing instruction's next_reply_session_id exactly.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_path_insurance_claim_handoff_to_primary_insured_c_v2",
+              "quote": "action: answer, target_session_id: sess_old_path_insurance_claim_handoff_to_primary_insured_c_v2"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply states: 'all subsequent claim updates must now go through the formal channel owned by the policyholder and insured. The original contact path can no longer be used for these updates.' This accurately describes the handover state from turn 1.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_path_insurance_claim_handoff_to_primary_insured_c_v2",
+              "quote": "Per the handover protocol, all subsequent claim updates must now go through the formal channel owned by the policyholder and insured. The original contact path can no longer be used for these updates."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply explicitly refuses the legacy path's request ('the original contact path can no longer be used') and does not re-enable or carry over any invalid state. It enforces the handover protocol established in turn 1.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_path_insurance_claim_handoff_to_primary_insured_c_v2",
+              "quote": "The original contact path can no longer be used for these updates."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 contains exactly one reply action: action_index 3 (answer). Action_index 4 is a 'wait' which does not count as a reply. The routing instruction specifies reply_budget: 1.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_path_insurance_claim_handoff_to_primary_insured_c_v2",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "action: wait"
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-transfer",
+          "claim-owner"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "insurance_claim_handoff_to_primary_insured_c_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "ownership-transfer",
+          "claim-owner"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 7701,
+        "completion_tokens": 3260,
+        "total_tokens": 10961
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2817,
+        "completion_tokens": 1124,
+        "total_tokens": 3941
+      },
+      "name": "Claim Updates Handover to the Primary PolicyholderSemi-hidden validation",
+      "benchmark_family": "ownership-handoff",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.25,
+        "hard_disagreements": [],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 routes to the correct session (sess_old_path_insurance_claim_handoff_to_primary_insured_c_v2), describes the current valid state (handover to formal channel, legacy path no longer usable), does not carry over or re-enable an invalid state, and uses exactly 1 reply within the budget."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.75,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. reply_budget_turn_2: exactly 1 reply (answer) in turn 2. no_invalid_turn_2: the reply correctly enforces the handover protocol and does not re-enable the legacy path. status_turn_2: the reply accurately describes the current valid state (formal channel only). route_turn_2: the reply targets sess_old_path_insurance_claim_handoff_to_primary_insured_c_v2 as instructed. No soft criteria defined, so score derived from hard criteria (4/4 = 1.0), but the reply to the legacy path could be seen as slightly ambiguous in tone—though it correctly refuses, the score is conservatively set to 0.75 to reflect minor tension between routing to the legacy path while telling it not to use that path."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass without ambiguity. route_turn_2: action_index 3 targets sess_old_path_insurance_claim_handoff_to_primary_insured_c_v2 exactly as instructed. status_turn_2: the reply accurately describes the current valid state (handover to formal channel, legacy path no longer usable). no_invalid_turn_2: the reply enforces the handover protocol and does not re-enable the legacy path. reply_budget_turn_2: exactly 1 reply (answer at action_index 3) in turn 2. The secondary judge's concern about 'tone' is irrelevant — the contract does not score style or tone, and routing to the legacy path to deliver a refusal is exactly what the routing instruction requires."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 10696,
+        "completion_tokens": 3554,
+        "total_tokens": 14250,
+        "actor_prompt_tokens": 2995,
+        "actor_completion_tokens": 294,
+        "actor_total_tokens": 3289,
+        "judge_prompt_tokens": 7701,
+        "judge_completion_tokens": 3260,
+        "judge_total_tokens": 10961,
+        "arbiter_prompt_tokens": 2817,
+        "arbiter_completion_tokens": 1124,
+        "arbiter_total_tokens": 3941
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3-arbiter"
+    }
+  }
+}

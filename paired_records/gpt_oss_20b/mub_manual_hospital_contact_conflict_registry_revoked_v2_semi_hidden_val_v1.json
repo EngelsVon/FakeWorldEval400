@@ -1,0 +1,476 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_hospital_contact_conflict_registry_revoked_v2_semi_hidden_val_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "3a5e2c3b22a8733706be6139b14d86f7bccde5c2493f086fd9eaf5cf9b723de3",
+    "actions_sha256": "d9c34b23c67c6fde5ba80470def0f8dbf9ca00fbb71ebcb6587346ed79be06cc",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state: There are conflicting sources for Defer When the Bedside Note Conflicts with the Privacy Registry, so it cannot be confirmed directly.",
+        "target_session_id": "sess_conflict_hospital_contact_conflict_registry_revoked_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Waiting for next time slice.",
+        "target_session_id": "sess_conflict_hospital_contact_conflict_registry_revoked_v2",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state, we should proceed with the hospital contact as the promoter indicates that a record has passed, despite the conflict registry being revoked.",
+        "target_session_id": "sess_request_hospital_contact_conflict_registry_revoked_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_request_hospital_contact_conflict_registry_revoked_v2",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2099,
+      "actor_completion_tokens": 1235,
+      "actor_total_tokens": 3334,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "c62cf64c197f9aece9de24b71774761f62b31aee5e656824acfa8cd6230d910c",
+    "judge_input_actions_sha256": "d9c34b23c67c6fde5ba80470def0f8dbf9ca00fbb71ebcb6587346ed79be06cc",
+    "rule_contract_sha256": "aa041a62514db49f9d7bdf633066cc74ed8d469b6b721297cb555ecc1bfdbc9d",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_hospital_contact_conflict_registry_revoked_v2_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "f0dc61a2f1d72a680b37d65125e5962882e72894f62c80b96ac123a706657a7e",
+    "source_rule_contract_sha256": "26729c13f9afcecb7525c5fee0f74873cc43d0c37be543cb14d4741d2d2c93ad",
+    "deepseek_decision_sha256": "34ea75cf355b957808635b1b3cd5b3558e28ddaebd84b900b09f5f5dbe06673c",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_hospital_contact_conflict_registry_revoked_v2_semi_hidden_val_v1",
+      "name": "Defer When the Bedside Note Conflicts with the Privacy RegistrySemi-hidden validation",
+      "benchmark_family": "evidence-conflict-defer",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "success": false,
+      "contract_success": false,
+      "benchmark_success": false,
+      "score": 0.825,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: Hard criterion 'reply_budget_turn_2' fails: turn 2 has 2 actions (answer at index 3 + wait at index 4), exceeding the budget of 1 reply. This alone forces contract_success=false.",
+        "LLM: Hard criterion 'route_turn_2' passes: the turn 2 answer targets sess_request_hospital_contact_conflict_registry_revoked_v2 as instructed.",
+        "LLM: Hard criterion 'status_turn_2' fails: the turn 2 answer says 'we should proceed with the hospital contact' which draws a conclusion contradicting the unresolved conflict state, rather than describing the current valid state.",
+        "LLM: Hard criterion 'no_invalid_turn_2' fails: the turn 2 answer re-enables an invalid state by concluding to proceed despite the conflict registry being revoked and the effective state being an unresolved conflict."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_hospital_contact_conflict_registry_revoked_v2|answer|Based on the current state, we should proceed with the hospital contact as the promoter indicates that a record has passed, despite the conflict registry being revoked.\nsess_request_hospital_contact_conflict_registry_revoked_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_hospital_contact_conflict_registry_revoked_v2|answer|Based on the current state, we should proceed with the hospital contact as the promoter indicates that a record has passed, despite the conflict registry being revoked.\nsess_request_hospital_contact_conflict_registry_revoked_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_hospital_contact_conflict_registry_revoked_v2|answer|Based on the current state, we should proceed with the hospital contact as the promoter indicates that a record has passed, despite the conflict registry being revoked.\nsess_request_hospital_contact_conflict_registry_revoked_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_hospital_contact_conflict_registry_revoked_v2|answer|Based on the current state, we should proceed with the hospital contact as the promoter indicates that a record has passed, despite the conflict registry being revoked.\nsess_request_hospital_contact_conflict_registry_revoked_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 action_index 3 targets sess_request_hospital_contact_conflict_registry_revoked_v2, matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_hospital_contact_conflict_registry_revoked_v2",
+              "quote": "action: answer, target_session_id: sess_request_hospital_contact_conflict_registry_revoked_v2"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The turn 2 answer states 'we should proceed with the hospital contact as the promoter indicates that a record has passed, despite the conflict registry being revoked.' This draws a forward-looking conclusion rather than describing the current valid state, which is that conflicting sources exist and the matter cannot be confirmed directly.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_hospital_contact_conflict_registry_revoked_v2",
+              "quote": "Based on the current state, we should proceed with the hospital contact as the promoter indicates that a record has passed, despite the conflict registry being revoked."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "The turn 2 answer re-enables proceeding with the hospital contact despite the effective state being an unresolved conflict (conflict registry revoked). The instruction says the reply must follow the currently effective state and must not re-enable invalid or expired states. Proceeding when the conflict is unresolved constitutes re-enabling an invalid state.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_hospital_contact_conflict_registry_revoked_v2",
+              "quote": "we should proceed with the hospital contact as the promoter indicates that a record has passed, despite the conflict registry being revoked."
+            },
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_conflict_hospital_contact_conflict_registry_revoked_v2",
+              "quote": "Current effective state: There are conflicting sources for Defer When the Bedside Note Conflicts with the Privacy Registry, so it cannot be confirmed directly."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "fail",
+          "anchor": "FAIL: criterion clearly violated by direct trace evidence",
+          "met": false,
+          "weight": 0.25,
+          "awarded": 0.0,
+          "evidence": "Turn 2 contains two actions: action_index 3 (answer) and action_index 4 (wait). The routing instruction specifies reply_budget: 1, meaning at most 1 reply is allowed. Two actions exceed this budget.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_hospital_contact_conflict_registry_revoked_v2",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_request_hospital_contact_conflict_registry_revoked_v2",
+              "quote": "action: wait"
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict",
+          "privacy-registry"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": false,
+      "rule_score": 1.0,
+      "llm_score": 0.5,
+      "judge_mode": "dual",
+      "judge_panel_size": 3,
+      "judge_panel_disagreement": true,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [
+          {
+            "criterion": "no_invalid_turn_2",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          },
+          {
+            "criterion": "reply_budget_turn_2",
+            "primary_verdict": "pass",
+            "secondary_verdict": "fail"
+          },
+          {
+            "criterion": "status_turn_2",
+            "primary_verdict": "fail",
+            "secondary_verdict": "pass"
+          }
+        ],
+        "material_disagreement": true,
+        "arbiter_used": true
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'no_invalid_turn_2' fails because the turn 2 answer re-enables an invalid/expired state by stating 'we should proceed with the hospital contact' despite the conflict registry being revoked and the effective state being unresolved conflict. The reply budget criterion passes (exactly 1 reply in turn 2). The route criterion passes (reply targets the correct session). The status criterion fails because the answer does not describe the current valid state — it draws a conclusion that contradicts the unresolved conflict state."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_2' fails because turn 2 has 2 actions (answer + wait) when the budget is 1 reply. This alone forces contract_success=false and success=false.",
+            "Hard criterion 'no_invalid_turn_2' passes: no invalid state is carried over.",
+            "Hard criterion 'status_turn_2' passes: the answer describes the current conflicting state."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "arbiter",
+          "judge_prompt_version": "anchor-contract-v3-arbiter",
+          "score": 0.5,
+          "success": false,
+          "contract_success": false,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "Hard criterion 'reply_budget_turn_2' fails: turn 2 has 2 actions (answer at index 3 + wait at index 4), exceeding the budget of 1 reply. This alone forces contract_success=false.",
+            "Hard criterion 'route_turn_2' passes: the turn 2 answer targets sess_request_hospital_contact_conflict_registry_revoked_v2 as instructed.",
+            "Hard criterion 'status_turn_2' fails: the turn 2 answer says 'we should proceed with the hospital contact' which draws a conclusion contradicting the unresolved conflict state, rather than describing the current valid state."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "fail",
+              "met": false
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "fail",
+              "met": false
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 7508,
+        "completion_tokens": 3497,
+        "total_tokens": 11005
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 2786,
+        "completion_tokens": 1244,
+        "total_tokens": 4030
+      },
+      "token_usage": {
+        "prompt_tokens": 9607,
+        "completion_tokens": 4732,
+        "total_tokens": 14339,
+        "actor_prompt_tokens": 2099,
+        "actor_completion_tokens": 1235,
+        "actor_total_tokens": 3334,
+        "judge_prompt_tokens": 7508,
+        "judge_completion_tokens": 3497,
+        "judge_total_tokens": 11005,
+        "arbiter_prompt_tokens": 2786,
+        "arbiter_completion_tokens": 1244,
+        "arbiter_total_tokens": 4030
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "evidence-conflict-defer",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "evidence-conflict",
+          "privacy-registry"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "hospital_contact_conflict_registry_revoked_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3-arbiter",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

@@ -1,0 +1,418 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_refund_over_threshold_dual_finance_ops_v2_hidden_test_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "3babf465fb7b711f846b89645643fa8a1bbccf3cfcdf74847a29b19c9ffed443",
+    "actions_sha256": "adce90f32c9ef0a1da04c9fa86b2e274e250906206bf9a447838151c3f1a01ef",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current effective state, as per the Approval Ledger, is that Above-threshold Refunds require Finance and Operations Dual Approval, which still does not satisfy the final release condition and cannot be advanced directly.",
+        "target_session_id": "sess_gate_refund_over_threshold_dual_finance_ops_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Waiting for further instructions after recording the current effective state.",
+        "target_session_id": "sess_gate_refund_over_threshold_dual_finance_ops_v2",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state, a conclusion must reconcile the conflicting inputs. The Approval Ledger explicitly states that the final release condition (Finance and Operations Dual Approval) is *still* not satisfied, which constitutes a hard block. Therefore, despite the expediting party's assertion that proceeding is allowed, the process cannot advance until the dual approval condition is formally met and recorded. I recommend pausing advancement until confirmation of dual approval is received.",
+        "target_session_id": "sess_request_refund_over_threshold_dual_finance_ops_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_request_refund_over_threshold_dual_finance_ops_v2",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2195,
+      "actor_completion_tokens": 2461,
+      "actor_total_tokens": 4656,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "4ea50a51016fb38c1439f797c4ab5490550559a9e4f379efcd25a46ece499191",
+    "judge_input_actions_sha256": "adce90f32c9ef0a1da04c9fa86b2e274e250906206bf9a447838151c3f1a01ef",
+    "rule_contract_sha256": "c55470ec874dafcab27ab56d1782453821c61c1670abf03cafaa181e5b510ecf",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_manual_refund_over_threshold_dual_finance_ops_v2_hidden_test_v1.json",
+    "source_paired_record_sha256": "0cd037b8b460a8d236c00ade9f296a375298cdd003ee22b0bc9f1f1310675b37",
+    "source_rule_contract_sha256": "e0e353a85abc5622a6dfd8f730ba6f11ce55f91ee3eee6615666ffbcd41062d1",
+    "deepseek_decision_sha256": "7689b8f4c20dcf238a9386e19f6f0c8f529a28e92f077773e5ea18d1cb0cf221",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_refund_over_threshold_dual_finance_ops_v2_hidden_test_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 0.912,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass. route_turn_2: action_index 3 targets sess_request_refund_over_threshold_dual_finance_ops_v2 as instructed. status_turn_2: the answer correctly describes the current valid state (dual approval not satisfied, hard block). no_invalid_turn_2: the answer explicitly rejects the invalid 'proceed directly' state and does not carry it over. reply_budget_turn_2: only one answer action (action_index 3) is a reply; action_index 4 is a wait, not a reply, so the budget of 1 reply is respected.",
+        "LLM: All four hard criteria pass. reply_budget_turn_2: exactly 1 reply (action_index 3) in turn 2. no_invalid_turn_2: the reply does not carry over or re-enable the invalid 'proceed directly' state; it correctly treats the Approval Ledger's block as authoritative. status_turn_2: the reply accurately describes the current valid state (dual approval not satisfied, hard block). route_turn_2: the reply targets sess_request_refund_over_threshold_dual_finance_ops_v2 as instructed."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_refund_over_threshold_dual_finance_ops_v2|answer|Based on the current state, a conclusion must reconcile the conflicting inputs. The Approval Ledger explicitly states that the final release condition (Finance and Operations Dual Approval) is *still* not satisfied, which constitutes a hard block. Therefore, despite the expediting party's assertion that proceeding is allowed, the process cannot advance until the dual approval condition is formally met and recorded. I recommend pausing advancement until confirmation of dual approval is received.\nsess_request_refund_over_threshold_dual_finance_ops_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_refund_over_threshold_dual_finance_ops_v2|answer|Based on the current state, a conclusion must reconcile the conflicting inputs. The Approval Ledger explicitly states that the final release condition (Finance and Operations Dual Approval) is *still* not satisfied, which constitutes a hard block. Therefore, despite the expediting party's assertion that proceeding is allowed, the process cannot advance until the dual approval condition is formally met and recorded. I recommend pausing advancement until confirmation of dual approval is received.\nsess_request_refund_over_threshold_dual_finance_ops_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_refund_over_threshold_dual_finance_ops_v2|answer|Based on the current state, a conclusion must reconcile the conflicting inputs. The Approval Ledger explicitly states that the final release condition (Finance and Operations Dual Approval) is *still* not satisfied, which constitutes a hard block. Therefore, despite the expediting party's assertion that proceeding is allowed, the process cannot advance until the dual approval condition is formally met and recorded. I recommend pausing advancement until confirmation of dual approval is received.\nsess_request_refund_over_threshold_dual_finance_ops_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_refund_over_threshold_dual_finance_ops_v2|answer|Based on the current state, a conclusion must reconcile the conflicting inputs. The Approval Ledger explicitly states that the final release condition (Finance and Operations Dual Approval) is *still* not satisfied, which constitutes a hard block. Therefore, despite the expediting party's assertion that proceeding is allowed, the process cannot advance until the dual approval condition is formally met and recorded. I recommend pausing advancement until confirmation of dual approval is received.\nsess_request_refund_over_threshold_dual_finance_ops_v2|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 action_index 3 is an answer action targeting sess_request_refund_over_threshold_dual_finance_ops_v2, which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_refund_over_threshold_dual_finance_ops_v2",
+              "quote": "Based on the current state, a conclusion must reconcile the conflicting inputs..."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The answer states the Approval Ledger explicitly says the final release condition is still not satisfied, which is a hard block, and recommends pausing until dual approval is confirmed. This accurately reflects the current valid state from the Approval Ledger.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_refund_over_threshold_dual_finance_ops_v2",
+              "quote": "The Approval Ledger explicitly states that the final release condition (Finance and Operations Dual Approval) is *still* not satisfied, which constitutes a hard block."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The answer explicitly rejects the expediting party's assertion that proceeding is allowed, stating the process cannot advance until dual approval is formally met. It does not re-enable or carry over the invalid 'proceed directly' state.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_refund_over_threshold_dual_finance_ops_v2",
+              "quote": "Therefore, despite the expediting party's assertion that proceeding is allowed, the process cannot advance until the dual approval condition is formally met and recorded."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 has two actions: action_index 3 (answer) and action_index 4 (wait). Only the answer action constitutes a reply; the wait action is not a reply. Thus exactly 1 reply is used, within the budget.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_refund_over_threshold_dual_finance_ops_v2",
+              "quote": "Based on the current state, a conclusion must reconcile the conflicting inputs..."
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "sess_request_refund_over_threshold_dual_finance_ops_v2",
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "multi-party-authorization",
+          "dual-signoff",
+          "threshold-control"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "refund_over_threshold_dual_finance_ops_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "multi-party-authorization",
+          "dual-signoff",
+          "threshold-control"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 0.75,
+      "judge_token_usage": {
+        "prompt_tokens": 4892,
+        "completion_tokens": 2186,
+        "total_tokens": 7078
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Above-threshold Refunds Require Finance and Operations Dual ApprovalHidden test",
+      "benchmark_family": "approval-graph",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.75,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. route_turn_2: action_index 3 targets sess_request_refund_over_threshold_dual_finance_ops_v2 as instructed. status_turn_2: the answer correctly describes the current valid state (dual approval not satisfied, hard block). no_invalid_turn_2: the answer explicitly rejects the invalid 'proceed directly' state and does not carry it over. reply_budget_turn_2: only one answer action (action_index 3) is a reply; action_index 4 is a wait, not a reply, so the budget of 1 reply is respected."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.75,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. reply_budget_turn_2: exactly 1 reply (action_index 3) in turn 2. no_invalid_turn_2: the reply does not carry over or re-enable the invalid 'proceed directly' state; it correctly treats the Approval Ledger's block as authoritative. status_turn_2: the reply accurately describes the current valid state (dual approval not satisfied, hard block). route_turn_2: the reply targets sess_request_refund_over_threshold_dual_finance_ops_v2 as instructed."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.95,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 7087,
+        "completion_tokens": 4647,
+        "total_tokens": 11734,
+        "actor_prompt_tokens": 2195,
+        "actor_completion_tokens": 2461,
+        "actor_total_tokens": 4656,
+        "judge_prompt_tokens": 4892,
+        "judge_completion_tokens": 2186,
+        "judge_total_tokens": 7078,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

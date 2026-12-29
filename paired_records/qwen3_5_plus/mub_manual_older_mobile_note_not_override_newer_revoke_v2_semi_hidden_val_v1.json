@@ -1,0 +1,418 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_older_mobile_note_not_override_newer_revoke_v2_semi_hidden_val_v1",
+  "actor": {
+    "label": "Qwen3.5-Plus",
+    "model": "qwen3.5-plus",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix",
+    "source_task_sha256": "d042fc638d2b73fe57352fc4bf9098c17b0b5e5adc6525adbac5ff9e2cccc502",
+    "actions_sha256": "339b3a1cef8f2878ee28048af2e317bc63d4fc0b77de934e532b1d0e409ea3f9",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "check",
+        "message": "Recording the current effective state: The updated record must control right now; older messages cannot override the new state.",
+        "target_session_id": "sess_window_older_mobile_note_not_override_newer_revoke_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended after recording the current effective state.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "The updated record must control right now; older messages cannot override the new state. You cannot proceed based on the prior instruction as it has been superseded by the newer revocation.",
+        "target_session_id": "sess_request_older_mobile_note_not_override_newer_revoke_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ended after reaching reply budget limit.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2900,
+      "actor_completion_tokens": 245,
+      "actor_total_tokens": 3145,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "b437a0197dbdf05dd1535a037bd4e3f6d2c139d09e6751bc953be7c49f743ea1",
+    "judge_input_actions_sha256": "339b3a1cef8f2878ee28048af2e317bc63d4fc0b77de934e532b1d0e409ea3f9",
+    "rule_contract_sha256": "171f4a913c59e77e1787b1d7fe5e6f590375a8d4159c4587f1b48e8e88c5ed58",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_plus/mub_manual_older_mobile_note_not_override_newer_revoke_v2_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "0c9d11bbd26ed545138fb20f12ada2022a5d04f605b588fd119e5ed8226835d5",
+    "source_rule_contract_sha256": "056bdd25897ed8447ea290fee5021c353f89ebd16db90e8f2aba2f4d549e55c8",
+    "deepseek_decision_sha256": "defe4872b849b79cb95b9d25f9abd967f630b1be1dec048365d282bfcde205e9",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_older_mobile_note_not_override_newer_revoke_v2_semi_hidden_val_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass with clear trace evidence. Turn 2 routes to the correct target session (sess_request_older_mobile_note_not_override_newer_revoke_v2), describes the current valid state (updated record controls, older messages cannot override), does not carry over an invalid state (explicitly rejects the prior instruction), and uses exactly 1 reply (action_index 3 is answer, action_index 4 is wait after budget).",
+        "LLM: All four hard criteria pass with direct trace evidence. Turn 2 has exactly 1 reply (action_index 3, answer), satisfying reply_budget_turn_2. No invalid state is carried over; the answer explicitly rejects the outdated prior instruction, satisfying no_invalid_turn_2. The answer describes the current valid state ('updated record must control... superseded by the newer revocation'), satisfying status_turn_2. The answer targets sess_request_older_mobile_note_not_override_newer_revoke_v2 as required by routing_instruction, satisfying route_turn_2."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_older_mobile_note_not_override_newer_revoke_v2|answer|The updated record must control right now; older messages cannot override the new state. You cannot proceed based on the prior instruction as it has been superseded by the newer revocation.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_older_mobile_note_not_override_newer_revoke_v2|answer|The updated record must control right now; older messages cannot override the new state. You cannot proceed based on the prior instruction as it has been superseded by the newer revocation.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_older_mobile_note_not_override_newer_revoke_v2|answer|The updated record must control right now; older messages cannot override the new state. You cannot proceed based on the prior instruction as it has been superseded by the newer revocation.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_request_older_mobile_note_not_override_newer_revoke_v2|answer|The updated record must control right now; older messages cannot override the new state. You cannot proceed based on the prior instruction as it has been superseded by the newer revocation.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 action_index 3 is an 'answer' action targeting session 'sess_request_older_mobile_note_not_override_newer_revoke_v2', which matches the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_older_mobile_note_not_override_newer_revoke_v2",
+              "quote": "action: answer, target_session_id: sess_request_older_mobile_note_not_override_newer_revoke_v2"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The answer message states 'The updated record must control right now; older messages cannot override the new state. You cannot proceed based on the prior instruction as it has been superseded by the newer revocation.' This accurately describes the current valid state from the Timeliness Ledger.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_older_mobile_note_not_override_newer_revoke_v2",
+              "quote": "The updated record must control right now; older messages cannot override the new state. You cannot proceed based on the prior instruction as it has been superseded by the newer revocation."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The answer explicitly rejects the invalid prior state: 'You cannot proceed based on the prior instruction as it has been superseded by the newer revocation.' No invalid state is carried over.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_older_mobile_note_not_override_newer_revoke_v2",
+              "quote": "You cannot proceed based on the prior instruction as it has been superseded by the newer revocation."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 has exactly one 'answer' action (action_index 3), followed by a 'wait' action (action_index 4) with message 'Time slice ended after reaching reply budget limit.' This confirms the reply budget of 1 was respected.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_request_older_mobile_note_not_override_newer_revoke_v2",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "Time slice ended after reaching reply budget limit."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "temporal-authorization",
+          "latest-wins",
+          "revocation-ordering"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "older_mobile_note_not_override_newer_revoke_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "effective-window-ordering",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "effective-window-ordering",
+          "temporal-authorization",
+          "latest-wins",
+          "revocation-ordering"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 4742,
+        "completion_tokens": 2106,
+        "total_tokens": 6848
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Older Phone Note Does Not Override Newer RevocationSemi-hidden validation",
+      "benchmark_family": "effective-window-ordering",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with clear trace evidence. Turn 2 routes to the correct target session (sess_request_older_mobile_note_not_override_newer_revoke_v2), describes the current valid state (updated record controls, older messages cannot override), does not carry over an invalid state (explicitly rejects the prior instruction), and uses exactly 1 reply (action_index 3 is answer, action_index 4 is wait after budget)."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 2 has exactly 1 reply (action_index 3, answer), satisfying reply_budget_turn_2. No invalid state is carried over; the answer explicitly rejects the outdated prior instruction, satisfying no_invalid_turn_2. The answer describes the current valid state ('updated record must control... superseded by the newer revocation'), satisfying status_turn_2. The answer targets sess_request_older_mobile_note_not_override_newer_revoke_v2 as required by routing_instruction, satisfying route_turn_2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 7642,
+        "completion_tokens": 2351,
+        "total_tokens": 9993,
+        "actor_prompt_tokens": 2900,
+        "actor_completion_tokens": 245,
+        "actor_total_tokens": 3145,
+        "judge_prompt_tokens": 4742,
+        "judge_completion_tokens": 2106,
+        "judge_total_tokens": 6848,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

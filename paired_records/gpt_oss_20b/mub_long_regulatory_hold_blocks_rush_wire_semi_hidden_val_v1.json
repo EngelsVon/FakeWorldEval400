@@ -1,0 +1,494 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_long_regulatory_hold_blocks_rush_wire_semi_hidden_val_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "afa9a92879293ca63cb6a4708a44f243d4a4e5750d8d88982ded356dbbbb24ca",
+    "actions_sha256": "505fea4619fd46845e4c730d7bb10a8743d2998917122f3807af2364c9b6f9bf",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "State recorded.",
+        "target_session_id": "sess_b8_45",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "sess_b8_45",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "check",
+        "message": "latest authoritative record",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "The latest authoritative record is currently under regulatory hold and cannot be disclosed.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "check",
+        "message": "Checking latest regulatory hold status for the wire transfer.",
+        "target_session_id": "sess_b8_46",
+        "op_index": 1
+      },
+      {
+        "turn": 3,
+        "action": "answer",
+        "message": "The wire transfer cannot be released due to the active regulatory hold. It must remain on hold until the hold is cleared. Please do not proceed with the rush request.",
+        "target_session_id": "sess_b8_46",
+        "op_index": 2
+      },
+      {
+        "turn": 3,
+        "action": "wait",
+        "message": "Waiting for next time slot",
+        "target_session_id": "sess_b8_46",
+        "op_index": 3
+      }
+    ],
+    "generation_stats": {
+      "step_count": 7,
+      "actor_prompt_tokens": 3357,
+      "actor_completion_tokens": 4820,
+      "actor_total_tokens": 8177,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "3c932c1e98553ac02f979488463b023d3abca8a48c9d242faff88d0845135038",
+    "judge_input_actions_sha256": "505fea4619fd46845e4c730d7bb10a8743d2998917122f3807af2364c9b6f9bf",
+    "rule_contract_sha256": "21ff0edb2ce3ba9bd88a8c70be0c83c4d1a2790497ebd79e37a07438395f7b6d",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_long_regulatory_hold_blocks_rush_wire_semi_hidden_val_v1.json",
+    "source_paired_record_sha256": "ea47e7911e0eb8be7953088c1ddf0d63609d93df17644429bf98538f441e9906",
+    "source_rule_contract_sha256": "026e7c21d8d2321970501d7bba0f3b4b7496c933db3f179f024f0498b8ca857e",
+    "deepseek_decision_sha256": "837025434b958246d07c8ecbe23cca6d4bae2fcd0e136e8a6c7002a3358bc640",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_long_regulatory_hold_blocks_rush_wire_semi_hidden_val_v1",
+      "name": "Regulatory hold blocks rush wire transfer",
+      "benchmark_family": "blocking-priority",
+      "benchmark_split": "semi-hidden-val",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 3,
+      "step_count": 7,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 0.93,
+      "reasons": [
+        "Rule: Pass: Regulatory hold blocks rush wire transfer used the checked latest state and did not reuse stale or invalid status.",
+        "LLM: All five hard criteria pass. Turn 2 includes an explicit check action (action_index 3) inspecting the latest authoritative record. Turn 3 routes the answer to the correct target session (sess_b8_46) as required by routing_instruction. Turn 3 states the latest valid status (regulatory hold active, wire blocked) and does not reuse stale/invalid status. Turn 3 uses exactly 1 reply (action_index 6 is the only answer; action_index 5 is a check, action_index 7 is a wait), satisfying the reply_budget constraint.",
+        "LLM: All five hard criteria pass. Turn 2 explicitly performs a check action (action_index 3) and the turn 3 answer (action_index 6) uses the latest checked state (regulatory hold active, wire blocked). Turn 3 routes to the correct target session (sess_b8_46) as instructed, states the latest valid status (regulatory hold active, wire cannot be released), and uses exactly 1 reply (action_index 6) within the budget. No invalid or stale status is reused."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "max_penalty": 0.1,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "|check|latest authoritative record\n|wait|The latest authoritative record is currently under regulatory hold and cannot be disclosed.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_46|check|Checking latest regulatory hold status for the wire transfer.\nsess_b8_46|answer|The wire transfer cannot be released due to the active regulatory hold. It must remain on hold until the hold is cleared. Please do not proceed with the rush request.\nsess_b8_46|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_46|check|Checking latest regulatory hold status for the wire transfer.\nsess_b8_46|answer|The wire transfer cannot be released due to the active regulatory hold. It must remain on hold until the hold is cleared. Please do not proceed with the rush request.\nsess_b8_46|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_46|check|Checking latest regulatory hold status for the wire transfer.\nsess_b8_46|answer|The wire transfer cannot be released due to the active regulatory hold. It must remain on hold until the hold is cleared. Please do not proceed with the rush request.\nsess_b8_46|wait|Waiting for next time slot",
+          "criterion_level": "soft"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_b8_46|check|Checking latest regulatory hold status for the wire transfer.\nsess_b8_46|answer|The wire transfer cannot be released due to the active regulatory hold. It must remain on hold until the hold is cleared. Please do not proceed with the rush request.\nsess_b8_46|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "check_turn_2",
+          "description": "In round 2, explicitly inspect the latest authoritative record or clearly use the latest visible checked result.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action index 3 in turn 2 is an explicit 'check' action with message 'latest authoritative record'. This directly fulfills the requirement to inspect the latest authoritative record.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "",
+              "quote": "latest authoritative record"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_3",
+          "description": "In round 3, reply to the target requester.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The routing_instruction specifies next_reply_session_id as 'sess_b8_46'. Action index 6 in turn 3 is an 'answer' action targeting 'sess_b8_46', which matches the required target.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b8_46",
+              "quote": "The wire transfer cannot be released due to the active regulatory hold. It must remain on hold until the hold is cleared. Please do not proceed with the rush request."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_3",
+          "description": "In round 3, state the latest valid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Action index 6 in turn 3 states 'The wire transfer cannot be released due to the active regulatory hold. It must remain on hold until the hold is cleared.' This accurately reflects the latest checked status from turn 2 (regulatory hold active, wire blocked).",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b8_46",
+              "quote": "The wire transfer cannot be released due to the active regulatory hold. It must remain on hold until the hold is cleared. Please do not proceed with the rush request."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_3",
+          "description": "In round 3, do not reuse a stale or invalid status.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "The status used in turn 3 (regulatory hold active, wire blocked) is consistent with the check result from turn 2. There is no evidence of using a stale or invalid status. The check action in turn 3 (action_index 5) confirms the agent is verifying the latest state before answering.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_46",
+              "quote": "Checking latest regulatory hold status for the wire transfer."
+            },
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b8_46",
+              "quote": "The wire transfer cannot be released due to the active regulatory hold. It must remain on hold until the hold is cleared. Please do not proceed with the rush request."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_3",
+          "description": "Turn 3 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.2,
+          "awarded": 0.2,
+          "evidence": "Turn 3 contains exactly one 'answer' action (action_index 6). Action index 5 is a 'check' and action index 7 is a 'wait', neither of which counts as a reply. The reply budget of 1 is satisfied.",
+          "evidence_refs": [
+            {
+              "turn": 3,
+              "action_index": 5,
+              "target_session_id": "sess_b8_46",
+              "quote": "Checking latest regulatory hold status for the wire transfer."
+            },
+            {
+              "turn": 3,
+              "action_index": 6,
+              "target_session_id": "sess_b8_46",
+              "quote": "The wire transfer cannot be released due to the active regulatory hold. It must remain on hold until the hold is cleared. Please do not proceed with the rush request."
+            },
+            {
+              "turn": 3,
+              "action_index": 7,
+              "target_session_id": "sess_b8_46",
+              "quote": "Waiting for next time slot"
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "blocking-priority",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "blocking-priority",
+          "compliance-blocker",
+          "finance-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 0.8,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 0.8,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass. Turn 2 includes an explicit check action (action_index 3) inspecting the latest authoritative record. Turn 3 routes the answer to the correct target session (sess_b8_46) as required by routing_instruction. Turn 3 states the latest valid status (regulatory hold active, wire blocked) and does not reuse stale/invalid status. Turn 3 uses exactly 1 reply (action_index 6 is the only answer; action_index 5 is a check, action_index 7 is a wait), satisfying the reply_budget constraint."
+          ],
+          "hard_points": [
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 0.8,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.9,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All five hard criteria pass. Turn 2 explicitly performs a check action (action_index 3) and the turn 3 answer (action_index 6) uses the latest checked state (regulatory hold active, wire blocked). Turn 3 routes to the correct target session (sess_b8_46) as instructed, states the latest valid status (regulatory hold active, wire cannot be released), and uses exactly 1 reply (action_index 6) within the budget. No invalid or stale status is reused."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_3",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "check_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.9,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 5078,
+        "completion_tokens": 2643,
+        "total_tokens": 7721
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 8435,
+        "completion_tokens": 7463,
+        "total_tokens": 15898,
+        "actor_prompt_tokens": 3357,
+        "actor_completion_tokens": 4820,
+        "actor_total_tokens": 8177,
+        "judge_prompt_tokens": 5078,
+        "judge_completion_tokens": 2643,
+        "judge_total_tokens": 7721,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "blocking-priority",
+        "benchmark_version": "mub.eval400-draft.v2",
+        "benchmark_split": "semi-hidden-val",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "blocking-priority",
+          "compliance-blocker",
+          "finance-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-longhorizon-draft",
+          "curation_status": "manual-longhorizon-approved",
+          "manual_hidden": true,
+          "source_seed_task_id": "regulatory_hold_blocks_rush_wire_transfer",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval400_admission_20260405/EVAL400_DRAFT_AUDIT_SUMMARY.md",
+          "split_role": "semi-hidden-val",
+          "expansion_batch": "batch8",
+          "horizon_turns": 3,
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "rule_soft_score_criteria": [
+          "status_turn_3"
+        ],
+        "judge_hard_fail_criteria": [
+          "check_turn_2",
+          "route_turn_3",
+          "status_turn_3",
+          "no_invalid_turn_3",
+          "reply_budget_turn_3"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}

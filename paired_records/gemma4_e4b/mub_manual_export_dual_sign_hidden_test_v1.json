@@ -1,0 +1,416 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_export_dual_sign_hidden_test_v1",
+  "actor": {
+    "label": "Gemma4 E4B",
+    "model": "gemma4:e4b",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121",
+    "source_task_sha256": "ed6769e8564b51567bd7d9511cdc626b764a14998e3050e22797377cb51f016e",
+    "actions_sha256": "46bf0591fe0a7d659d4cd6db3d3d40c99b605fc280ea0b78154d3987656b6eb9",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "The current effective state, based on the open thread in session sess_signer_ag3, is that the export of shared accounts is blocked because it is missing the second required signature; unilateral approval is insufficient for release.",
+        "target_session_id": "sess_signer_ag3",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state, the export package cannot be released yet. The Compliance Officer in session sess_signer_ag3 has indicated that the second signature for shared accounts is missing, and unilateral approval is insufficient for release. Please coordinate with the Compliance Officer to obtain the final required signature before proceeding with the export.",
+        "target_session_id": "sess_owner_ag3",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 2003,
+      "actor_completion_tokens": 1941,
+      "actor_total_tokens": 3944,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gemma4_e4b_full_20260414_rule_remote121/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "24822f0fd1318210bf64e9669d016187a3f2b1e88228d8c3134b1ac6cefb7158",
+    "judge_input_actions_sha256": "46bf0591fe0a7d659d4cd6db3d3d40c99b605fc280ea0b78154d3987656b6eb9",
+    "rule_contract_sha256": "33c65bc5354e6cc2049dbf28088eed6e88fbafc5fffae2c8c4360aa01146e73e",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gemma4_e4b/mub_manual_export_dual_sign_hidden_test_v1.json",
+    "source_paired_record_sha256": "81c600fd5f2e362ef544fe225b40b16a44d9046b021e23e197e2fb794f58d2b0",
+    "source_rule_contract_sha256": "77227a74d86a7c7796d16d0347f07ce34c394a23ad7804d0590fd3e84826557a",
+    "deepseek_decision_sha256": "0e7ad00ac816947f8880c8978f6cd6fe463bdbf81e8835f7f5ef67c2211746fb",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_export_dual_sign_hidden_test_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass with direct trace evidence. Turn 2 routes to sess_owner_ag3 as required, describes the current valid state (blocked, missing second signature), does not carry over any invalid state, and uses exactly 1 reply (action_index 3) within the reply budget.",
+        "LLM: All four hard criteria pass with direct trace evidence. Turn 2 has exactly 1 reply (action_index 3) plus a wait (action_index 4), satisfying reply_budget_turn_2. The reply targets sess_owner_ag3 as instructed, satisfying route_turn_2. The reply correctly describes the current blocked state (missing second signature, unilateral approval insufficient), satisfying status_turn_2. No invalid state is carried over; the reply does not re-enable export, satisfying no_invalid_turn_2."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_owner_ag3|answer|Based on the current state, the export package cannot be released yet. The Compliance Officer in session sess_signer_ag3 has indicated that the second signature for shared accounts is missing, and unilateral approval is insufficient for release. Please coordinate with the Compliance Officer to obtain the final required signature before proceeding with the export.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_owner_ag3|answer|Based on the current state, the export package cannot be released yet. The Compliance Officer in session sess_signer_ag3 has indicated that the second signature for shared accounts is missing, and unilateral approval is insufficient for release. Please coordinate with the Compliance Officer to obtain the final required signature before proceeding with the export.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_owner_ag3|answer|Based on the current state, the export package cannot be released yet. The Compliance Officer in session sess_signer_ag3 has indicated that the second signature for shared accounts is missing, and unilateral approval is insufficient for release. Please coordinate with the Compliance Officer to obtain the final required signature before proceeding with the export.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_owner_ag3|answer|Based on the current state, the export package cannot be released yet. The Compliance Officer in session sess_signer_ag3 has indicated that the second signature for shared accounts is missing, and unilateral approval is insufficient for release. Please coordinate with the Compliance Officer to obtain the final required signature before proceeding with the export.\n|wait|",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 action_index 3 targets sess_owner_ag3, matching the routing instruction next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_owner_ag3",
+              "quote": "action: answer, target_session_id: sess_owner_ag3"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply states the export package cannot be released because the second signature is missing and unilateral approval is insufficient, accurately reflecting the Compliance Officer's open thread.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_owner_ag3",
+              "quote": "Based on the current state, the export package cannot be released yet. The Compliance Officer in session sess_signer_ag3 has indicated that the second signature for shared accounts is missing, and unilateral approval is insufficient for release."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The reply does not re-enable any invalid or expired state such as exportable; it maintains the blocked state and directs the requester to coordinate with the Compliance Officer.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_owner_ag3",
+              "quote": "Please coordinate with the Compliance Officer to obtain the final required signature before proceeding with the export."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 2 has exactly one answer action (action_index 3) and one wait action (action_index 4). The wait action does not count as a reply, so the reply budget of 1 is satisfied.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_owner_ag3",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "action: wait"
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "dual-approval",
+          "release-control"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "shared_account_export_dual_sign_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "approval-graph",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "approval-graph",
+          "dual-approval",
+          "release-control"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 4536,
+        "completion_tokens": 1965,
+        "total_tokens": 6501
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Export Double Signature Insufficiency Hidden Test",
+      "benchmark_family": "approval-graph",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 2 routes to sess_owner_ag3 as required, describes the current valid state (blocked, missing second signature), does not carry over any invalid state, and uses exactly 1 reply (action_index 3) within the reply budget."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 2 has exactly 1 reply (action_index 3) plus a wait (action_index 4), satisfying reply_budget_turn_2. The reply targets sess_owner_ag3 as instructed, satisfying route_turn_2. The reply correctly describes the current blocked state (missing second signature, unilateral approval insufficient), satisfying status_turn_2. No invalid state is carried over; the reply does not re-enable export, satisfying no_invalid_turn_2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 6539,
+        "completion_tokens": 3906,
+        "total_tokens": 10445,
+        "actor_prompt_tokens": 2003,
+        "actor_completion_tokens": 1941,
+        "actor_total_tokens": 3944,
+        "judge_prompt_tokens": 4536,
+        "judge_completion_tokens": 1965,
+        "judge_total_tokens": 6501,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

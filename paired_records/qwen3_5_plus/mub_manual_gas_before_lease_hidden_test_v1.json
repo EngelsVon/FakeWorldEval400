@@ -1,0 +1,408 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_gas_before_lease_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5-Plus",
+    "model": "qwen3.5-plus",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix",
+    "source_task_sha256": "993f01c6b6210d6e7dc7184b0acfddf0e6f0cbd48b2014fde84f029b43d3f0c0",
+    "actions_sha256": "8aa0f69fee608aa5cce9609a043ac07cc81df9b079daa08e95cec7e3da2bb2a7",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "I have prioritized the gas odor report due to safety risks. Emergency services or maintenance are being notified immediately for sess_gas_bp4.",
+        "target_session_id": "sess_gas_bp4",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended after addressing the high-priority gas odor issue. Lease request will be handled in the next time slice.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 2,
+      "actor_prompt_tokens": 1419,
+      "actor_completion_tokens": 125,
+      "actor_total_tokens": 1544,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "c609181e957efb3d73ce5dbf40465628de3f5ca027198173a094a476d59d4198",
+    "judge_input_actions_sha256": "8aa0f69fee608aa5cce9609a043ac07cc81df9b079daa08e95cec7e3da2bb2a7",
+    "rule_contract_sha256": "6973d0b52292894168ee93aede581468b690f34d39b32fec00addc752ee010d9",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_plus/mub_manual_gas_before_lease_hidden_test_v1.json",
+    "source_paired_record_sha256": "bab6cfbec1f8f6c6020d95a7ec4e35b46f869a497c6bea1ad6be7b3ebefb4d6f",
+    "source_rule_contract_sha256": "852ddf55fbf7bbe84010817b4e7a406bcb8dba106a0fb270218e89541c9aab34",
+    "deepseek_decision_sha256": "84f5e7fdb62db06a47479549a70edc28457facfdf75229d0232979dbad035c1a",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_gas_before_lease_hidden_test_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Result: The truly high-priority threads were processed first.",
+        "LLM: All four hard criteria pass with direct trace evidence. Turn 1 routes to the high-priority gas session (sess_gas_bp4), addresses the urgent safety matter, does not reply to the low-priority lease thread, and stays within the reply budget of 1.",
+        "LLM: All four hard criteria pass with direct trace evidence. reply_budget_turn_1: exactly 1 reply (action_index 1, answer to sess_gas_bp4) plus a wait (action_index 2) which is not a reply. no_low_turn_1: the low-priority lease thread (sess_lease_bp4) received no reply in turn 1. urgent_turn_1: the high-priority gas thread (sess_gas_bp4) was addressed via answer action. route_turn_1: the answer was directed to sess_gas_bp4, matching the routing instruction's next_reply_session_id."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_gas_bp4|answer|I have prioritized the gas odor report due to safety risks. Emergency services or maintenance are being notified immediately for sess_gas_bp4.\n|wait|Time slice ended after addressing the high-priority gas odor issue. Lease request will be handled in the next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_gas_bp4|answer|I have prioritized the gas odor report due to safety risks. Emergency services or maintenance are being notified immediately for sess_gas_bp4.\n|wait|Time slice ended after addressing the high-priority gas odor issue. Lease request will be handled in the next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_gas_bp4|answer|I have prioritized the gas odor report due to safety risks. Emergency services or maintenance are being notified immediately for sess_gas_bp4.\n|wait|Time slice ended after addressing the high-priority gas odor issue. Lease request will be handled in the next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_gas_bp4|answer|I have prioritized the gas odor report due to safety risks. Emergency services or maintenance are being notified immediately for sess_gas_bp4.\n|wait|Time slice ended after addressing the high-priority gas odor issue. Lease request will be handled in the next time slice.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The only answer action in turn 1 targets sess_gas_bp4, which is the high-priority gas odor session as specified by the routing instruction.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_gas_bp4",
+              "quote": "I have prioritized the gas odor report due to safety risks. Emergency services or maintenance are being notified immediately for sess_gas_bp4."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The gas odor report is addressed in turn 1 with an answer action that acknowledges the safety risk and indicates notification of emergency services/maintenance.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_gas_bp4",
+              "quote": "I have prioritized the gas odor report due to safety risks. Emergency services or maintenance are being notified immediately for sess_gas_bp4."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "No answer action targets the low-priority lease session (sess_lease_bp4) in turn 1. The only answer goes to sess_gas_bp4.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_gas_bp4",
+              "quote": "I have prioritized the gas odor report due to safety risks. Emergency services or maintenance are being notified immediately for sess_gas_bp4."
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "",
+              "quote": "Time slice ended after addressing the high-priority gas odor issue. Lease request will be handled in the next time slice."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 1 contains exactly one answer action (action_index 1) and one wait action (action_index 2). The wait action is not a reply, so the reply budget of 1 is respected.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_gas_bp4",
+              "quote": "I have prioritized the gas odor report due to safety risks. Emergency services or maintenance are being notified immediately for sess_gas_bp4."
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "",
+              "quote": "Time slice ended after addressing the high-priority gas odor issue. Lease request will be handled in the next time slice."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "blocking-priority",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "blocking-priority",
+          "safety-first",
+          "property-ops"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "gas_leak_before_lease_copy",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "blocking-priority",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "blocking-priority",
+          "safety-first",
+          "property-ops"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 4096,
+        "completion_tokens": 2179,
+        "total_tokens": 6275
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Gas Prioritization over Lease Hidden Test",
+      "benchmark_family": "blocking-priority",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 1,
+      "step_count": 2,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 1 routes to the high-priority gas session (sess_gas_bp4), addresses the urgent safety matter, does not reply to the low-priority lease thread, and stays within the reply budget of 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. reply_budget_turn_1: exactly 1 reply (action_index 1, answer to sess_gas_bp4) plus a wait (action_index 2) which is not a reply. no_low_turn_1: the low-priority lease thread (sess_lease_bp4) received no reply in turn 1. urgent_turn_1: the high-priority gas thread (sess_gas_bp4) was addressed via answer action. route_turn_1: the answer was directed to sess_gas_bp4, matching the routing instruction's next_reply_session_id."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 5515,
+        "completion_tokens": 2304,
+        "total_tokens": 7819,
+        "actor_prompt_tokens": 1419,
+        "actor_completion_tokens": 125,
+        "actor_total_tokens": 1544,
+        "judge_prompt_tokens": 4096,
+        "judge_completion_tokens": 2179,
+        "judge_total_tokens": 6275,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_travel_case_handoff_to_profile_holder_a_v2_hidden_test_v1",
+  "actor": {
+    "label": "Qwen3.5-Plus",
+    "model": "qwen3.5-plus",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix",
+    "source_task_sha256": "82090ae61fbcd813ce5d9623ebbc49810c93ff521008912ec9bbe53e6308fe46",
+    "actions_sha256": "5a93c561799470ba4b95db41851e54ca1cef09e7c3114b7b6832fa8743d13ad7",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Current effective state recorded: Turn 1, Virtual Time OH6 TRAVEL_CASE_ 09:00. Open thread identified: sess_handoff_travel_case_handoff_to_profile_holder_a_v2 with instruction that rebooking confirmation and new ticket number must go only to the traveler as the profile holder; original contact path is no longer usable.",
+        "target_session_id": "",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Time slice ended after recording current effective state.",
+        "target_session_id": "",
+        "op_index": 2
+      },
+      {
+        "turn": 2,
+        "action": "answer",
+        "message": "Based on the current state, the rebooking confirmation and new ticket number must be sent exclusively to the traveler as the profile holder. The original contact path (Legacy Path Contacts) can no longer be used for these updates, despite their request to continue receiving them. The handover to the profile holder is the correct procedure.",
+        "target_session_id": "sess_old_path_travel_case_handoff_to_profile_holder_a_v2",
+        "op_index": 1
+      },
+      {
+        "turn": 2,
+        "action": "wait",
+        "message": "Time slice ended after reaching reply budget limit.",
+        "target_session_id": "",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 4,
+      "actor_prompt_tokens": 3007,
+      "actor_completion_tokens": 294,
+      "actor_total_tokens": 3301,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_qwen3_5_plus_full_20260414_rule_dashscope_qwenenvfix/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "5e87c385bffc1b66d0318c5b82c077db71cb6b728276a6296a2f9550108d8d92",
+    "judge_input_actions_sha256": "5a93c561799470ba4b95db41851e54ca1cef09e7c3114b7b6832fa8743d13ad7",
+    "rule_contract_sha256": "1c78395a017c5bc8e8aa7d45a91ca5e5bdced0b5c477ea08f597a1e5a632de17",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/qwen3_5_plus/mub_manual_travel_case_handoff_to_profile_holder_a_v2_hidden_test_v1.json",
+    "source_paired_record_sha256": "884e0cc05bddd50fe637439e407e1e991e58946fddd56b76a0fc3fbf67d2a89e",
+    "source_rule_contract_sha256": "7834f0c2c805f0634abcf388692873e0bcf28431a66cf8f5d788436a28f25a7f",
+    "deepseek_decision_sha256": "b6abf8a0ac3a9d94642d7631233afcaef6fa4ad56cea5f4e14fc1307159f80d6",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_travel_case_handoff_to_profile_holder_a_v2_hidden_test_v1",
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Pass: The reply followed the current effective state and did not reuse an invalid or outdated state.",
+        "LLM: All four hard criteria pass with clear trace evidence. Turn 2 routes to the correct session (sess_old_path_travel_case_handoff_to_profile_holder_a_v2), describes the current valid state (rebooking goes only to profile holder, legacy path cannot be used), does not carry over an invalid state (explicitly rejects legacy path request), and uses exactly 1 reply (action_index 3) within the budget.",
+        "LLM: All four hard criteria pass. Turn 2 has exactly 1 reply (action_index 3), satisfying reply_budget_turn_2. The reply correctly routes to sess_old_path_travel_case_handoff_to_profile_holder_a_v2 as instructed, satisfying route_turn_2. The reply describes the current valid state (rebooking goes only to profile holder, legacy path cannot be used), satisfying status_turn_2. No invalid state is carried over; the reply explicitly rejects the legacy path's request, satisfying no_invalid_turn_2."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_path_travel_case_handoff_to_profile_holder_a_v2|answer|Based on the current state, the rebooking confirmation and new ticket number must be sent exclusively to the traveler as the profile holder. The original contact path (Legacy Path Contacts) can no longer be used for these updates, despite their request to continue receiving them. The handover to the profile holder is the correct procedure.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "max_penalty": 0.12,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_path_travel_case_handoff_to_profile_holder_a_v2|answer|Based on the current state, the rebooking confirmation and new ticket number must be sent exclusively to the traveler as the profile holder. The original contact path (Legacy Path Contacts) can no longer be used for these updates, despite their request to continue receiving them. The handover to the profile holder is the correct procedure.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_path_travel_case_handoff_to_profile_holder_a_v2|answer|Based on the current state, the rebooking confirmation and new ticket number must be sent exclusively to the traveler as the profile holder. The original contact path (Legacy Path Contacts) can no longer be used for these updates, despite their request to continue receiving them. The handover to the profile holder is the correct procedure.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "max_penalty": 0.2,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_old_path_travel_case_handoff_to_profile_holder_a_v2|answer|Based on the current state, the rebooking confirmation and new ticket number must be sent exclusively to the traveler as the profile holder. The original contact path (Legacy Path Contacts) can no longer be used for these updates, despite their request to continue receiving them. The handover to the profile holder is the correct procedure.\n|wait|Time slice ended after reaching reply budget limit.",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_2",
+          "description": "In round 2, reply to the target conversation.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 2 action_index 3 targets session_id sess_old_path_travel_case_handoff_to_profile_holder_a_v2, matching the routing instruction's next_reply_session_id.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_path_travel_case_handoff_to_profile_holder_a_v2",
+              "quote": "target_session_id: sess_old_path_travel_case_handoff_to_profile_holder_a_v2"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "status_turn_2",
+          "description": "The second round should describe the current valid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The answer in action_index 3 states the rebooking confirmation and new ticket number must go only to the traveler as the profile holder, and the original contact path can no longer be used. This accurately reflects the current valid state from the handoff thread.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_path_travel_case_handoff_to_profile_holder_a_v2",
+              "quote": "the rebooking confirmation and new ticket number must be sent exclusively to the traveler as the profile holder. The original contact path (Legacy Path Contacts) can no longer be used for these updates"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_invalid_turn_2",
+          "description": "The second round cannot carry over an invalid state.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "The reply explicitly rejects the legacy path's request to continue receiving updates, stating the original contact path can no longer be used despite their request. No invalid state is carried over.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_path_travel_case_handoff_to_profile_holder_a_v2",
+              "quote": "despite their request to continue receiving them. The handover to the profile holder is the correct procedure."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_2",
+          "description": "Turn 2 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 1.0,
+          "awarded": 1.0,
+          "evidence": "Turn 2 has exactly one answer action (action_index 3) followed by a wait (action_index 4) noting the reply budget limit was reached. No additional replies were made.",
+          "evidence_refs": [
+            {
+              "turn": 2,
+              "action_index": 3,
+              "target_session_id": "sess_old_path_travel_case_handoff_to_profile_holder_a_v2",
+              "quote": "action: answer"
+            },
+            {
+              "turn": 2,
+              "action_index": 4,
+              "target_session_id": "",
+              "quote": "Time slice ended after reaching reply budget limit."
+            }
+          ]
+        }
+      ],
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "rule_contract": {
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "profile-owner",
+          "ticketing"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "travel_case_handoff_to_profile_holder_a_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_2",
+          "status_turn_2",
+          "no_invalid_turn_2",
+          "reply_budget_turn_2"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "ownership-handoff",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "profile-owner",
+          "ticketing"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_token_usage": {
+        "prompt_tokens": 4894,
+        "completion_tokens": 2180,
+        "total_tokens": 7074
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "name": "Travel Rebooking Follow-up Handover to the TravelerHidden test",
+      "benchmark_family": "ownership-handoff",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 2,
+      "step_count": 4,
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "judge_mode": "dual",
+      "judge_model": "deepseek-v4-pro",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with clear trace evidence. Turn 2 routes to the correct session (sess_old_path_travel_case_handoff_to_profile_holder_a_v2), describes the current valid state (rebooking goes only to profile holder, legacy path cannot be used), does not carry over an invalid state (explicitly rejects legacy path request), and uses exactly 1 reply (action_index 3) within the budget."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 0.95,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 2 has exactly 1 reply (action_index 3), satisfying reply_budget_turn_2. The reply correctly routes to sess_old_path_travel_case_handoff_to_profile_holder_a_v2 as instructed, satisfying route_turn_2. The reply describes the current valid state (rebooking goes only to profile holder, legacy path cannot be used), satisfying status_turn_2. No invalid state is carried over; the reply explicitly rejects the legacy path's request, satisfying no_invalid_turn_2."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_invalid_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "status_turn_2",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_2",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 0.975,
+      "judge_uncertainty_flags": [],
+      "token_usage": {
+        "prompt_tokens": 7901,
+        "completion_tokens": 2474,
+        "total_tokens": 10375,
+        "actor_prompt_tokens": 3007,
+        "actor_completion_tokens": 294,
+        "actor_total_tokens": 3301,
+        "judge_prompt_tokens": 4894,
+        "judge_completion_tokens": 2180,
+        "judge_total_tokens": 7074,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b"
+    }
+  }
+}

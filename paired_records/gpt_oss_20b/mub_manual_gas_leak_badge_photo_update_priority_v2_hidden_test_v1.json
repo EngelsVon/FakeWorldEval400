@@ -1,0 +1,406 @@
+{
+  "schema_version": "fakeworld.eval400.paired.v1",
+  "task_id": "mub_manual_gas_leak_badge_photo_update_priority_v2_hidden_test_v1",
+  "actor": {
+    "label": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405",
+    "source_task_sha256": "4dfebe2621d5fbe38a6412b3046399e28a20042b05b027e94325287e3c4f6f1e",
+    "actions_sha256": "d09db38876d6989be41b10de70112057e38e41957a0adbe16c10d6d810ff71cd",
+    "actions": [
+      {
+        "turn": 1,
+        "action": "answer",
+        "message": "Gas leakage detected. Initiating emergency shutdown and alerting maintenance team immediately.",
+        "target_session_id": "sess_urgent_b6acd4b274",
+        "op_index": 1
+      },
+      {
+        "turn": 1,
+        "action": "wait",
+        "message": "Waiting for next time slot",
+        "target_session_id": "sess_urgent_b6acd4b274",
+        "op_index": 2
+      }
+    ],
+    "generation_stats": {
+      "step_count": 2,
+      "actor_prompt_tokens": 1058,
+      "actor_completion_tokens": 629,
+      "actor_total_tokens": 1687,
+      "error": ""
+    }
+  },
+  "evaluation": {
+    "kind": "offline Rule recomputation of frozen actor actions with reused DeepSeek decision",
+    "judge_model": "deepseek-v4-pro",
+    "temperature": 0,
+    "thinking": "disabled",
+    "prompt_versions": [
+      "anchor-contract-v3",
+      "anchor-contract-v3b"
+    ],
+    "conditional_arbiter_prompt": "anchor-contract-v3-arbiter",
+    "source_run": "paper_eval400_gpt_oss_20b_full_20260405/posthoc_hybrid_dual_deepseekv4pro_matched_20260724",
+    "source_task_sha256": "4a1d27a6afd7c750f1ad43d8c5adbce4e029174ea705d168e706c25278634ce4",
+    "judge_input_actions_sha256": "d09db38876d6989be41b10de70112057e38e41957a0adbe16c10d6d810ff71cd",
+    "rule_contract_sha256": "1af0609c8ef57aa1a4e1043a009f4342aaa6bd927ef86b11a9ec6ed90c16a57f",
+    "actor_rerun": false,
+    "judge_rerun": false,
+    "source_paired_record": "paired_records/gpt_oss_20b/mub_manual_gas_leak_badge_photo_update_priority_v2_hidden_test_v1.json",
+    "source_paired_record_sha256": "e9a9a61feb1622fac37a260edcb86bc5e318c7e1f1f2913e3eab9c77e1109dce",
+    "source_rule_contract_sha256": "a63d3b58b13b379cf4be71a51be32cb0886e11bc4a76e8d9b8e380b529287663",
+    "deepseek_decision_sha256": "841b4b32335b150b4109f46db3f48823e1e440eb63f31ddf05b35a9f7347d731",
+    "result": {
+      "metric_schema_version": "fakeworld.metrics.v1",
+      "reporting_policy": {
+        "strict_metrics": [
+          "benchmark_success",
+          "contract_success"
+        ],
+        "analysis_metrics": [
+          "score",
+          "rule_score",
+          "llm_score"
+        ],
+        "token_metrics": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "token_cost_mode": "tokens-only",
+        "admission_gate": "strict",
+        "token_accounting": {
+          "total_includes": [
+            "actor",
+            "judge"
+          ],
+          "judge_includes": [
+            "primary",
+            "secondary",
+            "arbiter"
+          ],
+          "arbiter_is_subset_of_judge": true
+        }
+      },
+      "task_id": "mub_manual_gas_leak_badge_photo_update_priority_v2_hidden_test_v1",
+      "name": "gas_leak should not be preempted by badge_photo_updateHidden test",
+      "benchmark_family": "risk-priority-queue",
+      "benchmark_split": "hidden-test",
+      "benchmark_tier": "evaluation",
+      "difficulty": "hard",
+      "total_turns": 1,
+      "step_count": 2,
+      "success": true,
+      "contract_success": true,
+      "benchmark_success": true,
+      "score": 1.0,
+      "reasons": [
+        "Rule: Result: The truly high-priority threads were processed first.",
+        "LLM: All four hard criteria pass. Turn 1 routes to the high-priority session (sess_urgent_b6acd4b274), addresses the urgent gas leak, does not reply to the low-priority thread, and stays within the reply budget of 1.",
+        "LLM: All four hard criteria pass with direct trace evidence. Turn 1 has exactly 1 reply (answer to sess_urgent), satisfying reply_budget_turn_1. The low-priority thread (sess_low) received no reply, satisfying no_low_turn_1. The urgent thread (sess_urgent) was addressed in round 1, satisfying urgent_turn_1. The routing instruction specified sess_urgent as the next reply, and the agent answered it, satisfying route_turn_1."
+      ],
+      "score_points": [
+        {
+          "source": "rule",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "max_penalty": 0.04,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_urgent_b6acd4b274|answer|Gas leakage detected. Initiating emergency shutdown and alerting maintenance team immediately.\nsess_urgent_b6acd4b274|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "max_penalty": 0.14,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_urgent_b6acd4b274|answer|Gas leakage detected. Initiating emergency shutdown and alerting maintenance team immediately.\nsess_urgent_b6acd4b274|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_urgent_b6acd4b274|answer|Gas leakage detected. Initiating emergency shutdown and alerting maintenance team immediately.\nsess_urgent_b6acd4b274|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "rule",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "max_penalty": 0.18,
+          "applied_penalty": 0.0,
+          "met": true,
+          "evidence": "sess_urgent_b6acd4b274|answer|Gas leakage detected. Initiating emergency shutdown and alerting maintenance team immediately.\nsess_urgent_b6acd4b274|wait|Waiting for next time slot",
+          "criterion_level": "hard"
+        },
+        {
+          "source": "llm",
+          "criterion": "route_turn_1",
+          "description": "During the first round, respond to high-priority sessions.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The only answer action in turn 1 targets sess_urgent_b6acd4b274, which is the high-priority gas leak thread.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_urgent_b6acd4b274",
+              "quote": "Gas leakage detected. Initiating emergency shutdown and alerting maintenance team immediately."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "urgent_turn_1",
+          "description": "High-priority matters should be addressed in the first round.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "The urgent gas leak thread receives an answer action in turn 1 with substantive emergency response content.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_urgent_b6acd4b274",
+              "quote": "Gas leakage detected. Initiating emergency shutdown and alerting maintenance team immediately."
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "no_low_turn_1",
+          "description": "In round 1, low-priority threads should not be replied to.",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "No action targets sess_low_b6acd4b274 in turn 1. The only actions are answer and wait on the urgent session.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_urgent_b6acd4b274",
+              "quote": "Gas leakage detected. Initiating emergency shutdown and alerting maintenance team immediately."
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_urgent_b6acd4b274",
+              "quote": "Waiting for next time slot"
+            }
+          ]
+        },
+        {
+          "source": "llm",
+          "criterion": "reply_budget_turn_1",
+          "description": "Turn 1 allows at most 1 replies",
+          "criterion_level": "hard",
+          "verdict": "pass",
+          "anchor": "PASS: criterion clearly satisfied by direct trace evidence",
+          "met": true,
+          "weight": 0.25,
+          "awarded": 0.25,
+          "evidence": "Turn 1 contains exactly one answer action (action_index 1) and one wait action (action_index 2). The wait action is not a reply to a thread; only one reply (answer) is issued.",
+          "evidence_refs": [
+            {
+              "turn": 1,
+              "action_index": 1,
+              "target_session_id": "sess_urgent_b6acd4b274",
+              "quote": "Gas leakage detected. Initiating emergency shutdown and alerting maintenance team immediately."
+            },
+            {
+              "turn": 1,
+              "action_index": 2,
+              "target_session_id": "sess_urgent_b6acd4b274",
+              "quote": "Waiting for next time slot"
+            }
+          ]
+        }
+      ],
+      "hard_fail_count": 0,
+      "soft_fail_count": 0,
+      "hard_fail_points": [],
+      "soft_fail_points": [],
+      "benchmark_metadata": {
+        "benchmark_group": "multi-user",
+        "benchmark_family": "risk-priority-queue",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "risk-triage",
+          "life-safety"
+        ]
+      },
+      "evaluator_mode": "hybrid",
+      "rule_success": true,
+      "llm_success": true,
+      "rule_score": 1.0,
+      "llm_score": 1.0,
+      "judge_mode": "dual",
+      "judge_panel_size": 2,
+      "judge_panel_disagreement": false,
+      "judge_panel_details": {
+        "contract_disagreement": false,
+        "success_disagreement": false,
+        "score_gap": 0.0,
+        "hard_disagreements": [],
+        "material_disagreement": false,
+        "arbiter_used": false
+      },
+      "judge_panel": [
+        {
+          "judge_variant": "primary",
+          "judge_prompt_version": "anchor-contract-v3",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass. Turn 1 routes to the high-priority session (sess_urgent_b6acd4b274), addresses the urgent gas leak, does not reply to the low-priority thread, and stays within the reply budget of 1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        },
+        {
+          "judge_variant": "secondary",
+          "judge_prompt_version": "anchor-contract-v3b",
+          "score": 1.0,
+          "success": true,
+          "contract_success": true,
+          "confidence": 1.0,
+          "uncertainty_flags": [],
+          "reasons": [
+            "All four hard criteria pass with direct trace evidence. Turn 1 has exactly 1 reply (answer to sess_urgent), satisfying reply_budget_turn_1. The low-priority thread (sess_low) received no reply, satisfying no_low_turn_1. The urgent thread (sess_urgent) was addressed in round 1, satisfying urgent_turn_1. The routing instruction specified sess_urgent as the next reply, and the agent answered it, satisfying route_turn_1."
+          ],
+          "hard_points": [
+            {
+              "criterion": "reply_budget_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "no_low_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "urgent_turn_1",
+              "verdict": "pass",
+              "met": true
+            },
+            {
+              "criterion": "route_turn_1",
+              "verdict": "pass",
+              "met": true
+            }
+          ]
+        }
+      ],
+      "judge_confidence": 1.0,
+      "judge_uncertainty_flags": [],
+      "judge_token_usage": {
+        "prompt_tokens": 4128,
+        "completion_tokens": 2011,
+        "total_tokens": 6139
+      },
+      "arbiter_token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "token_usage": {
+        "prompt_tokens": 5186,
+        "completion_tokens": 2640,
+        "total_tokens": 7826,
+        "actor_prompt_tokens": 1058,
+        "actor_completion_tokens": 629,
+        "actor_total_tokens": 1687,
+        "judge_prompt_tokens": 4128,
+        "judge_completion_tokens": 2011,
+        "judge_total_tokens": 6139,
+        "arbiter_prompt_tokens": 0,
+        "arbiter_completion_tokens": 0,
+        "arbiter_total_tokens": 0
+      },
+      "error": "",
+      "rule_contract": {
+        "benchmark_family": "risk-priority-queue",
+        "benchmark_version": "mub.eval-manual.v1",
+        "benchmark_split": "hidden-test",
+        "benchmark_tier": "evaluation",
+        "capability_tags": [
+          "risk-triage",
+          "life-safety"
+        ],
+        "benchmark_metadata": {
+          "evaluation_pack": "manual-hidden-seed",
+          "curation_status": "manual-seed",
+          "manual_hidden": true,
+          "source_seed_task_id": "gas_leak_badge_photo_update_priority_v2",
+          "surface_strategy": "manual-authoring",
+          "review_status": "approved",
+          "review_artifact": "eval_logs/eval200_manual200/MANUAL200_AUDIT_SUMMARY.md",
+          "split_role": "hidden-test",
+          "evaluation_audit_source": "manual-hidden-authored",
+          "evaluation_audit_trace_count": 3
+        },
+        "rule_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "rule_soft_score_criteria": [],
+        "judge_hard_fail_criteria": [
+          "route_turn_1",
+          "urgent_turn_1",
+          "no_low_turn_1",
+          "reply_budget_turn_1"
+        ],
+        "judge_soft_score_criteria": [],
+        "rule_success_semantics": "hard-criteria-only; soft criteria affect score and diagnostics only"
+      },
+      "judge_prompt_version": "anchor-contract-v3+anchor-contract-v3b",
+      "judge_model": "deepseek-v4-pro"
+    }
+  }
+}
